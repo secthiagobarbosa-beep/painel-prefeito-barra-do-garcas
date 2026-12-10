@@ -1,0 +1,159 @@
+name: Coleta e publicação do painel
+
+on:
+  schedule:
+    # Horários em UTC (Brasília = UTC-3).
+    - cron: "0,30 9-21 * * *"   # rápida: 06:00 a 18:30 BRT, a cada 30 min
+    - cron: "0 22 * * *"        # rápida: 19:00 BRT
+    - cron: "30 8 * * *"        # completa: 05:30 BRT, todos os dias
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: "Modo de execução"
+        type: choice
+        default: rapido
+        options:
+          - rapido
+          - completo
+          - teste_acesso
+
+concurrency:
+  group: coleta
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+env:
+  TZ: America/Sao_Paulo
+  PYTHONUTF8: "1"
+
+jobs:
+  coletar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    outputs:
+      site: ${{ steps.site.outputs.pronto }}
+    steps:
+      - name: Checkout (main)
+        uses: actions/checkout@v4
+
+      - name: Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: Dependências
+        run: pip install -r requirements.txt
+
+      - name: Definir modo
+        id: modo
+        run: |
+          modo=$(python modo_do_evento.py \
+            --evento "${{ github.event_name }}" \
+            --cron "${{ github.event.schedule }}" \
+            --entrada "${{ inputs.modo }}")
+          echo "modo=$modo" >> "$GITHUB_OUTPUT"
+          echo "Modo: $modo"
+
+      - name: Testar acesso ao portal
+        if: steps.modo.outputs.modo == 'teste_acesso'
+        run: python testar_acesso.py
+
+      - name: Restaurar banco (branch dados)
+        id: restaurar
+        if: steps.modo.outputs.modo != 'teste_acesso'
+        run: |
+          mkdir -p dados
+          if git fetch --depth=1 origin dados 2>/dev/null; then
+            git show origin/dados:monitor.db > dados/monitor.db
+            python verificar_db.py dados/monitor.db
+            sha256sum dados/monitor.db | cut -d' ' -f1 > "$RUNNER_TEMP/db.sha"
+            echo "Banco restaurado de origin/dados"
+          else
+            echo "::error::Branch 'dados' não existe. Rode publicar_dados_iniciais.ps1 uma vez (veja o README)."
+            exit 1
+          fi
+
+      - name: Coletar
+        id: coleta
+        if: steps.modo.outputs.modo != 'teste_acesso'
+        timeout-minutes: ${{ steps.modo.outputs.modo == 'completo' && 60 || 20 }}
+        run: |
+          set +e
+          python coletar.py --${{ steps.modo.outputs.modo }} --noindex
+          codigo=$?
+          echo "codigo=$codigo" >> "$GITHUB_OUTPUT"
+          echo "Código de saída do coletor: $codigo"
+          exit 0
+
+      - name: Salvar banco (branch dados)
+        if: always() && steps.restaurar.outcome == 'success'
+        run: |
+          if ! python verificar_db.py dados/monitor.db; then
+            echo "::warning::Banco inválido; nada foi salvo."
+            exit 0
+          fi
+          novo=$(sha256sum dados/monitor.db | cut -d' ' -f1)
+          if [ "$novo" = "$(cat "$RUNNER_TEMP/db.sha")" ]; then
+            echo "Banco sem alterações; nada a salvar."
+            exit 0
+          fi
+          # Commit único e órfão, enviado com force: o histórico não cresce.
+          git worktree add --detach "$RUNNER_TEMP/dados" HEAD
+          cd "$RUNNER_TEMP/dados"
+          git checkout -q --orphan dados
+          git rm -rq -f .
+          git clean -fdxq
+          cp "$GITHUB_WORKSPACE/dados/monitor.db" .
+          [ -f "$GITHUB_WORKSPACE/dados/dados_painel.json" ] && cp "$GITHUB_WORKSPACE/dados/dados_painel.json" .
+          git add -A
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -q -m "dados: $(date '+%Y-%m-%d %H:%M') BRT"
+          git push --force origin dados
+
+      - name: Montar site
+        id: site
+        if: always() && steps.restaurar.outcome == 'success'
+        run: |
+          mkdir -p _site
+          if python verificar_db.py dados/monitor.db; then
+            python gerar_painel.py --noindex || echo "::warning::Falha ao regenerar o painel."
+          fi
+          if [ -f "Painel do Prefeito.html" ]; then
+            cp "Painel do Prefeito.html" _site/index.html
+            touch _site/.nojekyll
+            echo "pronto=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::Sem painel para publicar."
+            echo "pronto=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Enviar artefato do Pages
+        if: always() && steps.site.outputs.pronto == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Falhar se a coleta falhou por completo
+        if: always() && steps.coleta.outputs.codigo == '2'
+        run: |
+          echo "::error::Coleta falhou por completo (código 2); o último painel foi publicado."
+          exit 1
+
+  publicar:
+    needs: coletar
+    if: always() && needs.coletar.outputs.site == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - name: Publicar no GitHub Pages
+        id: pages
+        uses: actions/deploy-pages@v4

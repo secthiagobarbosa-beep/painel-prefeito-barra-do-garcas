@@ -1,0 +1,9 @@
+{
+  "unidade_gestora_id": 1,
+  "exercicio": null,
+  "timeout_s": 180,
+  "pausa_entre_chamadas_s": 3,
+  "tentativas": 3,
+  "qdd_validade_horas": 3,
+  "url_publica": null
+}

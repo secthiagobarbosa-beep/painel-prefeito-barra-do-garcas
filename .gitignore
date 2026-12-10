@@ -1,0 +1,8 @@
+logs/
+dados/
+__pycache__/
+*.pyc
+*.tmp
+Painel do Prefeito.html
+painel/preview_exemplo.html
+_site/

@@ -1,0 +1,5356 @@
+{
+ "versao": 1,
+ "gerado_em": "2026-12-10T13:05:00",
+ "dados_do_portal_em": "2026-12-10T13:03:00",
+ "exercicio": 2026,
+ "mes_atual": 12,
+ "status": {
+  "ok": true,
+  "mensagem": ""
+ },
+ "totais": {
+  "empenhado": 365536757.78,
+  "liquidado": 311002384.72,
+  "pago": 269398616.26,
+  "autorizado": 416258410.55,
+  "saldo_dotacao": 50721652.77,
+  "pct_pago_sobre_empenhado": 73.7,
+  "qdd_posicao": "dezembro/2026"
+ },
+ "hoje": {
+  "empenhado": 507968.07,
+  "liquidado": 1238853.83,
+  "pago": 419988.74,
+  "n_movimentos": 38
+ },
+ "meses": [
+  {
+   "mes": 1,
+   "empenhado": 23601732.5,
+   "liquidado": 19164281.95,
+   "pago": 17921950.61
+  },
+  {
+   "mes": 2,
+   "empenhado": 25413266.29,
+   "liquidado": 19249025.84,
+   "pago": 17835243.51
+  },
+  {
+   "mes": 3,
+   "empenhado": 30126764.49,
+   "liquidado": 23288859.99,
+   "pago": 18770604.27
+  },
+  {
+   "mes": 4,
+   "empenhado": 30179285.56,
+   "liquidado": 27643072.86,
+   "pago": 20989208.66
+  },
+  {
+   "mes": 5,
+   "empenhado": 30050228.4,
+   "liquidado": 25850438.17,
+   "pago": 24258246.55
+  },
+  {
+   "mes": 6,
+   "empenhado": 35209897.65,
+   "liquidado": 26948616.77,
+   "pago": 24451011.65
+  },
+  {
+   "mes": 7,
+   "empenhado": 34967946.4,
+   "liquidado": 30256575.88,
+   "pago": 25046380.59
+  },
+  {
+   "mes": 8,
+   "empenhado": 34482823.78,
+   "liquidado": 30085254.84,
+   "pago": 26607158.33
+  },
+  {
+   "mes": 9,
+   "empenhado": 32264061.38,
+   "liquidado": 31524531.03,
+   "pago": 26809244.8
+  },
+  {
+   "mes": 10,
+   "empenhado": 39901463.37,
+   "liquidado": 30773778.25,
+   "pago": 27268114.15
+  },
+  {
+   "mes": 11,
+   "empenhado": 38742010.98,
+   "liquidado": 33436938.29,
+   "pago": 26834861.53
+  },
+  {
+   "mes": 12,
+   "empenhado": 10597276.98,
+   "liquidado": 12781010.85,
+   "pago": 12606591.61
+  }
+ ],
+ "secretarias": [
+  {
+   "codigo": "07",
+   "nome": "SECRETARIA MUNICIPAL DE SAÚDE",
+   "nome_curto": "Saúde",
+   "empenhado": 90199999.98,
+   "liquidado": 77250815.7,
+   "pago": 63433352.54,
+   "autorizado": 102499999.98,
+   "saldo_dotacao": 12300000.0,
+   "pct_dotacao_usada": 88.0,
+   "hoje": {
+    "empenhado": 118505.21,
+    "liquidado": 0.0,
+    "pago": 0.0
+   },
+   "meses": [
+    {
+     "mes": 1,
+     "empenhado": 5971788.85,
+     "liquidado": 4300665.62,
+     "pago": 3874511.78
+    },
+    {
+     "mes": 2,
+     "empenhado": 5950810.16,
+     "liquidado": 4208429.54,
+     "pago": 3840562.62
+    },
+    {
+     "mes": 3,
+     "empenhado": 7547665.63,
+     "liquidado": 5804872.37,
+     "pago": 4545513.05
+    },
+    {
+     "mes": 4,
+     "empenhado": 6605272.93,
+     "liquidado": 7539912.53,
+     "pago": 5143391.69
+    },
+    {
+     "mes": 5,
+     "empenhado": 7358472.83,
+     "liquidado": 6261478.17,
+     "pago": 5279488.89
+    },
+    {
+     "mes": 6,
+     "empenhado": 7846788.62,
+     "liquidado": 6851933.91,
+     "pago": 6112601.97
+    },
+    {
+     "mes": 7,
+     "empenhado": 8143615.66,
+     "liquidado": 7998506.32,
+     "pago": 6229277.72
+    },
+    {
+     "mes": 8,
+     "empenhado": 9263000.16,
+     "liquidado": 7711989.58,
+     "pago": 5841757.38
+    },
+    {
+     "mes": 9,
+     "empenhado": 8278339.53,
+     "liquidado": 7938759.61,
+     "pago": 6697173.67
+    },
+    {
+     "mes": 10,
+     "empenhado": 10265823.34,
+     "liquidado": 8371103.7,
+     "pago": 6971007.11
+    },
+    {
+     "mes": 11,
+     "empenhado": 10494640.42,
+     "liquidado": 7456564.38,
+     "pago": 5738092.76
+    },
+    {
+     "mes": 12,
+     "empenhado": 2473781.85,
+     "liquidado": 2806599.97,
+     "pago": 3159973.9
+    }
+   ],
+   "maiores_credores": [
+    {
+     "nome": "EMPRESA BRASILEIRA DE CORREIOS E TELEGRAFOS",
+     "empenhado": 11381197.31,
+     "liquidado": 10391527.98,
+     "pago": 9896693.31
+    },
+    {
+     "nome": "MUNICIPIO DE BARRA DO GARCAS - FOLHA DE PAGAMENTO",
+     "empenhado": 8898919.8,
+     "liquidado": 8125100.69,
+     "pago": 7738191.13
+    },
+    {
+     "nome": "SUPERMERCADO CENTRAL DO VALE LTDA",
+     "empenhado": 8337319.44,
+     "liquidado": 7612335.14,
+     "pago": 7249842.99
+    },
+    {
+     "nome": "FERREIRA E IRMAOS MATERIAIS DE CONSTRUCAO",
+     "empenhado": 4980588.1,
+     "liquidado": 4547493.48,
+     "pago": 4330946.17
+    },
+    {
+     "nome": "ENERGISA MATO GROSSO - DISTRIBUIDORA DE ENERGIA S.A.",
+     "empenhado": 3156217.53,
+     "liquidado": 2881763.83,
+     "pago": 2744536.98
+    },
+    {
+     "nome": "MEDICAL DISTRIBUIDORA DE MEDICAMENTOS EIRELI",
+     "empenhado": 2262494.58,
+     "liquidado": 2065755.92,
+     "pago": 1967386.59
+    },
+    {
+     "nome": "POSTO RIO VERMELHO COMBUSTIVEIS LTDA",
+     "empenhado": 1693073.34,
+     "liquidado": 1545849.57,
+     "pago": 1472237.69
+    },
+    {
+     "nome": "GRAFICA E EDITORA MATO GROSSO LTDA",
+     "empenhado": 1486284.86,
+     "liquidado": 1357042.7,
+     "pago": 1292421.62
+    },
+    {
+     "nome": "OFICINA MECANICA SANTA LUZIA LTDA",
+     "empenhado": 1435590.6,
+     "liquidado": 1310756.63,
+     "pago": 1248339.65
+    },
+    {
+     "nome": "ASSOCIACAO BENEFICENTE SAO CAMILO DE BARRA DO GARCAS",
+     "empenhado": 137327.69,
+     "liquidado": 125386.15,
+     "pago": 119415.38
+    }
+   ],
+   "acoes": [
+    {
+     "nome": "2007 - MANUTENÇÃO DA ILUMINAÇÃO PÚBLICA - COSIP",
+     "empenhado": 15304273.4,
+     "liquidado": 13467760.59,
+     "pago": 11937333.25,
+     "autorizado": 17391219.77,
+     "saldo_dotacao": 2086946.37
+    },
+    {
+     "nome": "2014 - ENCARGOS COM CONVÊNIOS E PARCERIAS",
+     "empenhado": 14344914.0,
+     "liquidado": 12623524.32,
+     "pago": 11189032.92,
+     "autorizado": 16301038.64,
+     "saldo_dotacao": 1956124.64
+    },
+    {
+     "nome": "2021 - PAGAMENTO DE PESSOAL E ENCARGOS SOCIAIS",
+     "empenhado": 13691852.55,
+     "liquidado": 12048830.24,
+     "pago": 10679644.99,
+     "autorizado": 15558923.35,
+     "saldo_dotacao": 1867070.8
+    },
+    {
+     "nome": "2028 - PAVIMENTAÇÃO E RECAPEAMENTO DE VIAS URBANAS",
+     "empenhado": 10811184.66,
+     "liquidado": 9513842.5,
+     "pago": 8432724.03,
+     "autorizado": 12285437.11,
+     "saldo_dotacao": 1474252.45
+    },
+    {
+     "nome": "2035 - AQUISIÇÃO DE MATERIAL DE CONSUMO",
+     "empenhado": 7816191.93,
+     "liquidado": 6878248.9,
+     "pago": 6096629.71,
+     "autorizado": 8882036.28,
+     "saldo_dotacao": 1065844.35
+    },
+    {
+     "nome": "2042 - AQUISIÇÃO DE VEÍCULOS E EQUIPAMENTOS",
+     "empenhado": 4920055.92,
+     "liquidado": 4329649.21,
+     "pago": 3837643.62,
+     "autorizado": 5590972.64,
+     "saldo_dotacao": 670916.72
+    },
+    {
+     "nome": "2049 - REGULARIZAÇÃO FUNDIÁRIA E URBANIZAÇÃO",
+     "empenhado": 4434831.85,
+     "liquidado": 3902652.03,
+     "pago": 3459168.84,
+     "autorizado": 5039581.65,
+     "saldo_dotacao": 604749.8
+    },
+    {
+     "nome": "2056 - PROGRAMA DE ALIMENTAÇÃO ESCOLAR - PNAE",
+     "empenhado": 2257626.69,
+     "liquidado": 1986711.49,
+     "pago": 1760948.82,
+     "autorizado": 2565484.88,
+     "saldo_dotacao": 307858.19
+    },
+    {
+     "nome": "2063 - CONSTRUÇÃO E REFORMA DE PRÉDIOS PÚBLICOS",
+     "empenhado": 2025145.47,
+     "liquidado": 1782128.01,
+     "pago": 1579613.47,
+     "autorizado": 2301301.67,
+     "saldo_dotacao": 276156.2
+    },
+    {
+     "nome": "2070 - OPERAÇÃO DO TRANSPORTE ESCOLAR",
+     "empenhado": 1063923.51,
+     "liquidado": 936252.69,
+     "pago": 829860.34,
+     "autorizado": 1209003.99,
+     "saldo_dotacao": 145080.48
+    }
+   ]
+  },
+  {
+   "codigo": "08",
+   "nome": "SECRETARIA MUNICIPAL DE EDUCAÇÃO, ESPORTE E LAZER",
+   "nome_curto": "Educação, Esporte e Lazer",
+   "empenhado": 80400000.0,
+   "liquidado": 67367074.01,
+   "pago": 56556897.58,
+   "autorizado": 87868852.46,
+   "saldo_dotacao": 7468852.46,
+   "pct_dotacao_usada": 91.5,
+   "hoje": {
+    "empenhado": 37757.38,
+    "liquidado": 771944.01,
+    "pago": 0.0
+   },
+   "meses": [
+    {
+     "mes": 1,
+     "empenhado": 5592887.7,
+     "liquidado": 4320577.19,
+     "pago": 3988029.24
+    },
+    {
+     "mes": 2,
+     "empenhado": 5340006.63,
+     "liquidado": 4671209.87,
+     "pago": 3863065.31
+    },
+    {
+     "mes": 3,
+     "empenhado": 6164152.97,
+     "liquidado": 5347236.3,
+     "pago": 4242908.87
+    },
+    {
+     "mes": 4,
+     "empenhado": 7349665.03,
+     "liquidado": 6033598.49,
+     "pago": 4375923.93
+    },
+    {
+     "mes": 5,
+     "empenhado": 6423674.77,
+     "liquidado": 5764660.19,
+     "pago": 5589120.97
+    },
+    {
+     "mes": 6,
+     "empenhado": 8456202.22,
+     "liquidado": 6288573.93,
+     "pago": 4906420.72
+    },
+    {
+     "mes": 7,
+     "empenhado": 8048298.72,
+     "liquidado": 5709219.28,
+     "pago": 4875579.85
+    },
+    {
+     "mes": 8,
+     "empenhado": 7080742.43,
+     "liquidado": 5959999.69,
+     "pago": 5252542.29
+    },
+    {
+     "mes": 9,
+     "empenhado": 6474777.66,
+     "liquidado": 6877315.96,
+     "pago": 5380439.51
+    },
+    {
+     "mes": 10,
+     "empenhado": 9567173.35,
+     "liquidado": 6125068.42,
+     "pago": 5250584.33
+    },
+    {
+     "mes": 11,
+     "empenhado": 7385120.7,
+     "liquidado": 7402511.37,
+     "pago": 5990831.38
+    },
+    {
+     "mes": 12,
+     "empenhado": 2517297.82,
+     "liquidado": 2867103.32,
+     "pago": 2841451.18
+    }
+   ],
+   "maiores_credores": [
+    {
+     "nome": "EMPRESA BRASILEIRA DE CORREIOS E TELEGRAFOS",
+     "empenhado": 11031678.29,
+     "liquidado": 10072401.92,
+     "pago": 9592763.73
+    },
+    {
+     "nome": "PAPELARIA E INFORMATICA BARRA LTDA",
+     "empenhado": 10547890.02,
+     "liquidado": 9630682.19,
+     "pago": 9172078.28
+    },
+    {
+     "nome": "MUNICIPIO DE BARRA DO GARCAS - FOLHA DE PAGAMENTO",
+     "empenhado": 6706398.34,
+     "liquidado": 6123233.27,
+     "pago": 5831650.73
+    },
+    {
+     "nome": "J. M. SERVICOS DE LIMPEZA E CONSERVACAO LTDA",
+     "empenhado": 4815074.78,
+     "liquidado": 4396372.63,
+     "pago": 4187021.55
+    },
+    {
+     "nome": "GRAFICA E EDITORA MATO GROSSO LTDA",
+     "empenhado": 2712013.13,
+     "liquidado": 2476185.9,
+     "pago": 2358272.29
+    },
+    {
+     "nome": "TECNOLOGIA E SISTEMAS CERRADO LTDA ME",
+     "empenhado": 1373721.02,
+     "liquidado": 1254267.02,
+     "pago": 1194540.02
+    },
+    {
+     "nome": "ASSOCIACAO BENEFICENTE SAO CAMILO DE BARRA DO GARCAS",
+     "empenhado": 956782.04,
+     "liquidado": 873583.6,
+     "pago": 831984.38
+    },
+    {
+     "nome": "POSTO RIO VERMELHO COMBUSTIVEIS LTDA",
+     "empenhado": 754375.5,
+     "liquidado": 688777.64,
+     "pago": 655978.7
+    },
+    {
+     "nome": "SUPERMERCADO CENTRAL DO VALE LTDA",
+     "empenhado": 124545.86,
+     "liquidado": 113715.79,
+     "pago": 108300.75
+    },
+    {
+     "nome": "LOCADORA PANTANAL VEICULOS E MAQUINAS LTDA",
+     "empenhado": 1780.34,
+     "liquidado": 1625.53,
+     "pago": 1548.12
+    }
+   ],
+   "acoes": [
+    {
+     "nome": "2008 - MANUTENÇÃO DA ILUMINAÇÃO PÚBLICA - COSIP",
+     "empenhado": 18497147.72,
+     "liquidado": 16277489.99,
+     "pago": 14427775.22,
+     "autorizado": 20215461.99,
+     "saldo_dotacao": 1718314.27
+    },
+    {
+     "nome": "2015 - MANUTENÇÃO DOS SERVIÇOS DE SAÚDE DA ATENÇÃO BÁSICA",
+     "empenhado": 12034792.05,
+     "liquidado": 10590617.0,
+     "pago": 9387137.8,
+     "autorizado": 13152778.2,
+     "saldo_dotacao": 1117986.15
+    },
+    {
+     "nome": "2022 - ENCARGOS COM CONVÊNIOS E PARCERIAS",
+     "empenhado": 11305914.01,
+     "liquidado": 9949204.33,
+     "pago": 8818612.93,
+     "autorizado": 12356190.17,
+     "saldo_dotacao": 1050276.16
+    },
+    {
+     "nome": "2029 - PAVIMENTAÇÃO E RECAPEAMENTO DE VIAS URBANAS",
+     "empenhado": 7442911.92,
+     "liquidado": 6549762.49,
+     "pago": 5805471.3,
+     "autorizado": 8134329.97,
+     "saldo_dotacao": 691418.05
+    },
+    {
+     "nome": "2036 - REGULARIZAÇÃO FUNDIÁRIA E URBANIZAÇÃO",
+     "empenhado": 6536963.49,
+     "liquidado": 5752527.87,
+     "pago": 5098831.52,
+     "autorizado": 7144222.39,
+     "saldo_dotacao": 607258.9
+    },
+    {
+     "nome": "2043 - AQUISIÇÃO DE MATERIAL DE CONSUMO",
+     "empenhado": 5758021.59,
+     "liquidado": 5067059.0,
+     "pago": 4491256.84,
+     "autorizado": 6292919.77,
+     "saldo_dotacao": 534898.18
+    },
+    {
+     "nome": "2050 - AQUISIÇÃO DE VEÍCULOS E EQUIPAMENTOS",
+     "empenhado": 2536379.52,
+     "liquidado": 2232013.98,
+     "pago": 1978376.03,
+     "autorizado": 2771999.48,
+     "saldo_dotacao": 235619.96
+    },
+    {
+     "nome": "2057 - OPERAÇÃO DO TRANSPORTE ESCOLAR",
+     "empenhado": 1798874.56,
+     "liquidado": 1583009.61,
+     "pago": 1403122.16,
+     "autorizado": 1965983.13,
+     "saldo_dotacao": 167108.57
+    },
+    {
+     "nome": "2064 - MANUTENÇÃO DAS ATIVIDADES ADMINISTRATIVAS",
+     "empenhado": 1287828.18,
+     "liquidado": 1133288.8,
+     "pago": 1004505.98,
+     "autorizado": 1407462.49,
+     "saldo_dotacao": 119634.31
+    },
+    {
+     "nome": "2071 - CONTRATAÇÃO DE SERVIÇOS DE TERCEIROS - PESSOA JURÍDICA",
+     "empenhado": 1141166.97,
+     "liquidado": 1004226.93,
+     "pago": 890110.24,
+     "autorizado": 1247177.02,
+     "saldo_dotacao": 106010.05
+    }
+   ]
+  },
+  {
+   "codigo": "09",
+   "nome": "SECRETARIA MUNICIPAL DE INFRAESTRUTURA, OBRAS E SERVIÇOS PÚBLICOS",
+   "nome_curto": "Infraestrutura, Obras e Serviços Públicos",
+   "empenhado": 41300000.0,
+   "liquidado": 34900624.74,
+   "pago": 31104125.29,
+   "autorizado": 41675075.68,
+   "saldo_dotacao": 375075.68,
+   "pct_dotacao_usada": 99.1,
+   "hoje": {
+    "empenhado": 22863.92,
+    "liquidado": 394754.15,
+    "pago": 0.0
+   },
+   "meses": [
+    {
+     "mes": 1,
+     "empenhado": 2829797.2,
+     "liquidado": 1955747.28,
+     "pago": 2147060.7
+    },
+    {
+     "mes": 2,
+     "empenhado": 3417509.37,
+     "liquidado": 1907069.32,
+     "pago": 2169488.08
+    },
+    {
+     "mes": 3,
+     "empenhado": 3206325.67,
+     "liquidado": 2576245.54,
+     "pago": 2338654.22
+    },
+    {
+     "mes": 4,
+     "empenhado": 3528772.21,
+     "liquidado": 3072769.78,
+     "pago": 2360103.29
+    },
+    {
+     "mes": 5,
+     "empenhado": 3517130.31,
+     "liquidado": 2801502.45,
+     "pago": 2796115.85
+    },
+    {
+     "mes": 6,
+     "empenhado": 4106698.82,
+     "liquidado": 2747901.1,
+     "pago": 2881435.9
+    },
+    {
+     "mes": 7,
+     "empenhado": 4345165.9,
+     "liquidado": 3570991.87,
+     "pago": 3097298.67
+    },
+    {
+     "mes": 8,
+     "empenhado": 3494959.95,
+     "liquidado": 3566989.18,
+     "pago": 3408303.96
+    },
+    {
+     "mes": 9,
+     "empenhado": 3498680.35,
+     "liquidado": 3315873.91,
+     "pago": 2705011.94
+    },
+    {
+     "mes": 10,
+     "empenhado": 4461277.22,
+     "liquidado": 3551251.23,
+     "pago": 2793026.15
+    },
+    {
+     "mes": 11,
+     "empenhado": 3818509.3,
+     "liquidado": 4210920.67,
+     "pago": 2924972.58
+    },
+    {
+     "mes": 12,
+     "empenhado": 1075173.7,
+     "liquidado": 1623362.41,
+     "pago": 1482653.95
+    }
+   ],
+   "maiores_credores": [
+    {
+     "nome": "COOPERATIVA DE TRANSPORTE ESCOLAR DO ARAGUAIA",
+     "empenhado": 4683253.25,
+     "liquidado": 4276013.84,
+     "pago": 4072394.13
+    },
+    {
+     "nome": "SUPERMERCADO CENTRAL DO VALE LTDA",
+     "empenhado": 4059443.88,
+     "liquidado": 3706448.76,
+     "pago": 3529951.2
+    },
+    {
+     "nome": "MUNICIPIO DE BARRA DO GARCAS - FOLHA DE PAGAMENTO",
+     "empenhado": 4041931.38,
+     "liquidado": 3690459.09,
+     "pago": 3514722.94
+    },
+    {
+     "nome": "EMPRESA BRASILEIRA DE CORREIOS E TELEGRAFOS",
+     "empenhado": 2392620.76,
+     "liquidado": 2184566.78,
+     "pago": 2080539.79
+    },
+    {
+     "nome": "MEDICAL DISTRIBUIDORA DE MEDICAMENTOS EIRELI",
+     "empenhado": 2304799.29,
+     "liquidado": 2104381.97,
+     "pago": 2004173.3
+    },
+    {
+     "nome": "POSTO RIO VERMELHO COMBUSTIVEIS LTDA",
+     "empenhado": 1869347.23,
+     "liquidado": 1706795.3,
+     "pago": 1625519.33
+    },
+    {
+     "nome": "J. M. SERVICOS DE LIMPEZA E CONSERVACAO LTDA",
+     "empenhado": 1357409.91,
+     "liquidado": 1239374.26,
+     "pago": 1180356.44
+    },
+    {
+     "nome": "ASSOCIACAO BENEFICENTE SAO CAMILO DE BARRA DO GARCAS",
+     "empenhado": 537024.91,
+     "liquidado": 490327.09,
+     "pago": 466978.18
+    },
+    {
+     "nome": "PAPELARIA E INFORMATICA BARRA LTDA",
+     "empenhado": 213028.64,
+     "liquidado": 194504.42,
+     "pago": 185242.3
+    },
+    {
+     "nome": "TECNOLOGIA E SISTEMAS CERRADO LTDA ME",
+     "empenhado": 2987.18,
+     "liquidado": 2727.43,
+     "pago": 2597.55
+    }
+   ],
+   "acoes": [
+    {
+     "nome": "2009 - PROGRAMA DE ALIMENTAÇÃO ESCOLAR - PNAE",
+     "empenhado": 7324530.09,
+     "liquidado": 6445586.48,
+     "pago": 5713133.47,
+     "autorizado": 7391049.54,
+     "saldo_dotacao": 66519.45
+    },
+    {
+     "nome": "2016 - PAVIMENTAÇÃO E RECAPEAMENTO DE VIAS URBANAS",
+     "empenhado": 6100258.26,
+     "liquidado": 5368227.27,
+     "pago": 4758201.44,
+     "autorizado": 6155659.19,
+     "saldo_dotacao": 55400.93
+    },
+    {
+     "nome": "2023 - AQUISIÇÃO DE MATERIAL DE CONSUMO",
+     "empenhado": 5527144.56,
+     "liquidado": 4863887.21,
+     "pago": 4311172.76,
+     "autorizado": 5577340.63,
+     "saldo_dotacao": 50196.07
+    },
+    {
+     "nome": "2030 - MANUTENÇÃO DA ILUMINAÇÃO PÚBLICA - COSIP",
+     "empenhado": 4124130.71,
+     "liquidado": 3629235.02,
+     "pago": 3216821.95,
+     "autorizado": 4161584.97,
+     "saldo_dotacao": 37454.26
+    },
+    {
+     "nome": "2037 - MANUTENÇÃO DOS SERVIÇOS DE SAÚDE DA ATENÇÃO BÁSICA",
+     "empenhado": 3874871.86,
+     "liquidado": 3409887.24,
+     "pago": 3022400.05,
+     "autorizado": 3910062.42,
+     "saldo_dotacao": 35190.56
+    },
+    {
+     "nome": "2044 - REGULARIZAÇÃO FUNDIÁRIA E URBANIZAÇÃO",
+     "empenhado": 2737651.49,
+     "liquidado": 2409133.31,
+     "pago": 2135368.16,
+     "autorizado": 2762514.12,
+     "saldo_dotacao": 24862.63
+    },
+    {
+     "nome": "2051 - PAGAMENTO DE PESSOAL E ENCARGOS SOCIAIS",
+     "empenhado": 1994324.24,
+     "liquidado": 1755005.33,
+     "pago": 1555572.91,
+     "autorizado": 2012436.17,
+     "saldo_dotacao": 18111.93
+    },
+    {
+     "nome": "2058 - CONSTRUÇÃO E REFORMA DE PRÉDIOS PÚBLICOS",
+     "empenhado": 1232701.18,
+     "liquidado": 1084777.04,
+     "pago": 961506.92,
+     "autorizado": 1243896.25,
+     "saldo_dotacao": 11195.07
+    },
+    {
+     "nome": "2065 - ENCARGOS COM CONVÊNIOS E PARCERIAS",
+     "empenhado": 1156229.87,
+     "liquidado": 1017482.29,
+     "pago": 901859.3,
+     "autorizado": 1166730.44,
+     "saldo_dotacao": 10500.57
+    },
+    {
+     "nome": "2072 - AQUISIÇÃO DE VEÍCULOS E EQUIPAMENTOS",
+     "empenhado": 1033157.74,
+     "liquidado": 909178.81,
+     "pago": 805863.04,
+     "autorizado": 1042540.61,
+     "saldo_dotacao": 9382.87
+    }
+   ]
+  },
+  {
+   "codigo": "14",
+   "nome": "SECRETARIA MUNICIPAL DE DESENVOLVIMENTO URBANO E SUSTENTÁVEL",
+   "nome_curto": "Desenvolvimento Urbano e Sustentável",
+   "empenhado": 32491963.01,
+   "liquidado": 27467077.34,
+   "pago": 24366332.53,
+   "autorizado": 34130213.25,
+   "saldo_dotacao": 1638250.24,
+   "pct_dotacao_usada": 95.2,
+   "hoje": {
+    "empenhado": 19880.96,
+    "liquidado": 0.0,
+    "pago": 13776.14
+   },
+   "meses": [
+    {
+     "mes": 1,
+     "empenhado": 1827523.68,
+     "liquidado": 1746484.8,
+     "pago": 1557189.65
+    },
+    {
+     "mes": 2,
+     "empenhado": 2373597.79,
+     "liquidado": 1761990.37,
+     "pago": 1667817.97
+    },
+    {
+     "mes": 3,
+     "empenhado": 2911005.9,
+     "liquidado": 2040700.76,
+     "pago": 1489275.51
+    },
+    {
+     "mes": 4,
+     "empenhado": 2669029.44,
+     "liquidado": 2172891.86,
+     "pago": 1990745.52
+    },
+    {
+     "mes": 5,
+     "empenhado": 2484587.39,
+     "liquidado": 2030402.88,
+     "pago": 1993201.36
+    },
+    {
+     "mes": 6,
+     "empenhado": 3516279.79,
+     "liquidado": 2189346.38,
+     "pago": 1917564.98
+    },
+    {
+     "mes": 7,
+     "empenhado": 2715119.23,
+     "liquidado": 2703944.31,
+     "pago": 2398108.18
+    },
+    {
+     "mes": 8,
+     "empenhado": 3430895.4,
+     "liquidado": 2769592.93,
+     "pago": 2347456.04
+    },
+    {
+     "mes": 9,
+     "empenhado": 2739548.37,
+     "liquidado": 2860640.57,
+     "pago": 2637171.88
+    },
+    {
+     "mes": 10,
+     "empenhado": 3047410.69,
+     "liquidado": 2747007.55,
+     "pago": 2498926.55
+    },
+    {
+     "mes": 11,
+     "empenhado": 3715401.01,
+     "liquidado": 3264624.74,
+     "pago": 2669891.94
+    },
+    {
+     "mes": 12,
+     "empenhado": 1061564.32,
+     "liquidado": 1179450.19,
+     "pago": 1198982.95
+    }
+   ],
+   "maiores_credores": [
+    {
+     "nome": "OFICINA MECANICA SANTA LUZIA LTDA",
+     "empenhado": 3947565.8,
+     "liquidado": 3604299.21,
+     "pago": 3432665.91
+    },
+    {
+     "nome": "ASSOCIACAO BENEFICENTE SAO CAMILO DE BARRA DO GARCAS",
+     "empenhado": 3406115.03,
+     "liquidado": 3109931.12,
+     "pago": 2961839.16
+    },
+    {
+     "nome": "CONSTRUTORA ARAGUAIA LTDA",
+     "empenhado": 2971327.93,
+     "liquidado": 2712951.59,
+     "pago": 2583763.42
+    },
+    {
+     "nome": "LOCADORA PANTANAL VEICULOS E MAQUINAS LTDA",
+     "empenhado": 2497011.85,
+     "liquidado": 2279880.38,
+     "pago": 2171314.65
+    },
+    {
+     "nome": "GRAFICA E EDITORA MATO GROSSO LTDA",
+     "empenhado": 2107395.41,
+     "liquidado": 1924143.64,
+     "pago": 1832517.75
+    },
+    {
+     "nome": "EMPRESA BRASILEIRA DE CORREIOS E TELEGRAFOS",
+     "empenhado": 895775.53,
+     "liquidado": 817882.0,
+     "pago": 778935.24
+    },
+    {
+     "nome": "PAPELARIA E INFORMATICA BARRA LTDA",
+     "empenhado": 760177.27,
+     "liquidado": 694074.9,
+     "pago": 661023.71
+    },
+    {
+     "nome": "POSTO RIO VERMELHO COMBUSTIVEIS LTDA",
+     "empenhado": 162082.15,
+     "liquidado": 147988.05,
+     "pago": 140941.0
+    },
+    {
+     "nome": "J. M. SERVICOS DE LIMPEZA E CONSERVACAO LTDA",
+     "empenhado": 47213.89,
+     "liquidado": 43108.34,
+     "pago": 41055.56
+    },
+    {
+     "nome": "ENERGISA MATO GROSSO - DISTRIBUIDORA DE ENERGIA S.A.",
+     "empenhado": 18104.58,
+     "liquidado": 16530.27,
+     "pago": 15743.11
+    }
+   ],
+   "acoes": [
+    {
+     "nome": "2014 - AQUISIÇÃO DE VEÍCULOS E EQUIPAMENTOS",
+     "empenhado": 9778004.53,
+     "liquidado": 8604643.99,
+     "pago": 7626843.53,
+     "autorizado": 10271013.16,
+     "saldo_dotacao": 493008.63
+    },
+    {
+     "nome": "2021 - MANUTENÇÃO DA ILUMINAÇÃO PÚBLICA - COSIP",
+     "empenhado": 4892963.64,
+     "liquidado": 4305808.0,
+     "pago": 3816511.64,
+     "autorizado": 5139667.69,
+     "saldo_dotacao": 246704.05
+    },
+    {
+     "nome": "2028 - AQUISIÇÃO DE MATERIAL DE CONSUMO",
+     "empenhado": 3855121.76,
+     "liquidado": 3392507.15,
+     "pago": 3006994.97,
+     "autorizado": 4049497.65,
+     "saldo_dotacao": 194375.89
+    },
+    {
+     "nome": "2035 - PAVIMENTAÇÃO E RECAPEAMENTO DE VIAS URBANAS",
+     "empenhado": 3143707.25,
+     "liquidado": 2766462.38,
+     "pago": 2452091.66,
+     "autorizado": 3302213.5,
+     "saldo_dotacao": 158506.25
+    },
+    {
+     "nome": "2042 - ENCARGOS COM CONVÊNIOS E PARCERIAS",
+     "empenhado": 1622843.46,
+     "liquidado": 1428102.24,
+     "pago": 1265817.9,
+     "autorizado": 1704667.5,
+     "saldo_dotacao": 81824.04
+    },
+    {
+     "nome": "2049 - CONTRATAÇÃO DE SERVIÇOS DE TERCEIROS - PESSOA JURÍDICA",
+     "empenhado": 1392368.14,
+     "liquidado": 1225283.96,
+     "pago": 1086047.15,
+     "autorizado": 1462571.58,
+     "saldo_dotacao": 70203.44
+    },
+    {
+     "nome": "2056 - CONSTRUÇÃO E REFORMA DE PRÉDIOS PÚBLICOS",
+     "empenhado": 946283.27,
+     "liquidado": 832729.28,
+     "pago": 738100.95,
+     "autorizado": 993995.03,
+     "saldo_dotacao": 47711.76
+    },
+    {
+     "nome": "2063 - PAGAMENTO DE PESSOAL E ENCARGOS SOCIAIS",
+     "empenhado": 880661.52,
+     "liquidado": 774982.14,
+     "pago": 686915.99,
+     "autorizado": 925064.62,
+     "saldo_dotacao": 44403.1
+    },
+    {
+     "nome": "2070 - MANUTENÇÃO DOS SERVIÇOS DE SAÚDE DA ATENÇÃO BÁSICA",
+     "empenhado": 597699.92,
+     "liquidado": 525975.93,
+     "pago": 466205.94,
+     "autorizado": 627836.05,
+     "saldo_dotacao": 30136.13
+    },
+    {
+     "nome": "2077 - MANUTENÇÃO DAS ATIVIDADES ADMINISTRATIVAS",
+     "empenhado": 508515.09,
+     "liquidado": 447493.28,
+     "pago": 396641.77,
+     "autorizado": 534154.51,
+     "saldo_dotacao": 25639.42
+    }
+   ]
+  },
+  {
+   "codigo": "18",
+   "nome": "SERVIÇO AUTÔNOMO DE ÁGUA E ESGOTO",
+   "nome_curto": "Serviço Autônomo de Água e Esgoto",
+   "empenhado": 23999999.99,
+   "liquidado": 20505796.7,
+   "pago": 19064867.53,
+   "autorizado": 29268292.67,
+   "saldo_dotacao": 5268292.68,
+   "pct_dotacao_usada": 82.0,
+   "hoje": {
+    "empenhado": 0.0,
+    "liquidado": 0.0,
+    "pago": 52655.59
+   },
+   "meses": [
+    {
+     "mes": 1,
+     "empenhado": 1560832.71,
+     "liquidado": 1345622.98,
+     "pago": 1363284.17
+    },
+    {
+     "mes": 2,
+     "empenhado": 1555377.43,
+     "liquidado": 1414485.58,
+     "pago": 1450687.94
+    },
+    {
+     "mes": 3,
+     "empenhado": 2308913.48,
+     "liquidado": 1363732.83,
+     "pago": 1102462.87
+    },
+    {
+     "mes": 4,
+     "empenhado": 1792025.76,
+     "liquidado": 1673543.42,
+     "pago": 1359968.18
+    },
+    {
+     "mes": 5,
+     "empenhado": 2005899.51,
+     "liquidado": 1666319.05,
+     "pago": 1856154.18
+    },
+    {
+     "mes": 6,
+     "empenhado": 2247121.2,
+     "liquidado": 1826153.19,
+     "pago": 1904642.42
+    },
+    {
+     "mes": 7,
+     "empenhado": 2509219.97,
+     "liquidado": 2165288.5,
+     "pago": 1612633.65
+    },
+    {
+     "mes": 8,
+     "empenhado": 2235762.73,
+     "liquidado": 2079177.89,
+     "pago": 1811032.62
+    },
+    {
+     "mes": 9,
+     "empenhado": 2032865.13,
+     "liquidado": 2254197.2,
+     "pago": 1861817.99
+    },
+    {
+     "mes": 10,
+     "empenhado": 2393884.01,
+     "liquidado": 1957340.63,
+     "pago": 2102171.76
+    },
+    {
+     "mes": 11,
+     "empenhado": 2717779.74,
+     "liquidado": 1980280.49,
+     "pago": 1905129.46
+    },
+    {
+     "mes": 12,
+     "empenhado": 640318.32,
+     "liquidado": 779654.94,
+     "pago": 734882.29
+    }
+   ],
+   "maiores_credores": [
+    {
+     "nome": "FERREIRA E IRMAOS MATERIAIS DE CONSTRUCAO",
+     "empenhado": 7409064.73,
+     "liquidado": 6764798.23,
+     "pago": 6442664.98
+    },
+    {
+     "nome": "ENERGISA MATO GROSSO - DISTRIBUIDORA DE ENERGIA S.A.",
+     "empenhado": 1387375.48,
+     "liquidado": 1266734.13,
+     "pago": 1206413.46
+    },
+    {
+     "nome": "POSTO RIO VERMELHO COMBUSTIVEIS LTDA",
+     "empenhado": 1348299.07,
+     "liquidado": 1231055.67,
+     "pago": 1172433.97
+    },
+    {
+     "nome": "ASSOCIACAO BENEFICENTE SAO CAMILO DE BARRA DO GARCAS",
+     "empenhado": 804576.04,
+     "liquidado": 734612.91,
+     "pago": 699631.34
+    },
+    {
+     "nome": "EMPRESA BRASILEIRA DE CORREIOS E TELEGRAFOS",
+     "empenhado": 653969.92,
+     "liquidado": 597102.97,
+     "pago": 568669.5
+    },
+    {
+     "nome": "COOPERATIVA DE TRANSPORTE ESCOLAR DO ARAGUAIA",
+     "empenhado": 645707.51,
+     "liquidado": 589559.03,
+     "pago": 561484.79
+    },
+    {
+     "nome": "LOCADORA PANTANAL VEICULOS E MAQUINAS LTDA",
+     "empenhado": 532285.91,
+     "liquidado": 486000.18,
+     "pago": 462857.31
+    },
+    {
+     "nome": "AGUAS DO CERRADO SANEAMENTO LTDA",
+     "empenhado": 243655.67,
+     "liquidado": 222468.23,
+     "pago": 211874.5
+    },
+    {
+     "nome": "SUPERMERCADO CENTRAL DO VALE LTDA",
+     "empenhado": 78760.51,
+     "liquidado": 71911.77,
+     "pago": 68487.4
+    },
+    {
+     "nome": "J. M. SERVICOS DE LIMPEZA E CONSERVACAO LTDA",
+     "empenhado": 51063.74,
+     "liquidado": 46623.41,
+     "pago": 44403.25
+    }
+   ],
+   "acoes": [
+    {
+     "nome": "2018 - MANUTENÇÃO DA ILUMINAÇÃO PÚBLICA - COSIP",
+     "empenhado": 4114460.43,
+     "liquidado": 3620725.18,
+     "pago": 3209279.14,
+     "autorizado": 5017634.67,
+     "saldo_dotacao": 903174.24
+    },
+    {
+     "nome": "2025 - PROGRAMA DE ALIMENTAÇÃO ESCOLAR - PNAE",
+     "empenhado": 3900092.12,
+     "liquidado": 3432081.07,
+     "pago": 3042071.85,
+     "autorizado": 4756209.9,
+     "saldo_dotacao": 856117.78
+    },
+    {
+     "nome": "2032 - PAVIMENTAÇÃO E RECAPEAMENTO DE VIAS URBANAS",
+     "empenhado": 3862284.89,
+     "liquidado": 3398810.7,
+     "pago": 3012582.21,
+     "autorizado": 4710103.52,
+     "saldo_dotacao": 847818.63
+    },
+    {
+     "nome": "2039 - PAGAMENTO DE PESSOAL E ENCARGOS SOCIAIS",
+     "empenhado": 2816752.76,
+     "liquidado": 2478742.43,
+     "pago": 2197067.15,
+     "autorizado": 3435064.34,
+     "saldo_dotacao": 618311.58
+    },
+    {
+     "nome": "2046 - REGULARIZAÇÃO FUNDIÁRIA E URBANIZAÇÃO",
+     "empenhado": 2083176.49,
+     "liquidado": 1833195.31,
+     "pago": 1624877.66,
+     "autorizado": 2540459.13,
+     "saldo_dotacao": 457282.64
+    },
+    {
+     "nome": "2053 - OPERAÇÃO DO TRANSPORTE ESCOLAR",
+     "empenhado": 1858503.42,
+     "liquidado": 1635483.01,
+     "pago": 1449632.67,
+     "autorizado": 2266467.59,
+     "saldo_dotacao": 407964.17
+    },
+    {
+     "nome": "2060 - CONSTRUÇÃO E REFORMA DE PRÉDIOS PÚBLICOS",
+     "empenhado": 741064.44,
+     "liquidado": 652136.71,
+     "pago": 578030.26,
+     "autorizado": 903737.12,
+     "saldo_dotacao": 162672.68
+    },
+    {
+     "nome": "2067 - MANUTENÇÃO DAS ATIVIDADES ADMINISTRATIVAS",
+     "empenhado": 510536.83,
+     "liquidado": 449272.41,
+     "pago": 398218.73,
+     "autorizado": 622605.89,
+     "saldo_dotacao": 112069.06
+    },
+    {
+     "nome": "2074 - ENCARGOS COM CONVÊNIOS E PARCERIAS",
+     "empenhado": 286604.31,
+     "liquidado": 252211.79,
+     "pago": 223551.36,
+     "autorizado": 349517.45,
+     "saldo_dotacao": 62913.14
+    },
+    {
+     "nome": "2081 - AQUISIÇÃO DE MATERIAL DE CONSUMO",
+     "empenhado": 226524.31,
+     "liquidado": 199341.39,
+     "pago": 176688.96,
+     "autorizado": 276249.16,
+     "saldo_dotacao": 49724.85
+    }
+   ]
+  },
+  {
+   "codigo": "17",
+   "nome": "INSTITUTO DE PREVIDÊNCIA DOS SERVIDORES MUNICIPAIS",
+   "nome_curto": "Instituto de Previdência dos Servidores Municipais",
+   "empenhado": 18700000.01,
+   "liquidado": 16366971.48,
+   "pago": 14848848.01,
+   "autorizado": 20777777.79,
+   "saldo_dotacao": 2077777.78,
+   "pct_dotacao_usada": 90.0,
+   "hoje": {
+    "empenhado": 17659.47,
+    "liquidado": 0.0,
+    "pago": 0.0
+   },
+   "meses": [
+    {
+     "mes": 1,
+     "empenhado": 1044233.22,
+     "liquidado": 1034316.83,
+     "pago": 856089.37
+    },
+    {
+     "mes": 2,
+     "empenhado": 1220323.73,
+     "liquidado": 952702.77,
+     "pago": 878520.78
+    },
+    {
+     "mes": 3,
+     "empenhado": 1724392.56,
+     "liquidado": 1125453.3,
+     "pago": 963333.27
+    },
+    {
+     "mes": 4,
+     "empenhado": 1642131.12,
+     "liquidado": 1457968.14,
+     "pago": 1145812.11
+    },
+    {
+     "mes": 5,
+     "empenhado": 1696421.25,
+     "liquidado": 1571763.75,
+     "pago": 1433807.64
+    },
+    {
+     "mes": 6,
+     "empenhado": 1545930.4,
+     "liquidado": 1223673.7,
+     "pago": 1144519.55
+    },
+    {
+     "mes": 7,
+     "empenhado": 1793235.72,
+     "liquidado": 1581020.98,
+     "pago": 1464898.25
+    },
+    {
+     "mes": 8,
+     "empenhado": 1738142.49,
+     "liquidado": 1528838.2,
+     "pago": 1606719.7
+    },
+    {
+     "mes": 9,
+     "empenhado": 1671848.27,
+     "liquidado": 1797475.5,
+     "pago": 1636620.47
+    },
+    {
+     "mes": 10,
+     "empenhado": 2044191.74,
+     "liquidado": 1691136.96,
+     "pago": 1656799.85
+    },
+    {
+     "mes": 11,
+     "empenhado": 2049119.84,
+     "liquidado": 1775412.22,
+     "pago": 1429847.46
+    },
+    {
+     "mes": 12,
+     "empenhado": 530029.67,
+     "liquidado": 627209.13,
+     "pago": 631879.56
+    }
+   ],
+   "maiores_credores": [
+    {
+     "nome": "MUNICIPIO DE BARRA DO GARCAS - FOLHA DE PAGAMENTO",
+     "empenhado": 3194726.58,
+     "liquidado": 2916924.27,
+     "pago": 2778023.11
+    },
+    {
+     "nome": "FERREIRA E IRMAOS MATERIAIS DE CONSTRUCAO",
+     "empenhado": 2423530.1,
+     "liquidado": 2212788.35,
+     "pago": 2107417.48
+    },
+    {
+     "nome": "TECNOLOGIA E SISTEMAS CERRADO LTDA ME",
+     "empenhado": 1380174.67,
+     "liquidado": 1260159.48,
+     "pago": 1200151.89
+    },
+    {
+     "nome": "MEDICAL DISTRIBUIDORA DE MEDICAMENTOS EIRELI",
+     "empenhado": 1276412.38,
+     "liquidado": 1165420.0,
+     "pago": 1109923.81
+    },
+    {
+     "nome": "J. M. SERVICOS DE LIMPEZA E CONSERVACAO LTDA",
+     "empenhado": 807675.38,
+     "liquidado": 737442.74,
+     "pago": 702326.42
+    },
+    {
+     "nome": "COOPERATIVA DE TRANSPORTE ESCOLAR DO ARAGUAIA",
+     "empenhado": 415593.08,
+     "liquidado": 379454.55,
+     "pago": 361385.29
+    },
+    {
+     "nome": "LOCADORA PANTANAL VEICULOS E MAQUINAS LTDA",
+     "empenhado": 380356.12,
+     "liquidado": 347281.67,
+     "pago": 330744.45
+    },
+    {
+     "nome": "ENERGISA MATO GROSSO - DISTRIBUIDORA DE ENERGIA S.A.",
+     "empenhado": 300137.95,
+     "liquidado": 274039.0,
+     "pago": 260989.52
+    },
+    {
+     "nome": "ASSOCIACAO BENEFICENTE SAO CAMILO DE BARRA DO GARCAS",
+     "empenhado": 56650.81,
+     "liquidado": 51724.65,
+     "pago": 49261.57
+    },
+    {
+     "nome": "AGUAS DO CERRADO SANEAMENTO LTDA",
+     "empenhado": 10448.06,
+     "liquidado": 9539.53,
+     "pago": 9085.27
+    }
+   ],
+   "acoes": [
+    {
+     "nome": "2017 - REGULARIZAÇÃO FUNDIÁRIA E URBANIZAÇÃO",
+     "empenhado": 4555671.55,
+     "liquidado": 4008990.96,
+     "pago": 3553423.81,
+     "autorizado": 5061857.28,
+     "saldo_dotacao": 506185.73
+    },
+    {
+     "nome": "2024 - PROGRAMA DE ALIMENTAÇÃO ESCOLAR - PNAE",
+     "empenhado": 2690262.31,
+     "liquidado": 2367430.83,
+     "pago": 2098404.6,
+     "autorizado": 2989180.34,
+     "saldo_dotacao": 298918.03
+    },
+    {
+     "nome": "2031 - MANUTENÇÃO DA ILUMINAÇÃO PÚBLICA - COSIP",
+     "empenhado": 2358698.95,
+     "liquidado": 2075655.08,
+     "pago": 1839785.18,
+     "autorizado": 2620776.61,
+     "saldo_dotacao": 262077.66
+    },
+    {
+     "nome": "2038 - MANUTENÇÃO DOS SERVIÇOS DE SAÚDE DA ATENÇÃO BÁSICA",
+     "empenhado": 1784576.12,
+     "liquidado": 1570426.99,
+     "pago": 1391969.37,
+     "autorizado": 1982862.36,
+     "saldo_dotacao": 198286.24
+    },
+    {
+     "nome": "2045 - ENCARGOS COM CONVÊNIOS E PARCERIAS",
+     "empenhado": 1539348.22,
+     "liquidado": 1354626.43,
+     "pago": 1200691.61,
+     "autorizado": 1710386.91,
+     "saldo_dotacao": 171038.69
+    },
+    {
+     "nome": "2052 - AQUISIÇÃO DE MATERIAL DE CONSUMO",
+     "empenhado": 855264.83,
+     "liquidado": 752633.05,
+     "pago": 667106.57,
+     "autorizado": 950294.26,
+     "saldo_dotacao": 95029.43
+    },
+    {
+     "nome": "2059 - AQUISIÇÃO DE VEÍCULOS E EQUIPAMENTOS",
+     "empenhado": 828871.22,
+     "liquidado": 729406.67,
+     "pago": 646519.55,
+     "autorizado": 920968.02,
+     "saldo_dotacao": 92096.8
+    },
+    {
+     "nome": "2066 - PAVIMENTAÇÃO E RECAPEAMENTO DE VIAS URBANAS",
+     "empenhado": 640560.6,
+     "liquidado": 563693.33,
+     "pago": 499637.27,
+     "autorizado": 711734.0,
+     "saldo_dotacao": 71173.4
+    },
+    {
+     "nome": "2073 - MANUTENÇÃO DAS ATIVIDADES ADMINISTRATIVAS",
+     "empenhado": 404207.32,
+     "liquidado": 355702.44,
+     "pago": 315281.71,
+     "autorizado": 449119.24,
+     "saldo_dotacao": 44911.92
+    },
+    {
+     "nome": "2080 - CONTRATAÇÃO DE SERVIÇOS DE TERCEIROS - PESSOA JURÍDICA",
+     "empenhado": 237538.91,
+     "liquidado": 209034.24,
+     "pago": 185280.35,
+     "autorizado": 263932.12,
+     "saldo_dotacao": 26393.21
+    }
+   ]
+  },
+  {
+   "codigo": "05",
+   "nome": "SECRETARIA MUNICIPAL DE ADMINISTRAÇÃO",
+   "nome_curto": "Administração",
+   "empenhado": 14800000.01,
+   "liquidado": 12521248.78,
+   "pago": 10902018.96,
+   "autorizado": 18734177.23,
+   "saldo_dotacao": 3934177.22,
+   "pct_dotacao_usada": 79.0,
+   "hoje": {
+    "empenhado": 11429.79,
+    "liquidado": 2630.19,
+    "pago": 0.0
+   },
+   "meses": [
+    {
+     "mes": 1,
+     "empenhado": 999973.1,
+     "liquidado": 913541.41,
+     "pago": 704354.42
+    },
+    {
+     "mes": 2,
+     "empenhado": 984101.3,
+     "liquidado": 714032.2,
+     "pago": 746239.47
+    },
+    {
+     "mes": 3,
+     "empenhado": 1049756.14,
+     "liquidado": 1074602.38,
+     "pago": 675801.25
+    },
+    {
+     "mes": 4,
+     "empenhado": 1112023.36,
+     "liquidado": 972456.83,
+     "pago": 904364.98
+    },
+    {
+     "mes": 5,
+     "empenhado": 1161675.42,
+     "liquidado": 1225577.21,
+     "pago": 827235.99
+    },
+    {
+     "mes": 6,
+     "empenhado": 1528484.74,
+     "liquidado": 1000513.88,
+     "pago": 1096817.42
+    },
+    {
+     "mes": 7,
+     "empenhado": 1570869.34,
+     "liquidado": 1068527.77,
+     "pago": 983858.18
+    },
+    {
+     "mes": 8,
+     "empenhado": 1286573.47,
+     "liquidado": 1186999.43,
+     "pago": 1166249.27
+    },
+    {
+     "mes": 9,
+     "empenhado": 1436358.15,
+     "liquidado": 1293782.36,
+     "pago": 1173641.83
+    },
+    {
+     "mes": 10,
+     "empenhado": 1484895.24,
+     "liquidado": 1143089.8,
+     "pago": 1150229.43
+    },
+    {
+     "mes": 11,
+     "empenhado": 1751960.15,
+     "liquidado": 1388162.37,
+     "pago": 1049646.6
+    },
+    {
+     "mes": 12,
+     "empenhado": 433329.6,
+     "liquidado": 539963.14,
+     "pago": 423580.12
+    }
+   ],
+   "maiores_credores": [
+    {
+     "nome": "MEDICAL DISTRIBUIDORA DE MEDICAMENTOS EIRELI",
+     "empenhado": 2418919.27,
+     "liquidado": 2208578.46,
+     "pago": 2103408.06
+    },
+    {
+     "nome": "OFICINA MECANICA SANTA LUZIA LTDA",
+     "empenhado": 1276702.27,
+     "liquidado": 1165684.68,
+     "pago": 1110175.89
+    },
+    {
+     "nome": "SUPERMERCADO CENTRAL DO VALE LTDA",
+     "empenhado": 1001914.56,
+     "liquidado": 914791.55,
+     "pago": 871230.05
+    },
+    {
+     "nome": "FERREIRA E IRMAOS MATERIAIS DE CONSTRUCAO",
+     "empenhado": 666901.36,
+     "liquidado": 608909.94,
+     "pago": 579914.23
+    },
+    {
+     "nome": "ASSOCIACAO BENEFICENTE SAO CAMILO DE BARRA DO GARCAS",
+     "empenhado": 643993.28,
+     "liquidado": 587993.87,
+     "pago": 559994.16
+    },
+    {
+     "nome": "LOCADORA PANTANAL VEICULOS E MAQUINAS LTDA",
+     "empenhado": 582312.34,
+     "liquidado": 531676.49,
+     "pago": 506358.56
+    },
+    {
+     "nome": "GRAFICA E EDITORA MATO GROSSO LTDA",
+     "empenhado": 550438.04,
+     "liquidado": 502573.86,
+     "pago": 478641.77
+    },
+    {
+     "nome": "PAPELARIA E INFORMATICA BARRA LTDA",
+     "empenhado": 245188.51,
+     "liquidado": 223867.77,
+     "pago": 213207.4
+    },
+    {
+     "nome": "COOPERATIVA DE TRANSPORTE ESCOLAR DO ARAGUAIA",
+     "empenhado": 136022.97,
+     "liquidado": 124194.88,
+     "pago": 118280.84
+    },
+    {
+     "nome": "POSTO RIO VERMELHO COMBUSTIVEIS LTDA",
+     "empenhado": 0.49,
+     "liquidado": 0.45,
+     "pago": 0.43
+    }
+   ],
+   "acoes": [
+    {
+     "nome": "2005 - REGULARIZAÇÃO FUNDIÁRIA E URBANIZAÇÃO",
+     "empenhado": 2589156.3,
+     "liquidado": 2278457.54,
+     "pago": 2019541.91,
+     "autorizado": 3277413.04,
+     "saldo_dotacao": 688256.74
+    },
+    {
+     "nome": "2012 - ENCARGOS COM CONVÊNIOS E PARCERIAS",
+     "empenhado": 2124054.03,
+     "liquidado": 1869167.55,
+     "pago": 1656762.14,
+     "autorizado": 2688675.99,
+     "saldo_dotacao": 564621.96
+    },
+    {
+     "nome": "2019 - PAGAMENTO DE PESSOAL E ENCARGOS SOCIAIS",
+     "empenhado": 1781518.04,
+     "liquidado": 1567735.88,
+     "pago": 1389584.07,
+     "autorizado": 2255086.13,
+     "saldo_dotacao": 473568.09
+    },
+    {
+     "nome": "2026 - MANUTENÇÃO DOS SERVIÇOS DE SAÚDE DA ATENÇÃO BÁSICA",
+     "empenhado": 1629016.8,
+     "liquidado": 1433534.78,
+     "pago": 1270633.1,
+     "autorizado": 2062046.58,
+     "saldo_dotacao": 433029.78
+    },
+    {
+     "nome": "2033 - AQUISIÇÃO DE VEÍCULOS E EQUIPAMENTOS",
+     "empenhado": 1439419.64,
+     "liquidado": 1266689.28,
+     "pago": 1122747.32,
+     "autorizado": 1822050.18,
+     "saldo_dotacao": 382630.54
+    },
+    {
+     "nome": "2040 - OPERAÇÃO DO TRANSPORTE ESCOLAR",
+     "empenhado": 1077378.29,
+     "liquidado": 948092.9,
+     "pago": 840355.07,
+     "autorizado": 1363769.99,
+     "saldo_dotacao": 286391.7
+    },
+    {
+     "nome": "2047 - MANUTENÇÃO DAS ATIVIDADES ADMINISTRATIVAS",
+     "empenhado": 969911.81,
+     "liquidado": 853522.39,
+     "pago": 756531.21,
+     "autorizado": 1227736.47,
+     "saldo_dotacao": 257824.66
+    },
+    {
+     "nome": "2054 - PROGRAMA DE ALIMENTAÇÃO ESCOLAR - PNAE",
+     "empenhado": 654591.09,
+     "liquidado": 576040.16,
+     "pago": 510581.05,
+     "autorizado": 828596.32,
+     "saldo_dotacao": 174005.23
+    },
+    {
+     "nome": "2061 - AQUISIÇÃO DE MATERIAL DE CONSUMO",
+     "empenhado": 182370.27,
+     "liquidado": 160485.84,
+     "pago": 142248.81,
+     "autorizado": 230848.44,
+     "saldo_dotacao": 48478.17
+    },
+    {
+     "nome": "2068 - MANUTENÇÃO DA ILUMINAÇÃO PÚBLICA - COSIP",
+     "empenhado": 132583.74,
+     "liquidado": 116673.69,
+     "pago": 103415.32,
+     "autorizado": 167827.52,
+     "saldo_dotacao": 35243.78
+    }
+   ]
+  },
+  {
+   "codigo": "10",
+   "nome": "SECRETARIA MUNICIPAL DE ASSISTÊNCIA SOCIAL",
+   "nome_curto": "Assistência Social",
+   "empenhado": 12899999.99,
+   "liquidado": 10737023.16,
+   "pago": 10531845.96,
+   "autorizado": 15357142.85,
+   "saldo_dotacao": 2457142.86,
+   "pct_dotacao_usada": 84.0,
+   "hoje": {
+    "empenhado": 0.0,
+    "liquidado": 7141.57,
+    "pago": 0.0
+   },
+   "meses": [
+    {
+     "mes": 1,
+     "empenhado": 771350.29,
+     "liquidado": 703660.18,
+     "pago": 785094.49
+    },
+    {
+     "mes": 2,
+     "empenhado": 930601.72,
+     "liquidado": 782388.4,
+     "pago": 768814.81
+    },
+    {
+     "mes": 3,
+     "empenhado": 1213970.0,
+     "liquidado": 793972.33,
+     "pago": 676160.87
+    },
+    {
+     "mes": 4,
+     "empenhado": 1108992.35,
+     "liquidado": 979549.9,
+     "pago": 706496.38
+    },
+    {
+     "mes": 5,
+     "empenhado": 1072438.81,
+     "liquidado": 819557.12,
+     "pago": 1002980.82
+    },
+    {
+     "mes": 6,
+     "empenhado": 1160267.79,
+     "liquidado": 1055797.61,
+     "pago": 911652.3
+    },
+    {
+     "mes": 7,
+     "empenhado": 1079619.29,
+     "liquidado": 1074104.06,
+     "pago": 971365.77
+    },
+    {
+     "mes": 8,
+     "empenhado": 1141874.01,
+     "liquidado": 958782.29,
+     "pago": 1028840.0
+    },
+    {
+     "mes": 9,
+     "empenhado": 1282919.52,
+     "liquidado": 933532.27,
+     "pago": 956361.69
+    },
+    {
+     "mes": 10,
+     "empenhado": 1373433.62,
+     "liquidado": 1055995.57,
+     "pago": 1129147.87
+    },
+    {
+     "mes": 11,
+     "empenhado": 1426874.77,
+     "liquidado": 1173818.11,
+     "pago": 1173943.89
+    },
+    {
+     "mes": 12,
+     "empenhado": 337657.82,
+     "liquidado": 405865.32,
+     "pago": 420987.07
+    }
+   ],
+   "maiores_credores": [
+    {
+     "nome": "PAPELARIA E INFORMATICA BARRA LTDA",
+     "empenhado": 1499146.41,
+     "liquidado": 1368785.85,
+     "pago": 1303605.57
+    },
+    {
+     "nome": "EMPRESA BRASILEIRA DE CORREIOS E TELEGRAFOS",
+     "empenhado": 1356223.7,
+     "liquidado": 1238291.21,
+     "pago": 1179324.96
+    },
+    {
+     "nome": "J. M. SERVICOS DE LIMPEZA E CONSERVACAO LTDA",
+     "empenhado": 1178545.47,
+     "liquidado": 1076063.26,
+     "pago": 1024822.15
+    },
+    {
+     "nome": "AGUAS DO CERRADO SANEAMENTO LTDA",
+     "empenhado": 1166808.15,
+     "liquidado": 1065346.57,
+     "pago": 1014615.78
+    },
+    {
+     "nome": "GRAFICA E EDITORA MATO GROSSO LTDA",
+     "empenhado": 907005.08,
+     "liquidado": 828135.07,
+     "pago": 788700.07
+    },
+    {
+     "nome": "ASSOCIACAO BENEFICENTE SAO CAMILO DE BARRA DO GARCAS",
+     "empenhado": 365602.17,
+     "liquidado": 333810.68,
+     "pago": 317914.93
+    },
+    {
+     "nome": "OFICINA MECANICA SANTA LUZIA LTDA",
+     "empenhado": 310771.17,
+     "liquidado": 283747.59,
+     "pago": 270235.8
+    },
+    {
+     "nome": "MEDICAL DISTRIBUIDORA DE MEDICAMENTOS EIRELI",
+     "empenhado": 221754.34,
+     "liquidado": 202471.35,
+     "pago": 192829.86
+    },
+    {
+     "nome": "CONSTRUTORA ARAGUAIA LTDA",
+     "empenhado": 172239.21,
+     "liquidado": 157261.89,
+     "pago": 149773.23
+    },
+    {
+     "nome": "POSTO RIO VERMELHO COMBUSTIVEIS LTDA",
+     "empenhado": 88878.03,
+     "liquidado": 81149.5,
+     "pago": 77285.24
+    }
+   ],
+   "acoes": [
+    {
+     "nome": "2010 - PAVIMENTAÇÃO E RECAPEAMENTO DE VIAS URBANAS",
+     "empenhado": 2194036.85,
+     "liquidado": 1930752.43,
+     "pago": 1711348.74,
+     "autorizado": 2611948.63,
+     "saldo_dotacao": 417911.78
+    },
+    {
+     "nome": "2017 - CONSTRUÇÃO E REFORMA DE PRÉDIOS PÚBLICOS",
+     "empenhado": 2172936.99,
+     "liquidado": 1912184.55,
+     "pago": 1694890.85,
+     "autorizado": 2586829.75,
+     "saldo_dotacao": 413892.76
+    },
+    {
+     "nome": "2024 - REGULARIZAÇÃO FUNDIÁRIA E URBANIZAÇÃO",
+     "empenhado": 1541158.36,
+     "liquidado": 1356219.36,
+     "pago": 1202103.52,
+     "autorizado": 1834712.33,
+     "saldo_dotacao": 293553.97
+    },
+    {
+     "nome": "2031 - MANUTENÇÃO DAS ATIVIDADES ADMINISTRATIVAS",
+     "empenhado": 1073328.19,
+     "liquidado": 944528.81,
+     "pago": 837195.99,
+     "autorizado": 1277771.65,
+     "saldo_dotacao": 204443.46
+    },
+    {
+     "nome": "2038 - OPERAÇÃO DO TRANSPORTE ESCOLAR",
+     "empenhado": 880150.5,
+     "liquidado": 774532.44,
+     "pago": 686517.39,
+     "autorizado": 1047798.21,
+     "saldo_dotacao": 167647.71
+    },
+    {
+     "nome": "2045 - MANUTENÇÃO DA ILUMINAÇÃO PÚBLICA - COSIP",
+     "empenhado": 814593.79,
+     "liquidado": 716842.54,
+     "pago": 635383.16,
+     "autorizado": 969754.51,
+     "saldo_dotacao": 155160.72
+    },
+    {
+     "nome": "2052 - CONTRATAÇÃO DE SERVIÇOS DE TERCEIROS - PESSOA JURÍDICA",
+     "empenhado": 795876.7,
+     "liquidado": 700371.5,
+     "pago": 620783.83,
+     "autorizado": 947472.26,
+     "saldo_dotacao": 151595.56
+    },
+    {
+     "nome": "2059 - ENCARGOS COM CONVÊNIOS E PARCERIAS",
+     "empenhado": 697339.57,
+     "liquidado": 613658.82,
+     "pago": 543924.86,
+     "autorizado": 830166.15,
+     "saldo_dotacao": 132826.58
+    },
+    {
+     "nome": "2066 - AQUISIÇÃO DE MATERIAL DE CONSUMO",
+     "empenhado": 657151.82,
+     "liquidado": 578293.6,
+     "pago": 512578.42,
+     "autorizado": 782323.6,
+     "saldo_dotacao": 125171.78
+    },
+    {
+     "nome": "2073 - MANUTENÇÃO DOS SERVIÇOS DE SAÚDE DA ATENÇÃO BÁSICA",
+     "empenhado": 138427.22,
+     "liquidado": 121815.95,
+     "pago": 107973.23,
+     "autorizado": 164794.31,
+     "saldo_dotacao": 26367.09
+    }
+   ]
+  },
+  {
+   "codigo": "06",
+   "nome": "SECRETARIA MUNICIPAL DE PLANEJAMENTO E FINANÇAS",
+   "nome_curto": "Planejamento e Finanças",
+   "empenhado": 11500000.0,
+   "liquidado": 9641575.25,
+   "pago": 8601520.94,
+   "autorizado": 13372093.02,
+   "saldo_dotacao": 1872093.02,
+   "pct_dotacao_usada": 86.0,
+   "hoje": {
+    "empenhado": 235436.32,
+    "liquidado": 48809.7,
+    "pago": 66940.39
+   },
+   "meses": [
+    {
+     "mes": 1,
+     "empenhado": 616730.27,
+     "liquidado": 545087.04,
+     "pago": 565270.46
+    },
+    {
+     "mes": 2,
+     "empenhado": 849873.98,
+     "liquidado": 547297.22,
+     "pago": 515840.05
+    },
+    {
+     "mes": 3,
+     "empenhado": 1027845.81,
+     "liquidado": 709819.63,
+     "pago": 636907.59
+    },
+    {
+     "mes": 4,
+     "empenhado": 1018957.86,
+     "liquidado": 827577.03,
+     "pago": 660318.04
+    },
+    {
+     "mes": 5,
+     "empenhado": 1025861.11,
+     "liquidado": 834413.53,
+     "pago": 823992.78
+    },
+    {
+     "mes": 6,
+     "empenhado": 1120873.41,
+     "liquidado": 774979.06,
+     "pago": 844238.27
+    },
+    {
+     "mes": 7,
+     "empenhado": 947213.31,
+     "liquidado": 993042.75,
+     "pago": 714942.83
+    },
+    {
+     "mes": 8,
+     "empenhado": 1128845.89,
+     "liquidado": 906518.01,
+     "pago": 933688.26
+    },
+    {
+     "mes": 9,
+     "empenhado": 1095267.65,
+     "liquidado": 1009578.73,
+     "pago": 857907.95
+    },
+    {
+     "mes": 10,
+     "empenhado": 1137185.2,
+     "liquidado": 1030890.2,
+     "pago": 794468.19
+    },
+    {
+     "mes": 11,
+     "empenhado": 1169204.04,
+     "liquidado": 1002374.17,
+     "pago": 846343.69
+    },
+    {
+     "mes": 12,
+     "empenhado": 362141.47,
+     "liquidado": 459997.88,
+     "pago": 407602.83
+    }
+   ],
+   "maiores_credores": [
+    {
+     "nome": "FERREIRA E IRMAOS MATERIAIS DE CONSTRUCAO",
+     "empenhado": 1211561.5,
+     "liquidado": 1106208.33,
+     "pago": 1053531.74
+    },
+    {
+     "nome": "CONSTRUTORA ARAGUAIA LTDA",
+     "empenhado": 978267.3,
+     "liquidado": 893200.58,
+     "pago": 850667.22
+    },
+    {
+     "nome": "LOCADORA PANTANAL VEICULOS E MAQUINAS LTDA",
+     "empenhado": 970781.76,
+     "liquidado": 886365.95,
+     "pago": 844158.05
+    },
+    {
+     "nome": "AGUAS DO CERRADO SANEAMENTO LTDA",
+     "empenhado": 781205.38,
+     "liquidado": 713274.48,
+     "pago": 679309.03
+    },
+    {
+     "nome": "ASSOCIACAO BENEFICENTE SAO CAMILO DE BARRA DO GARCAS",
+     "empenhado": 756668.0,
+     "liquidado": 690870.78,
+     "pago": 657972.17
+    },
+    {
+     "nome": "GRAFICA E EDITORA MATO GROSSO LTDA",
+     "empenhado": 644748.74,
+     "liquidado": 588683.63,
+     "pago": 560651.08
+    },
+    {
+     "nome": "SUPERMERCADO CENTRAL DO VALE LTDA",
+     "empenhado": 234012.84,
+     "liquidado": 213663.9,
+     "pago": 203489.43
+    },
+    {
+     "nome": "TECNOLOGIA E SISTEMAS CERRADO LTDA ME",
+     "empenhado": 192843.6,
+     "liquidado": 176074.59,
+     "pago": 167690.09
+    },
+    {
+     "nome": "PAPELARIA E INFORMATICA BARRA LTDA",
+     "empenhado": 164913.98,
+     "liquidado": 150573.63,
+     "pago": 143403.46
+    },
+    {
+     "nome": "MEDICAL DISTRIBUIDORA DE MEDICAMENTOS EIRELI",
+     "empenhado": 46.33,
+     "liquidado": 42.3,
+     "pago": 40.29
+    }
+   ],
+   "acoes": [
+    {
+     "nome": "2006 - ENCARGOS COM CONVÊNIOS E PARCERIAS",
+     "empenhado": 2445231.02,
+     "liquidado": 2151803.3,
+     "pago": 1907280.2,
+     "autorizado": 2843291.88,
+     "saldo_dotacao": 398060.86
+    },
+    {
+     "nome": "2013 - REGULARIZAÇÃO FUNDIÁRIA E URBANIZAÇÃO",
+     "empenhado": 2091145.62,
+     "liquidado": 1840208.15,
+     "pago": 1631093.58,
+     "autorizado": 2431564.67,
+     "saldo_dotacao": 340419.05
+    },
+    {
+     "nome": "2020 - CONTRATAÇÃO DE SERVIÇOS DE TERCEIROS - PESSOA JURÍDICA",
+     "empenhado": 1284013.46,
+     "liquidado": 1129931.84,
+     "pago": 1001530.5,
+     "autorizado": 1493038.91,
+     "saldo_dotacao": 209025.45
+    },
+    {
+     "nome": "2027 - PROGRAMA DE ALIMENTAÇÃO ESCOLAR - PNAE",
+     "empenhado": 1021036.53,
+     "liquidado": 898512.15,
+     "pago": 796408.49,
+     "autorizado": 1187251.78,
+     "saldo_dotacao": 166215.25
+    },
+    {
+     "nome": "2034 - CONSTRUÇÃO E REFORMA DE PRÉDIOS PÚBLICOS",
+     "empenhado": 981720.23,
+     "liquidado": 863913.8,
+     "pago": 765741.78,
+     "autorizado": 1141535.15,
+     "saldo_dotacao": 159814.92
+    },
+    {
+     "nome": "2041 - MANUTENÇÃO DA ILUMINAÇÃO PÚBLICA - COSIP",
+     "empenhado": 779548.1,
+     "liquidado": 686002.33,
+     "pago": 608047.52,
+     "autorizado": 906451.28,
+     "saldo_dotacao": 126903.18
+    },
+    {
+     "nome": "2048 - MANUTENÇÃO DOS SERVIÇOS DE SAÚDE DA ATENÇÃO BÁSICA",
+     "empenhado": 369437.82,
+     "liquidado": 325105.28,
+     "pago": 288161.5,
+     "autorizado": 429578.86,
+     "saldo_dotacao": 60141.04
+    },
+    {
+     "nome": "2055 - PAGAMENTO DE PESSOAL E ENCARGOS SOCIAIS",
+     "empenhado": 317059.62,
+     "liquidado": 279012.47,
+     "pago": 247306.5,
+     "autorizado": 368673.98,
+     "saldo_dotacao": 51614.36
+    },
+    {
+     "nome": "2062 - AQUISIÇÃO DE MATERIAL DE CONSUMO",
+     "empenhado": 243179.41,
+     "liquidado": 213997.88,
+     "pago": 189679.94,
+     "autorizado": 282766.76,
+     "saldo_dotacao": 39587.35
+    },
+    {
+     "nome": "2069 - AQUISIÇÃO DE VEÍCULOS E EQUIPAMENTOS",
+     "empenhado": 242628.17,
+     "liquidado": 213512.79,
+     "pago": 189249.97,
+     "autorizado": 282125.78,
+     "saldo_dotacao": 39497.61
+    }
+   ]
+  },
+  {
+   "codigo": "19",
+   "nome": "SECRETARIA MUNICIPAL DE SEGURANÇA PÚBLICA E TRÂNSITO",
+   "nome_curto": "Segurança Pública e Trânsito",
+   "empenhado": 7699999.99,
+   "liquidado": 6627831.15,
+   "pago": 6111932.26,
+   "autorizado": 10405405.39,
+   "saldo_dotacao": 2705405.4,
+   "pct_dotacao_usada": 74.0,
+   "hoje": {
+    "empenhado": 0.0,
+    "liquidado": 0.0,
+    "pago": 14535.64
+   },
+   "meses": [
+    {
+     "mes": 1,
+     "empenhado": 410883.85,
+     "liquidado": 442551.88,
+     "pago": 464085.19
+    },
+    {
+     "mes": 2,
+     "empenhado": 484785.4,
+     "liquidado": 425255.92,
+     "pago": 377951.44
+    },
+    {
+     "mes": 3,
+     "empenhado": 689903.23,
+     "liquidado": 534750.36,
+     "pago": 454404.53
+    },
+    {
+     "mes": 4,
+     "empenhado": 611170.95,
+     "liquidado": 540964.22,
+     "pago": 470013.83
+    },
+    {
+     "mes": 5,
+     "empenhado": 614327.59,
+     "liquidado": 517071.7,
+     "pago": 477608.45
+    },
+    {
+     "mes": 6,
+     "empenhado": 730741.69,
+     "liquidado": 626253.71,
+     "pago": 595588.09
+    },
+    {
+     "mes": 7,
+     "empenhado": 738875.22,
+     "liquidado": 657823.61,
+     "pago": 530831.82
+    },
+    {
+     "mes": 8,
+     "empenhado": 754769.86,
+     "liquidado": 635703.23,
+     "pago": 678371.29
+    },
+    {
+     "mes": 9,
+     "empenhado": 812738.22,
+     "liquidado": 670186.76,
+     "pago": 595925.85
+    },
+    {
+     "mes": 10,
+     "empenhado": 765321.04,
+     "liquidado": 610986.17,
+     "pago": 530975.39
+    },
+    {
+     "mes": 11,
+     "empenhado": 858694.69,
+     "liquidado": 678547.39,
+     "pago": 638972.49
+    },
+    {
+     "mes": 12,
+     "empenhado": 227788.25,
+     "liquidado": 287736.2,
+     "pago": 297203.89
+    }
+   ],
+   "maiores_credores": [
+    {
+     "nome": "POSTO RIO VERMELHO COMBUSTIVEIS LTDA",
+     "empenhado": 938414.83,
+     "liquidado": 856813.55,
+     "pago": 816012.9
+    },
+    {
+     "nome": "ASSOCIACAO BENEFICENTE SAO CAMILO DE BARRA DO GARCAS",
+     "empenhado": 888011.25,
+     "liquidado": 810792.89,
+     "pago": 772183.7
+    },
+    {
+     "nome": "PAPELARIA E INFORMATICA BARRA LTDA",
+     "empenhado": 636655.47,
+     "liquidado": 581294.12,
+     "pago": 553613.45
+    },
+    {
+     "nome": "CONSTRUTORA ARAGUAIA LTDA",
+     "empenhado": 555629.38,
+     "liquidado": 507313.78,
+     "pago": 483155.98
+    },
+    {
+     "nome": "FARMACIA POPULAR DO ARAGUAIA LTDA",
+     "empenhado": 485341.01,
+     "liquidado": 443137.44,
+     "pago": 422035.66
+    },
+    {
+     "nome": "FERREIRA E IRMAOS MATERIAIS DE CONSTRUCAO",
+     "empenhado": 351703.13,
+     "liquidado": 321120.25,
+     "pago": 305828.81
+    },
+    {
+     "nome": "LOCADORA PANTANAL VEICULOS E MAQUINAS LTDA",
+     "empenhado": 259546.66,
+     "liquidado": 236977.39,
+     "pago": 225692.75
+    },
+    {
+     "nome": "J. M. SERVICOS DE LIMPEZA E CONSERVACAO LTDA",
+     "empenhado": 89842.21,
+     "liquidado": 82029.84,
+     "pago": 78123.66
+    },
+    {
+     "nome": "MUNICIPIO DE BARRA DO GARCAS - FOLHA DE PAGAMENTO",
+     "empenhado": 6980.99,
+     "liquidado": 6373.95,
+     "pago": 6070.43
+    },
+    {
+     "nome": "OFICINA MECANICA SANTA LUZIA LTDA",
+     "empenhado": 5108.33,
+     "liquidado": 4664.13,
+     "pago": 4442.03
+    }
+   ],
+   "acoes": [
+    {
+     "nome": "2019 - AQUISIÇÃO DE MATERIAL DE CONSUMO",
+     "empenhado": 1468957.28,
+     "liquidado": 1292682.41,
+     "pago": 1145786.68,
+     "autorizado": 1985077.41,
+     "saldo_dotacao": 516120.13
+    },
+    {
+     "nome": "2026 - MANUTENÇÃO DOS SERVIÇOS DE SAÚDE DA ATENÇÃO BÁSICA",
+     "empenhado": 1278218.86,
+     "liquidado": 1124832.6,
+     "pago": 997010.71,
+     "autorizado": 1727322.78,
+     "saldo_dotacao": 449103.92
+    },
+    {
+     "nome": "2033 - MANUTENÇÃO DA ILUMINAÇÃO PÚBLICA - COSIP",
+     "empenhado": 1178700.62,
+     "liquidado": 1037256.55,
+     "pago": 919386.48,
+     "autorizado": 1592838.68,
+     "saldo_dotacao": 414138.06
+    },
+    {
+     "nome": "2040 - REGULARIZAÇÃO FUNDIÁRIA E URBANIZAÇÃO",
+     "empenhado": 1016938.49,
+     "liquidado": 894905.87,
+     "pago": 793212.02,
+     "autorizado": 1374241.2,
+     "saldo_dotacao": 357302.71
+    },
+    {
+     "nome": "2047 - CONTRATAÇÃO DE SERVIÇOS DE TERCEIROS - PESSOA JURÍDICA",
+     "empenhado": 506378.88,
+     "liquidado": 445613.41,
+     "pago": 394975.53,
+     "autorizado": 684295.78,
+     "saldo_dotacao": 177916.9
+    },
+    {
+     "nome": "2054 - OPERAÇÃO DO TRANSPORTE ESCOLAR",
+     "empenhado": 481638.24,
+     "liquidado": 423841.65,
+     "pago": 375677.83,
+     "autorizado": 650862.49,
+     "saldo_dotacao": 169224.25
+    },
+    {
+     "nome": "2061 - ENCARGOS COM CONVÊNIOS E PARCERIAS",
+     "empenhado": 226595.63,
+     "liquidado": 199404.15,
+     "pago": 176744.59,
+     "autorizado": 306210.31,
+     "saldo_dotacao": 79614.68
+    },
+    {
+     "nome": "2068 - AQUISIÇÃO DE VEÍCULOS E EQUIPAMENTOS",
+     "empenhado": 160354.49,
+     "liquidado": 141111.95,
+     "pago": 125076.5,
+     "autorizado": 216695.26,
+     "saldo_dotacao": 56340.77
+    },
+    {
+     "nome": "2075 - PROGRAMA DE ALIMENTAÇÃO ESCOLAR - PNAE",
+     "empenhado": 121229.01,
+     "liquidado": 106681.53,
+     "pago": 94558.63,
+     "autorizado": 163822.99,
+     "saldo_dotacao": 42593.98
+    },
+    {
+     "nome": "2082 - PAVIMENTAÇÃO E RECAPEAMENTO DE VIAS URBANAS",
+     "empenhado": 105988.51,
+     "liquidado": 93269.89,
+     "pago": 82671.04,
+     "autorizado": 143227.72,
+     "saldo_dotacao": 37239.21
+    }
+   ]
+  },
+  {
+   "codigo": "01",
+   "nome": "GABINETE DO PREFEITO",
+   "nome_curto": "Gabinete do Prefeito",
+   "empenhado": 6199999.99,
+   "liquidado": 5356444.6,
+   "pago": 4358607.99,
+   "autorizado": null,
+   "saldo_dotacao": null,
+   "pct_dotacao_usada": null,
+   "hoje": {
+    "empenhado": 0.0,
+    "liquidado": 0.0,
+    "pago": 172093.93
+   },
+   "meses": [
+    {
+     "mes": 1,
+     "empenhado": 378151.12,
+     "liquidado": 358377.01,
+     "pago": 249849.84
+    },
+    {
+     "mes": 2,
+     "empenhado": 433821.59,
+     "liquidado": 347579.77,
+     "pago": 250188.87
+    },
+    {
+     "mes": 3,
+     "empenhado": 579051.09,
+     "liquidado": 366558.41,
+     "pago": 314295.73
+    },
+    {
+     "mes": 4,
+     "empenhado": 569355.64,
+     "liquidado": 469520.19,
+     "pago": 342394.53
+    },
+    {
+     "mes": 5,
+     "empenhado": 604308.24,
+     "liquidado": 499722.91,
+     "pago": 414465.31
+    },
+    {
+     "mes": 6,
+     "empenhado": 532903.16,
+     "liquidado": 389574.85,
+     "pago": 405653.75
+    },
+    {
+     "mes": 7,
+     "empenhado": 594032.23,
+     "liquidado": 561630.96,
+     "pago": 383623.42
+    },
+    {
+     "mes": 8,
+     "empenhado": 522475.73,
+     "liquidado": 545012.71,
+     "pago": 487533.3
+    },
+    {
+     "mes": 9,
+     "empenhado": 556936.16,
+     "liquidado": 489779.67,
+     "pago": 411378.8
+    },
+    {
+     "mes": 10,
+     "empenhado": 676952.78,
+     "liquidado": 461263.93,
+     "pago": 433601.63
+    },
+    {
+     "mes": 11,
+     "empenhado": 579867.34,
+     "liquidado": 649995.1,
+     "pago": 469126.66
+    },
+    {
+     "mes": 12,
+     "empenhado": 172144.91,
+     "liquidado": 217429.09,
+     "pago": 196496.15
+    }
+   ],
+   "maiores_credores": [
+    {
+     "nome": "J. M. SERVICOS DE LIMPEZA E CONSERVACAO LTDA",
+     "empenhado": 950852.6,
+     "liquidado": 868169.77,
+     "pago": 826828.35
+    },
+    {
+     "nome": "ENERGISA MATO GROSSO - DISTRIBUIDORA DE ENERGIA S.A.",
+     "empenhado": 655449.91,
+     "liquidado": 598454.26,
+     "pago": 569956.44
+    },
+    {
+     "nome": "FERREIRA E IRMAOS MATERIAIS DE CONSTRUCAO",
+     "empenhado": 525828.12,
+     "liquidado": 480103.93,
+     "pago": 457241.84
+    },
+    {
+     "nome": "ASSOCIACAO BENEFICENTE SAO CAMILO DE BARRA DO GARCAS",
+     "empenhado": 316790.75,
+     "liquidado": 289243.73,
+     "pago": 275470.22
+    },
+    {
+     "nome": "SUPERMERCADO CENTRAL DO VALE LTDA",
+     "empenhado": 237266.0,
+     "liquidado": 216634.17,
+     "pago": 206318.26
+    },
+    {
+     "nome": "COOPERATIVA DE TRANSPORTE ESCOLAR DO ARAGUAIA",
+     "empenhado": 116764.32,
+     "liquidado": 106610.9,
+     "pago": 101534.19
+    },
+    {
+     "nome": "MEDICAL DISTRIBUIDORA DE MEDICAMENTOS EIRELI",
+     "empenhado": 80913.71,
+     "liquidado": 73877.74,
+     "pago": 70359.75
+    },
+    {
+     "nome": "AGUAS DO CERRADO SANEAMENTO LTDA",
+     "empenhado": 66546.33,
+     "liquidado": 60759.69,
+     "pago": 57866.37
+    },
+    {
+     "nome": "POSTO RIO VERMELHO COMBUSTIVEIS LTDA",
+     "empenhado": 53553.42,
+     "liquidado": 48896.6,
+     "pago": 46568.19
+    },
+    {
+     "nome": "CONSTRUTORA ARAGUAIA LTDA",
+     "empenhado": 3474.37,
+     "liquidado": 3172.25,
+     "pago": 3021.19
+    }
+   ],
+   "acoes": [
+    {
+     "nome": "2001 - MANUTENÇÃO DAS ATIVIDADES ADMINISTRATIVAS",
+     "empenhado": 1230573.07,
+     "liquidado": 1082904.3,
+     "pago": 959846.99,
+     "autorizado": null,
+     "saldo_dotacao": null
+    },
+    {
+     "nome": "2008 - OPERAÇÃO DO TRANSPORTE ESCOLAR",
+     "empenhado": 1188492.22,
+     "liquidado": 1045873.15,
+     "pago": 927023.93,
+     "autorizado": null,
+     "saldo_dotacao": null
+    },
+    {
+     "nome": "2015 - PAVIMENTAÇÃO E RECAPEAMENTO DE VIAS URBANAS",
+     "empenhado": 665821.81,
+     "liquidado": 585923.19,
+     "pago": 519341.01,
+     "autorizado": null,
+     "saldo_dotacao": null
+    },
+    {
+     "nome": "2022 - AQUISIÇÃO DE VEÍCULOS E EQUIPAMENTOS",
+     "empenhado": 543848.29,
+     "liquidado": 478586.5,
+     "pago": 424201.67,
+     "autorizado": null,
+     "saldo_dotacao": null
+    },
+    {
+     "nome": "2029 - MANUTENÇÃO DOS SERVIÇOS DE SAÚDE DA ATENÇÃO BÁSICA",
+     "empenhado": 506910.72,
+     "liquidado": 446081.43,
+     "pago": 395390.36,
+     "autorizado": null,
+     "saldo_dotacao": null
+    },
+    {
+     "nome": "2036 - CONSTRUÇÃO E REFORMA DE PRÉDIOS PÚBLICOS",
+     "empenhado": 361711.04,
+     "liquidado": 318305.72,
+     "pago": 282134.61,
+     "autorizado": null,
+     "saldo_dotacao": null
+    },
+    {
+     "nome": "2043 - PROGRAMA DE ALIMENTAÇÃO ESCOLAR - PNAE",
+     "empenhado": 286715.24,
+     "liquidado": 252309.41,
+     "pago": 223637.89,
+     "autorizado": null,
+     "saldo_dotacao": null
+    },
+    {
+     "nome": "2050 - ENCARGOS COM CONVÊNIOS E PARCERIAS",
+     "empenhado": 166818.55,
+     "liquidado": 146800.32,
+     "pago": 130118.47,
+     "autorizado": null,
+     "saldo_dotacao": null
+    },
+    {
+     "nome": "2057 - PAGAMENTO DE PESSOAL E ENCARGOS SOCIAIS",
+     "empenhado": 165252.07,
+     "liquidado": 145421.82,
+     "pago": 128896.61,
+     "autorizado": null,
+     "saldo_dotacao": null
+    },
+    {
+     "nome": "2064 - CONTRATAÇÃO DE SERVIÇOS DE TERCEIROS - PESSOA JURÍDICA",
+     "empenhado": 153856.99,
+     "liquidado": 135394.15,
+     "pago": 120008.45,
+     "autorizado": null,
+     "saldo_dotacao": null
+    }
+   ]
+  },
+  {
+   "codigo": "20",
+   "nome": "SECRETARIA MUNICIPAL DE AGRICULTURA E PECUÁRIA",
+   "nome_curto": "Agricultura e Pecuária",
+   "empenhado": 4300000.01,
+   "liquidado": 3847417.75,
+   "pago": 3277751.27,
+   "autorizado": null,
+   "saldo_dotacao": null,
+   "pct_dotacao_usada": null,
+   "hoje": {
+    "empenhado": 44435.02,
+    "liquidado": 13574.21,
+    "pago": 99987.05
+   },
+   "meses": [
+    {
+     "mes": 1,
+     "empenhado": 255267.47,
+     "liquidado": 255316.4,
+     "pago": 228888.67
+    },
+    {
+     "mes": 2,
+     "empenhado": 278209.84,
+     "liquidado": 275807.92,
+     "pago": 189906.14
+    },
+    {
+     "mes": 3,
+     "empenhado": 330776.45,
+     "liquidado": 273157.96,
+     "pago": 246853.13
+    },
+    {
+     "mes": 4,
+     "empenhado": 413758.9,
+     "liquidado": 369902.79,
+     "pago": 261425.08
+    },
+    {
+     "mes": 5,
+     "empenhado": 339308.79,
+     "liquidado": 282997.43,
+     "pago": 307289.24
+    },
+    {
+     "mes": 6,
+     "empenhado": 424782.31,
+     "liquidado": 363981.16,
+     "pago": 277242.13
+    },
+    {
+     "mes": 7,
+     "empenhado": 423481.06,
+     "liquidado": 322805.53,
+     "pago": 272182.94
+    },
+    {
+     "mes": 8,
+     "empenhado": 359487.78,
+     "liquidado": 418867.14,
+     "pago": 362157.78
+    },
+    {
+     "mes": 9,
+     "empenhado": 426743.26,
+     "liquidado": 399205.18,
+     "pago": 322242.67
+    },
+    {
+     "mes": 10,
+     "empenhado": 467447.46,
+     "liquidado": 343121.9,
+     "pago": 326962.93
+    },
+    {
+     "mes": 11,
+     "empenhado": 465924.13,
+     "liquidado": 374619.94,
+     "pago": 350346.51
+    },
+    {
+     "mes": 12,
+     "empenhado": 114812.56,
+     "liquidado": 167634.4,
+     "pago": 132254.05
+    }
+   ],
+   "maiores_credores": [
+    {
+     "nome": "FERREIRA E IRMAOS MATERIAIS DE CONSTRUCAO",
+     "empenhado": 619959.46,
+     "liquidado": 566049.94,
+     "pago": 539095.18
+    },
+    {
+     "nome": "FARMACIA POPULAR DO ARAGUAIA LTDA",
+     "empenhado": 482180.44,
+     "liquidado": 440251.71,
+     "pago": 419287.34
+    },
+    {
+     "nome": "OFICINA MECANICA SANTA LUZIA LTDA",
+     "empenhado": 313549.05,
+     "liquidado": 286283.92,
+     "pago": 272651.35
+    },
+    {
+     "nome": "CONSTRUTORA ARAGUAIA LTDA",
+     "empenhado": 276317.0,
+     "liquidado": 252289.43,
+     "pago": 240275.65
+    },
+    {
+     "nome": "J. M. SERVICOS DE LIMPEZA E CONSERVACAO LTDA",
+     "empenhado": 205562.58,
+     "liquidado": 187687.57,
+     "pago": 178750.07
+    },
+    {
+     "nome": "LOCADORA PANTANAL VEICULOS E MAQUINAS LTDA",
+     "empenhado": 122186.61,
+     "liquidado": 111561.69,
+     "pago": 106249.23
+    },
+    {
+     "nome": "MUNICIPIO DE BARRA DO GARCAS - FOLHA DE PAGAMENTO",
+     "empenhado": 88771.74,
+     "liquidado": 81052.46,
+     "pago": 77192.82
+    },
+    {
+     "nome": "EMPRESA BRASILEIRA DE CORREIOS E TELEGRAFOS",
+     "empenhado": 80969.14,
+     "liquidado": 73928.35,
+     "pago": 70407.95
+    },
+    {
+     "nome": "MEDICAL DISTRIBUIDORA DE MEDICAMENTOS EIRELI",
+     "empenhado": 51035.44,
+     "liquidado": 46597.57,
+     "pago": 44378.64
+    },
+    {
+     "nome": "COOPERATIVA DE TRANSPORTE ESCOLAR DO ARAGUAIA",
+     "empenhado": 21116.91,
+     "liquidado": 19280.66,
+     "pago": 18362.53
+    }
+   ],
+   "acoes": [
+    {
+     "nome": "2020 - CONTRATAÇÃO DE SERVIÇOS DE TERCEIROS - PESSOA JURÍDICA",
+     "empenhado": 839436.5,
+     "liquidado": 738704.12,
+     "pago": 654760.47,
+     "autorizado": null,
+     "saldo_dotacao": null
+    },
+    {
+     "nome": "2027 - MANUTENÇÃO DA ILUMINAÇÃO PÚBLICA - COSIP",
+     "empenhado": 706454.43,
+     "liquidado": 621679.9,
+     "pago": 551034.46,
+     "autorizado": null,
+     "saldo_dotacao": null
+    },
+    {
+     "nome": "2034 - ENCARGOS COM CONVÊNIOS E PARCERIAS",
+     "empenhado": 654593.55,
+     "liquidado": 576042.32,
+     "pago": 510582.97,
+     "autorizado": null,
+     "saldo_dotacao": null
+    },
+    {
+     "nome": "2041 - AQUISIÇÃO DE VEÍCULOS E EQUIPAMENTOS",
+     "empenhado": 407622.89,
+     "liquidado": 358708.14,
+     "pago": 317945.85,
+     "autorizado": null,
+     "saldo_dotacao": null
+    },
+    {
+     "nome": "2048 - AQUISIÇÃO DE MATERIAL DE CONSUMO",
+     "empenhado": 288233.06,
+     "liquidado": 253645.09,
+     "pago": 224821.79,
+     "autorizado": null,
+     "saldo_dotacao": null
+    },
+    {
+     "nome": "2055 - MANUTENÇÃO DAS ATIVIDADES ADMINISTRATIVAS",
+     "empenhado": 251468.87,
+     "liquidado": 221292.61,
+     "pago": 196145.72,
+     "autorizado": null,
+     "saldo_dotacao": null
+    },
+    {
+     "nome": "2062 - REGULARIZAÇÃO FUNDIÁRIA E URBANIZAÇÃO",
+     "empenhado": 231458.23,
+     "liquidado": 203683.24,
+     "pago": 180537.42,
+     "autorizado": null,
+     "saldo_dotacao": null
+    },
+    {
+     "nome": "2069 - CONSTRUÇÃO E REFORMA DE PRÉDIOS PÚBLICOS",
+     "empenhado": 148820.24,
+     "liquidado": 130961.81,
+     "pago": 116079.79,
+     "autorizado": null,
+     "saldo_dotacao": null
+    },
+    {
+     "nome": "2076 - PROGRAMA DE ALIMENTAÇÃO ESCOLAR - PNAE",
+     "empenhado": 82100.88,
+     "liquidado": 72248.77,
+     "pago": 64038.69,
+     "autorizado": null,
+     "saldo_dotacao": null
+    },
+    {
+     "nome": "2083 - OPERAÇÃO DO TRANSPORTE ESCOLAR",
+     "empenhado": 44811.36,
+     "liquidado": 39434.0,
+     "pago": 34952.86,
+     "autorizado": null,
+     "saldo_dotacao": null
+    }
+   ]
+  },
+  {
+   "codigo": "13",
+   "nome": "SECRETARIA MUNICIPAL DE MEIO AMBIENTE",
+   "nome_curto": "Meio Ambiente",
+   "empenhado": 3500000.01,
+   "liquidado": 3025689.39,
+   "pago": 2475431.01,
+   "autorizado": 4320987.67,
+   "saldo_dotacao": 820987.66,
+   "pct_dotacao_usada": 81.0,
+   "hoje": {
+    "empenhado": 0.0,
+    "liquidado": 0.0,
+    "pago": 0.0
+   },
+   "meses": [
+    {
+     "mes": 1,
+     "empenhado": 199630.79,
+     "liquidado": 171116.28,
+     "pago": 174096.03
+    },
+    {
+     "mes": 2,
+     "empenhado": 284762.75,
+     "liquidado": 206291.51,
+     "pago": 187425.83
+    },
+    {
+     "mes": 3,
+     "empenhado": 323799.8,
+     "liquidado": 222565.52,
+     "pago": 151890.45
+    },
+    {
+     "mes": 4,
+     "empenhado": 313114.2,
+     "liquidado": 256776.54,
+     "pago": 222753.59
+    },
+    {
+     "mes": 5,
+     "empenhado": 250404.66,
+     "liquidado": 273796.53,
+     "pago": 204025.91
+    },
+    {
+     "mes": 6,
+     "empenhado": 293304.0,
+     "liquidado": 230241.94,
+     "pago": 219606.79
+    },
+    {
+     "mes": 7,
+     "empenhado": 334465.33,
+     "liquidado": 304753.31,
+     "pago": 249207.36
+    },
+    {
+     "mes": 8,
+     "empenhado": 366401.52,
+     "liquidado": 305959.17,
+     "pago": 264909.04
+    },
+    {
+     "mes": 9,
+     "empenhado": 277747.42,
+     "liquidado": 289684.43,
+     "pago": 220547.95
+    },
+    {
+     "mes": 10,
+     "empenhado": 338884.74,
+     "liquidado": 262762.32,
+     "pago": 239868.26
+    },
+    {
+     "mes": 11,
+     "empenhado": 409009.84,
+     "liquidado": 358293.19,
+     "pago": 229138.64
+    },
+    {
+     "mes": 12,
+     "empenhado": 108474.96,
+     "liquidado": 143448.65,
+     "pago": 111961.16
+    }
+   ],
+   "maiores_credores": [
+    {
+     "nome": "FARMACIA POPULAR DO ARAGUAIA LTDA",
+     "empenhado": 551582.72,
+     "liquidado": 503619.01,
+     "pago": 479637.15
+    },
+    {
+     "nome": "AGUAS DO CERRADO SANEAMENTO LTDA",
+     "empenhado": 313751.02,
+     "liquidado": 286468.32,
+     "pago": 272826.97
+    },
+    {
+     "nome": "PAPELARIA E INFORMATICA BARRA LTDA",
+     "empenhado": 267132.15,
+     "liquidado": 243903.27,
+     "pago": 232288.83
+    },
+    {
+     "nome": "MUNICIPIO DE BARRA DO GARCAS - FOLHA DE PAGAMENTO",
+     "empenhado": 246629.72,
+     "liquidado": 225183.66,
+     "pago": 214460.63
+    },
+    {
+     "nome": "MEDICAL DISTRIBUIDORA DE MEDICAMENTOS EIRELI",
+     "empenhado": 160207.22,
+     "liquidado": 146276.16,
+     "pago": 139310.63
+    },
+    {
+     "nome": "LOCADORA PANTANAL VEICULOS E MAQUINAS LTDA",
+     "empenhado": 107507.36,
+     "liquidado": 98158.89,
+     "pago": 93484.66
+    },
+    {
+     "nome": "TECNOLOGIA E SISTEMAS CERRADO LTDA ME",
+     "empenhado": 50411.47,
+     "liquidado": 46027.86,
+     "pago": 43836.06
+    },
+    {
+     "nome": "J. M. SERVICOS DE LIMPEZA E CONSERVACAO LTDA",
+     "empenhado": 4350.45,
+     "liquidado": 3972.15,
+     "pago": 3783.0
+    },
+    {
+     "nome": "CONSTRUTORA ARAGUAIA LTDA",
+     "empenhado": 3599.8,
+     "liquidado": 3286.77,
+     "pago": 3130.26
+    },
+    {
+     "nome": "EMPRESA BRASILEIRA DE CORREIOS E TELEGRAFOS",
+     "empenhado": 2875.47,
+     "liquidado": 2625.43,
+     "pago": 2500.41
+    }
+   ],
+   "acoes": [
+    {
+     "nome": "2013 - CONTRATAÇÃO DE SERVIÇOS DE TERCEIROS - PESSOA JURÍDICA",
+     "empenhado": 628110.68,
+     "liquidado": 552737.4,
+     "pago": 489926.33,
+     "autorizado": 775445.28,
+     "saldo_dotacao": 147334.6
+    },
+    {
+     "nome": "2020 - ENCARGOS COM CONVÊNIOS E PARCERIAS",
+     "empenhado": 518246.21,
+     "liquidado": 456056.66,
+     "pago": 404232.04,
+     "autorizado": 639810.14,
+     "saldo_dotacao": 121563.93
+    },
+    {
+     "nome": "2027 - OPERAÇÃO DO TRANSPORTE ESCOLAR",
+     "empenhado": 460309.72,
+     "liquidado": 405072.55,
+     "pago": 359041.58,
+     "autorizado": 568283.6,
+     "saldo_dotacao": 107973.88
+    },
+    {
+     "nome": "2034 - PAVIMENTAÇÃO E RECAPEAMENTO DE VIAS URBANAS",
+     "empenhado": 438397.05,
+     "liquidado": 385789.4,
+     "pago": 341949.7,
+     "autorizado": 541230.93,
+     "saldo_dotacao": 102833.88
+    },
+    {
+     "nome": "2041 - REGULARIZAÇÃO FUNDIÁRIA E URBANIZAÇÃO",
+     "empenhado": 382797.34,
+     "liquidado": 336861.66,
+     "pago": 298581.93,
+     "autorizado": 472589.31,
+     "saldo_dotacao": 89791.97
+    },
+    {
+     "nome": "2048 - AQUISIÇÃO DE VEÍCULOS E EQUIPAMENTOS",
+     "empenhado": 205181.52,
+     "liquidado": 180559.74,
+     "pago": 160041.59,
+     "autorizado": 253310.52,
+     "saldo_dotacao": 48129.0
+    },
+    {
+     "nome": "2055 - CONSTRUÇÃO E REFORMA DE PRÉDIOS PÚBLICOS",
+     "empenhado": 133237.44,
+     "liquidado": 117248.95,
+     "pago": 103925.2,
+     "autorizado": 164490.67,
+     "saldo_dotacao": 31253.23
+    },
+    {
+     "nome": "2062 - MANUTENÇÃO DA ILUMINAÇÃO PÚBLICA - COSIP",
+     "empenhado": 82596.73,
+     "liquidado": 72685.12,
+     "pago": 64425.45,
+     "autorizado": 101971.27,
+     "saldo_dotacao": 19374.54
+    },
+    {
+     "nome": "2069 - AQUISIÇÃO DE MATERIAL DE CONSUMO",
+     "empenhado": 77768.74,
+     "liquidado": 68436.49,
+     "pago": 60659.62,
+     "autorizado": 96010.79,
+     "saldo_dotacao": 18242.05
+    },
+    {
+     "nome": "2076 - PROGRAMA DE ALIMENTAÇÃO ESCOLAR - PNAE",
+     "empenhado": 48354.58,
+     "liquidado": 42552.03,
+     "pago": 37716.57,
+     "autorizado": 59697.01,
+     "saldo_dotacao": 11342.43
+    }
+   ]
+  },
+  {
+   "codigo": "11",
+   "nome": "SECRETARIA MUNICIPAL DE CULTURA",
+   "nome_curto": "Cultura",
+   "empenhado": 3444794.81,
+   "liquidado": 3195791.89,
+   "pago": 2958580.27,
+   "autorizado": 4473759.49,
+   "saldo_dotacao": 1028964.68,
+   "pct_dotacao_usada": 77.0,
+   "hoje": {
+    "empenhado": 0.0,
+    "liquidado": 0.0,
+    "pago": 0.0
+   },
+   "meses": [
+    {
+     "mes": 1,
+     "empenhado": 209316.44,
+     "liquidado": 217439.16,
+     "pago": 196894.5
+    },
+    {
+     "mes": 2,
+     "empenhado": 269959.95,
+     "liquidado": 224277.0,
+     "pago": 211934.77
+    },
+    {
+     "mes": 3,
+     "empenhado": -48000.0,
+     "liquidado": 202593.3,
+     "pago": 224517.64
+    },
+    {
+     "mes": 4,
+     "empenhado": 296295.2,
+     "liquidado": 234159.56,
+     "pago": 201833.35
+    },
+    {
+     "mes": 5,
+     "empenhado": 329376.69,
+     "liquidado": 279570.38,
+     "pago": 290762.45
+    },
+    {
+     "mes": 6,
+     "empenhado": 366043.82,
+     "liquidado": 302953.47,
+     "pago": 250484.39
+    },
+    {
+     "mes": 7,
+     "empenhado": 387264.35,
+     "liquidado": 347767.25,
+     "pago": 257011.33
+    },
+    {
+     "mes": 8,
+     "empenhado": 387324.89,
+     "liquidado": 325011.66,
+     "pago": 268474.6
+    },
+    {
+     "mes": 9,
+     "empenhado": 388060.59,
+     "liquidado": 296615.25,
+     "pago": 303226.61
+    },
+    {
+     "mes": 10,
+     "empenhado": 375208.74,
+     "liquidado": 266155.03,
+     "pago": 306359.52
+    },
+    {
+     "mes": 11,
+     "empenhado": 367811.82,
+     "liquidado": 349723.91,
+     "pago": 326781.15
+    },
+    {
+     "mes": 12,
+     "empenhado": 116132.32,
+     "liquidado": 149525.92,
+     "pago": 120299.96
+    }
+   ],
+   "maiores_credores": [
+    {
+     "nome": "J. M. SERVICOS DE LIMPEZA E CONSERVACAO LTDA",
+     "empenhado": 653677.26,
+     "liquidado": 596835.76,
+     "pago": 568415.01
+    },
+    {
+     "nome": "OFICINA MECANICA SANTA LUZIA LTDA",
+     "empenhado": 473980.06,
+     "liquidado": 432764.4,
+     "pago": 412156.57
+    },
+    {
+     "nome": "CONSTRUTORA ARAGUAIA LTDA",
+     "empenhado": 219172.39,
+     "liquidado": 200113.92,
+     "pago": 190584.69
+    },
+    {
+     "nome": "MUNICIPIO DE BARRA DO GARCAS - FOLHA DE PAGAMENTO",
+     "empenhado": 216974.63,
+     "liquidado": 198107.27,
+     "pago": 188673.59
+    },
+    {
+     "nome": "MEDICAL DISTRIBUIDORA DE MEDICAMENTOS EIRELI",
+     "empenhado": 154882.6,
+     "liquidado": 141414.55,
+     "pago": 134680.52
+    },
+    {
+     "nome": "POSTO RIO VERMELHO COMBUSTIVEIS LTDA",
+     "empenhado": 119425.94,
+     "liquidado": 109041.07,
+     "pago": 103848.64
+    },
+    {
+     "nome": "FERREIRA E IRMAOS MATERIAIS DE CONSTRUCAO",
+     "empenhado": 98166.53,
+     "liquidado": 89630.31,
+     "pago": 85362.2
+    },
+    {
+     "nome": "EMPRESA BRASILEIRA DE CORREIOS E TELEGRAFOS",
+     "empenhado": 41491.15,
+     "liquidado": 37883.22,
+     "pago": 36079.26
+    },
+    {
+     "nome": "TECNOLOGIA E SISTEMAS CERRADO LTDA ME",
+     "empenhado": 37323.69,
+     "liquidado": 34078.15,
+     "pago": 32455.38
+    },
+    {
+     "nome": "FARMACIA POPULAR DO ARAGUAIA LTDA",
+     "empenhado": 26326.13,
+     "liquidado": 24036.9,
+     "pago": 22892.29
+    }
+   ],
+   "acoes": [
+    {
+     "nome": "2011 - AQUISIÇÃO DE VEÍCULOS E EQUIPAMENTOS",
+     "empenhado": 549170.88,
+     "liquidado": 483270.37,
+     "pago": 428353.29,
+     "autorizado": 713208.94,
+     "saldo_dotacao": 164038.06
+    },
+    {
+     "nome": "2018 - MANUTENÇÃO DAS ATIVIDADES ADMINISTRATIVAS",
+     "empenhado": 471950.57,
+     "liquidado": 415316.5,
+     "pago": 368121.44,
+     "autorizado": 612922.82,
+     "saldo_dotacao": 140972.25
+    },
+    {
+     "nome": "2025 - AQUISIÇÃO DE MATERIAL DE CONSUMO",
+     "empenhado": 439883.59,
+     "liquidado": 387097.56,
+     "pago": 343109.2,
+     "autorizado": 571277.39,
+     "saldo_dotacao": 131393.8
+    },
+    {
+     "nome": "2032 - PAVIMENTAÇÃO E RECAPEAMENTO DE VIAS URBANAS",
+     "empenhado": 413658.7,
+     "liquidado": 364019.66,
+     "pago": 322653.79,
+     "autorizado": 537219.09,
+     "saldo_dotacao": 123560.39
+    },
+    {
+     "nome": "2039 - REGULARIZAÇÃO FUNDIÁRIA E URBANIZAÇÃO",
+     "empenhado": 405558.66,
+     "liquidado": 356891.62,
+     "pago": 316335.75,
+     "autorizado": 526699.56,
+     "saldo_dotacao": 121140.9
+    },
+    {
+     "nome": "2046 - ENCARGOS COM CONVÊNIOS E PARCERIAS",
+     "empenhado": 394062.14,
+     "liquidado": 346774.68,
+     "pago": 307368.47,
+     "autorizado": 511769.01,
+     "saldo_dotacao": 117706.87
+    },
+    {
+     "nome": "2053 - CONTRATAÇÃO DE SERVIÇOS DE TERCEIROS - PESSOA JURÍDICA",
+     "empenhado": 71599.05,
+     "liquidado": 63007.16,
+     "pago": 55847.26,
+     "autorizado": 92985.78,
+     "saldo_dotacao": 21386.73
+    },
+    {
+     "nome": "2060 - OPERAÇÃO DO TRANSPORTE ESCOLAR",
+     "empenhado": 65341.68,
+     "liquidado": 57500.68,
+     "pago": 50966.51,
+     "autorizado": 84859.32,
+     "saldo_dotacao": 19517.64
+    },
+    {
+     "nome": "2067 - MANUTENÇÃO DA ILUMINAÇÃO PÚBLICA - COSIP",
+     "empenhado": 62173.76,
+     "liquidado": 54712.91,
+     "pago": 48495.53,
+     "autorizado": 80745.14,
+     "saldo_dotacao": 18571.38
+    },
+    {
+     "nome": "2074 - CONSTRUÇÃO E REFORMA DE PRÉDIOS PÚBLICOS",
+     "empenhado": 54676.57,
+     "liquidado": 48115.38,
+     "pago": 42647.72,
+     "autorizado": 71008.53,
+     "saldo_dotacao": 16331.96
+    }
+   ]
+  },
+  {
+   "codigo": "02",
+   "nome": "PROCURADORIA GERAL DO MUNICÍPIO",
+   "nome_curto": "Procuradoria Geral do Município",
+   "empenhado": 3099999.98,
+   "liquidado": 2603814.18,
+   "pago": 2251587.31,
+   "autorizado": 4366197.15,
+   "saldo_dotacao": 1266197.17,
+   "pct_dotacao_usada": 71.0,
+   "hoje": {
+    "empenhado": 0.0,
+    "liquidado": 0.0,
+    "pago": 0.0
+   },
+   "meses": [
+    {
+     "mes": 1,
+     "empenhado": 225936.64,
+     "liquidado": 190789.38,
+     "pago": 166180.36
+    },
+    {
+     "mes": 2,
+     "empenhado": 230013.89,
+     "liquidado": 185257.96,
+     "pago": 138740.52
+    },
+    {
+     "mes": 3,
+     "empenhado": 229954.18,
+     "liquidado": 166443.72,
+     "pago": 149367.52
+    },
+    {
+     "mes": 4,
+     "empenhado": 226510.41,
+     "liquidado": 237645.5,
+     "pago": 157434.78
+    },
+    {
+     "mes": 5,
+     "empenhado": 231427.81,
+     "liquidado": 235036.96,
+     "pago": 223770.62
+    },
+    {
+     "mes": 6,
+     "empenhado": 306164.13,
+     "liquidado": 225358.77,
+     "pago": 221255.16
+    },
+    {
+     "mes": 7,
+     "empenhado": 320728.72,
+     "liquidado": 233207.14,
+     "pago": 187081.47
+    },
+    {
+     "mes": 8,
+     "empenhado": 288003.13,
+     "liquidado": 261351.3,
+     "pago": 233349.79
+    },
+    {
+     "mes": 9,
+     "empenhado": 256276.07,
+     "liquidado": 221526.85,
+     "pago": 231335.07
+    },
+    {
+     "mes": 10,
+     "empenhado": 316018.47,
+     "liquidado": 245840.31,
+     "pago": 200681.45
+    },
+    {
+     "mes": 11,
+     "empenhado": 376421.85,
+     "liquidado": 274740.5,
+     "pago": 241653.55
+    },
+    {
+     "mes": 12,
+     "empenhado": 92544.68,
+     "liquidado": 126615.79,
+     "pago": 100737.02
+    }
+   ],
+   "maiores_credores": [
+    {
+     "nome": "FERREIRA E IRMAOS MATERIAIS DE CONSTRUCAO",
+     "empenhado": 311956.34,
+     "liquidado": 284829.7,
+     "pago": 271266.38
+    },
+    {
+     "nome": "POSTO RIO VERMELHO COMBUSTIVEIS LTDA",
+     "empenhado": 289443.21,
+     "liquidado": 264274.24,
+     "pago": 251689.75
+    },
+    {
+     "nome": "GRAFICA E EDITORA MATO GROSSO LTDA",
+     "empenhado": 191342.65,
+     "liquidado": 174704.16,
+     "pago": 166384.91
+    },
+    {
+     "nome": "LOCADORA PANTANAL VEICULOS E MAQUINAS LTDA",
+     "empenhado": 170502.09,
+     "liquidado": 155675.82,
+     "pago": 148262.69
+    },
+    {
+     "nome": "ENERGISA MATO GROSSO - DISTRIBUIDORA DE ENERGIA S.A.",
+     "empenhado": 159640.98,
+     "liquidado": 145759.15,
+     "pago": 138818.24
+    },
+    {
+     "nome": "MEDICAL DISTRIBUIDORA DE MEDICAMENTOS EIRELI",
+     "empenhado": 151337.54,
+     "liquidado": 138177.75,
+     "pago": 131597.86
+    },
+    {
+     "nome": "TECNOLOGIA E SISTEMAS CERRADO LTDA ME",
+     "empenhado": 123426.65,
+     "liquidado": 112693.9,
+     "pago": 107327.52
+    },
+    {
+     "nome": "OFICINA MECANICA SANTA LUZIA LTDA",
+     "empenhado": 93399.35,
+     "liquidado": 85277.67,
+     "pago": 81216.83
+    },
+    {
+     "nome": "COOPERATIVA DE TRANSPORTE ESCOLAR DO ARAGUAIA",
+     "empenhado": 53400.08,
+     "liquidado": 48756.59,
+     "pago": 46434.85
+    },
+    {
+     "nome": "AGUAS DO CERRADO SANEAMENTO LTDA",
+     "empenhado": 9146.38,
+     "liquidado": 8351.04,
+     "pago": 7953.37
+    }
+   ],
+   "acoes": [
+    {
+     "nome": "2002 - OPERAÇÃO DO TRANSPORTE ESCOLAR",
+     "empenhado": 757966.91,
+     "liquidado": 667010.88,
+     "pago": 591214.19,
+     "autorizado": 1067559.03,
+     "saldo_dotacao": 309592.12
+    },
+    {
+     "nome": "2009 - MANUTENÇÃO DA ILUMINAÇÃO PÚBLICA - COSIP",
+     "empenhado": 687543.67,
+     "liquidado": 605038.43,
+     "pago": 536284.06,
+     "autorizado": 968371.37,
+     "saldo_dotacao": 280827.7
+    },
+    {
+     "nome": "2016 - CONTRATAÇÃO DE SERVIÇOS DE TERCEIROS - PESSOA JURÍDICA",
+     "empenhado": 390659.24,
+     "liquidado": 343780.13,
+     "pago": 304714.21,
+     "autorizado": 550224.28,
+     "saldo_dotacao": 159565.04
+    },
+    {
+     "nome": "2023 - ENCARGOS COM CONVÊNIOS E PARCERIAS",
+     "empenhado": 345184.13,
+     "liquidado": 303762.03,
+     "pago": 269243.62,
+     "autorizado": 486174.83,
+     "saldo_dotacao": 140990.7
+    },
+    {
+     "nome": "2030 - MANUTENÇÃO DOS SERVIÇOS DE SAÚDE DA ATENÇÃO BÁSICA",
+     "empenhado": 92935.91,
+     "liquidado": 81783.6,
+     "pago": 72490.01,
+     "autorizado": 130895.65,
+     "saldo_dotacao": 37959.74
+    },
+    {
+     "nome": "2037 - CONSTRUÇÃO E REFORMA DE PRÉDIOS PÚBLICOS",
+     "empenhado": 89717.31,
+     "liquidado": 78951.23,
+     "pago": 69979.5,
+     "autorizado": 126362.41,
+     "saldo_dotacao": 36645.1
+    },
+    {
+     "nome": "2044 - AQUISIÇÃO DE MATERIAL DE CONSUMO",
+     "empenhado": 89248.09,
+     "liquidado": 78538.32,
+     "pago": 69613.51,
+     "autorizado": 125701.54,
+     "saldo_dotacao": 36453.45
+    },
+    {
+     "nome": "2051 - MANUTENÇÃO DAS ATIVIDADES ADMINISTRATIVAS",
+     "empenhado": 85833.22,
+     "liquidado": 75533.23,
+     "pago": 66949.91,
+     "autorizado": 120891.86,
+     "saldo_dotacao": 35058.64
+    },
+    {
+     "nome": "2058 - PAGAMENTO DE PESSOAL E ENCARGOS SOCIAIS",
+     "empenhado": 47964.14,
+     "liquidado": 42208.44,
+     "pago": 37412.03,
+     "autorizado": 67555.13,
+     "saldo_dotacao": 19590.99
+    },
+    {
+     "nome": "2065 - REGULARIZAÇÃO FUNDIÁRIA E URBANIZAÇÃO",
+     "empenhado": 47947.37,
+     "liquidado": 42193.69,
+     "pago": 37398.95,
+     "autorizado": 67531.51,
+     "saldo_dotacao": 19584.14
+    }
+   ]
+  },
+  {
+   "codigo": "15",
+   "nome": "SECRETARIA MUNICIPAL DE DESENVOLVIMENTO ECONÔMICO",
+   "nome_curto": "Desenvolvimento Econômico",
+   "empenhado": 2900000.0,
+   "liquidado": 2594143.98,
+   "pago": 2297037.65,
+   "autorizado": 5000000.0,
+   "saldo_dotacao": 2100000.0,
+   "pct_dotacao_usada": 58.0,
+   "hoje": {
+    "empenhado": 0.0,
+    "liquidado": 0.0,
+    "pago": 0.0
+   },
+   "meses": [
+    {
+     "mes": 1,
+     "empenhado": 201392.45,
+     "liquidado": 181655.09,
+     "pago": 176730.69
+    },
+    {
+     "mes": 2,
+     "empenhado": 203953.58,
+     "liquidado": 166117.12,
+     "pago": 153942.94
+    },
+    {
+     "mes": 3,
+     "empenhado": 220440.81,
+     "liquidado": 195198.33,
+     "pago": 164670.94
+    },
+    {
+     "mes": 4,
+     "empenhado": 248610.68,
+     "liquidado": 197213.3,
+     "pago": 174242.56
+    },
+    {
+     "mes": 5,
+     "empenhado": 243629.81,
+     "liquidado": 213146.33,
+     "pago": 203799.82
+    },
+    {
+     "mes": 6,
+     "empenhado": 248768.56,
+     "liquidado": 221019.67,
+     "pago": 183180.26
+    },
+    {
+     "mes": 7,
+     "empenhado": 282642.57,
+     "liquidado": 246752.42,
+     "pago": 203735.3
+    },
+    {
+     "mes": 8,
+     "empenhado": 257243.43,
+     "liquidado": 264716.77,
+     "pago": 226732.34
+    },
+    {
+     "mes": 9,
+     "empenhado": 284837.7,
+     "liquidado": 237995.2,
+     "pago": 204169.57
+    },
+    {
+     "mes": 10,
+     "empenhado": 326686.56,
+     "liquidado": 246798.87,
+     "pago": 259690.98
+    },
+    {
+     "mes": 11,
+     "empenhado": 297400.78,
+     "liquidado": 321739.95,
+     "pago": 250946.44
+    },
+    {
+     "mes": 12,
+     "empenhado": 84393.07,
+     "liquidado": 101790.93,
+     "pago": 95195.81
+    }
+   ],
+   "maiores_credores": [
+    {
+     "nome": "FARMACIA POPULAR DO ARAGUAIA LTDA",
+     "empenhado": 340903.29,
+     "liquidado": 311259.52,
+     "pago": 296437.64
+    },
+    {
+     "nome": "LOCADORA PANTANAL VEICULOS E MAQUINAS LTDA",
+     "empenhado": 330235.1,
+     "liquidado": 301519.01,
+     "pago": 287160.96
+    },
+    {
+     "nome": "PAPELARIA E INFORMATICA BARRA LTDA",
+     "empenhado": 272516.91,
+     "liquidado": 248819.79,
+     "pago": 236971.23
+    },
+    {
+     "nome": "MEDICAL DISTRIBUIDORA DE MEDICAMENTOS EIRELI",
+     "empenhado": 162507.47,
+     "liquidado": 148376.38,
+     "pago": 141310.84
+    },
+    {
+     "nome": "CONSTRUTORA ARAGUAIA LTDA",
+     "empenhado": 144817.07,
+     "liquidado": 132224.28,
+     "pago": 125927.89
+    },
+    {
+     "nome": "GRAFICA E EDITORA MATO GROSSO LTDA",
+     "empenhado": 117616.41,
+     "liquidado": 107388.9,
+     "pago": 102275.14
+    },
+    {
+     "nome": "J. M. SERVICOS DE LIMPEZA E CONSERVACAO LTDA",
+     "empenhado": 77020.87,
+     "liquidado": 70323.4,
+     "pago": 66974.67
+    },
+    {
+     "nome": "ASSOCIACAO BENEFICENTE SAO CAMILO DE BARRA DO GARCAS",
+     "empenhado": 67740.11,
+     "liquidado": 61849.66,
+     "pago": 58904.44
+    },
+    {
+     "nome": "MUNICIPIO DE BARRA DO GARCAS - FOLHA DE PAGAMENTO",
+     "empenhado": 36590.95,
+     "liquidado": 33409.13,
+     "pago": 31818.22
+    },
+    {
+     "nome": "OFICINA MECANICA SANTA LUZIA LTDA",
+     "empenhado": 35007.79,
+     "liquidado": 31963.64,
+     "pago": 30441.56
+    }
+   ],
+   "acoes": [
+    {
+     "nome": "2015 - AQUISIÇÃO DE MATERIAL DE CONSUMO",
+     "empenhado": 486214.88,
+     "liquidado": 427869.09,
+     "pago": 379247.61,
+     "autorizado": 838301.52,
+     "saldo_dotacao": 352086.64
+    },
+    {
+     "nome": "2022 - AQUISIÇÃO DE VEÍCULOS E EQUIPAMENTOS",
+     "empenhado": 476818.33,
+     "liquidado": 419600.13,
+     "pago": 371918.3,
+     "autorizado": 822100.57,
+     "saldo_dotacao": 345282.24
+    },
+    {
+     "nome": "2029 - ENCARGOS COM CONVÊNIOS E PARCERIAS",
+     "empenhado": 452531.34,
+     "liquidado": 398227.58,
+     "pago": 352974.45,
+     "autorizado": 780226.45,
+     "saldo_dotacao": 327695.11
+    },
+    {
+     "nome": "2036 - PROGRAMA DE ALIMENTAÇÃO ESCOLAR - PNAE",
+     "empenhado": 261271.22,
+     "liquidado": 229918.67,
+     "pago": 203791.55,
+     "autorizado": 450467.62,
+     "saldo_dotacao": 189196.4
+    },
+    {
+     "nome": "2043 - MANUTENÇÃO DAS ATIVIDADES ADMINISTRATIVAS",
+     "empenhado": 217972.42,
+     "liquidado": 191815.73,
+     "pago": 170018.49,
+     "autorizado": 375814.52,
+     "saldo_dotacao": 157842.1
+    },
+    {
+     "nome": "2050 - OPERAÇÃO DO TRANSPORTE ESCOLAR",
+     "empenhado": 187376.03,
+     "liquidado": 164890.91,
+     "pago": 146153.3,
+     "autorizado": 323062.12,
+     "saldo_dotacao": 135686.09
+    },
+    {
+     "nome": "2057 - REGULARIZAÇÃO FUNDIÁRIA E URBANIZAÇÃO",
+     "empenhado": 161131.67,
+     "liquidado": 141795.87,
+     "pago": 125682.7,
+     "autorizado": 277813.22,
+     "saldo_dotacao": 116681.55
+    },
+    {
+     "nome": "2064 - CONTRATAÇÃO DE SERVIÇOS DE TERCEIROS - PESSOA JURÍDICA",
+     "empenhado": 155106.25,
+     "liquidado": 136493.5,
+     "pago": 120982.88,
+     "autorizado": 267424.57,
+     "saldo_dotacao": 112318.32
+    },
+    {
+     "nome": "2071 - PAGAMENTO DE PESSOAL E ENCARGOS SOCIAIS",
+     "empenhado": 34097.69,
+     "liquidado": 30005.97,
+     "pago": 26596.2,
+     "autorizado": 58789.12,
+     "saldo_dotacao": 24691.43
+    },
+    {
+     "nome": "2078 - CONSTRUÇÃO E REFORMA DE PRÉDIOS PÚBLICOS",
+     "empenhado": 32480.18,
+     "liquidado": 28582.56,
+     "pago": 25334.54,
+     "autorizado": 56000.31,
+     "saldo_dotacao": 23520.13
+    }
+   ]
+  },
+  {
+   "codigo": "04",
+   "nome": "SECRETARIA MUNICIPAL DE COMUNICAÇÃO",
+   "nome_curto": "Comunicação",
+   "empenhado": 2599999.99,
+   "liquidado": 2199154.23,
+   "pago": 2131517.76,
+   "autorizado": 3132530.11,
+   "saldo_dotacao": 532530.12,
+   "pct_dotacao_usada": 83.0,
+   "hoje": {
+    "empenhado": 0.0,
+    "liquidado": 0.0,
+    "pago": 0.0
+   },
+   "meses": [
+    {
+     "mes": 1,
+     "empenhado": 182751.06,
+     "liquidado": 164786.43,
+     "pago": 149669.53
+    },
+    {
+     "mes": 2,
+     "empenhado": 161829.23,
+     "liquidado": 150412.59,
+     "pago": 154579.15
+    },
+    {
+     "mes": 3,
+     "empenhado": 193849.17,
+     "liquidado": 142966.94,
+     "pago": 132203.14
+    },
+    {
+     "mes": 4,
+     "empenhado": 197160.88,
+     "liquidado": 209931.37,
+     "pago": 176108.0
+    },
+    {
+     "mes": 5,
+     "empenhado": 239669.73,
+     "liquidado": 180157.73,
+     "pago": 179775.84
+    },
+    {
+     "mes": 6,
+     "empenhado": 265877.78,
+     "liquidado": 201091.42,
+     "pago": 192809.15
+    },
+    {
+     "mes": 7,
+     "empenhado": 265763.68,
+     "liquidado": 244054.57,
+     "pago": 217001.51
+    },
+    {
+     "mes": 8,
+     "empenhado": 229274.13,
+     "liquidado": 191996.75,
+     "pago": 240258.93
+    },
+    {
+     "mes": 9,
+     "empenhado": 214114.02,
+     "liquidado": 190776.41,
+     "pago": 191037.15
+    },
+    {
+     "mes": 10,
+     "empenhado": 291671.99,
+     "liquidado": 190233.42,
+     "pago": 212668.81
+    },
+    {
+     "mes": 11,
+     "empenhado": 281315.74,
+     "liquidado": 243444.98,
+     "pago": 203076.86
+    },
+    {
+     "mes": 12,
+     "empenhado": 76722.58,
+     "liquidado": 89301.62,
+     "pago": 82329.69
+    }
+   ],
+   "maiores_credores": [
+    {
+     "nome": "TECNOLOGIA E SISTEMAS CERRADO LTDA ME",
+     "empenhado": 278541.78,
+     "liquidado": 254320.75,
+     "pago": 242210.24
+    },
+    {
+     "nome": "J. M. SERVICOS DE LIMPEZA E CONSERVACAO LTDA",
+     "empenhado": 277603.97,
+     "liquidado": 253464.5,
+     "pago": 241394.76
+    },
+    {
+     "nome": "POSTO RIO VERMELHO COMBUSTIVEIS LTDA",
+     "empenhado": 255719.0,
+     "liquidado": 233482.57,
+     "pago": 222364.35
+    },
+    {
+     "nome": "ASSOCIACAO BENEFICENTE SAO CAMILO DE BARRA DO GARCAS",
+     "empenhado": 224723.59,
+     "liquidado": 205182.41,
+     "pago": 195411.82
+    },
+    {
+     "nome": "ENERGISA MATO GROSSO - DISTRIBUIDORA DE ENERGIA S.A.",
+     "empenhado": 136637.99,
+     "liquidado": 124756.42,
+     "pago": 118815.64
+    },
+    {
+     "nome": "GRAFICA E EDITORA MATO GROSSO LTDA",
+     "empenhado": 130641.98,
+     "liquidado": 119281.81,
+     "pago": 113601.72
+    },
+    {
+     "nome": "SUPERMERCADO CENTRAL DO VALE LTDA",
+     "empenhado": 92068.94,
+     "liquidado": 84062.95,
+     "pago": 80059.95
+    },
+    {
+     "nome": "MUNICIPIO DE BARRA DO GARCAS - FOLHA DE PAGAMENTO",
+     "empenhado": 37602.86,
+     "liquidado": 34333.05,
+     "pago": 32698.14
+    },
+    {
+     "nome": "LOCADORA PANTANAL VEICULOS E MAQUINAS LTDA",
+     "empenhado": 36739.68,
+     "liquidado": 33544.93,
+     "pago": 31947.55
+    },
+    {
+     "nome": "PAPELARIA E INFORMATICA BARRA LTDA",
+     "empenhado": 467.46,
+     "liquidado": 426.81,
+     "pago": 406.49
+    }
+   ],
+   "acoes": [
+    {
+     "nome": "2004 - ENCARGOS COM CONVÊNIOS E PARCERIAS",
+     "empenhado": 327861.38,
+     "liquidado": 288518.01,
+     "pago": 255731.88,
+     "autorizado": 395013.71,
+     "saldo_dotacao": 67152.33
+    },
+    {
+     "nome": "2011 - PAGAMENTO DE PESSOAL E ENCARGOS SOCIAIS",
+     "empenhado": 322171.76,
+     "liquidado": 283511.15,
+     "pago": 251293.97,
+     "autorizado": 388158.75,
+     "saldo_dotacao": 65986.99
+    },
+    {
+     "nome": "2018 - CONSTRUÇÃO E REFORMA DE PRÉDIOS PÚBLICOS",
+     "empenhado": 318360.3,
+     "liquidado": 280157.06,
+     "pago": 248321.03,
+     "autorizado": 383566.63,
+     "saldo_dotacao": 65206.33
+    },
+    {
+     "nome": "2025 - REGULARIZAÇÃO FUNDIÁRIA E URBANIZAÇÃO",
+     "empenhado": 289901.08,
+     "liquidado": 255112.95,
+     "pago": 226122.84,
+     "autorizado": 349278.41,
+     "saldo_dotacao": 59377.33
+    },
+    {
+     "nome": "2032 - PROGRAMA DE ALIMENTAÇÃO ESCOLAR - PNAE",
+     "empenhado": 286059.3,
+     "liquidado": 251732.18,
+     "pago": 223126.25,
+     "autorizado": 344649.76,
+     "saldo_dotacao": 58590.46
+    },
+    {
+     "nome": "2039 - PAVIMENTAÇÃO E RECAPEAMENTO DE VIAS URBANAS",
+     "empenhado": 280505.17,
+     "liquidado": 246844.55,
+     "pago": 218794.03,
+     "autorizado": 337958.04,
+     "saldo_dotacao": 57452.87
+    },
+    {
+     "nome": "2046 - MANUTENÇÃO DAS ATIVIDADES ADMINISTRATIVAS",
+     "empenhado": 270951.48,
+     "liquidado": 238437.3,
+     "pago": 211342.15,
+     "autorizado": 326447.57,
+     "saldo_dotacao": 55496.09
+    },
+    {
+     "nome": "2053 - MANUTENÇÃO DOS SERVIÇOS DE SAÚDE DA ATENÇÃO BÁSICA",
+     "empenhado": 49010.99,
+     "liquidado": 43129.67,
+     "pago": 38228.57,
+     "autorizado": 59049.39,
+     "saldo_dotacao": 10038.4
+    },
+    {
+     "nome": "2060 - CONTRATAÇÃO DE SERVIÇOS DE TERCEIROS - PESSOA JURÍDICA",
+     "empenhado": 40231.4,
+     "liquidado": 35403.63,
+     "pago": 31380.49,
+     "autorizado": 48471.57,
+     "saldo_dotacao": 8240.17
+    },
+    {
+     "nome": "2067 - AQUISIÇÃO DE MATERIAL DE CONSUMO",
+     "empenhado": 24947.14,
+     "liquidado": 21953.48,
+     "pago": 19458.77,
+     "autorizado": 30056.8,
+     "saldo_dotacao": 5109.66
+    }
+   ]
+  },
+  {
+   "codigo": "12",
+   "nome": "SECRETARIA MUNICIPAL DE TURISMO",
+   "nome_curto": "Turismo",
+   "empenhado": 2200000.01,
+   "liquidado": 1909788.13,
+   "pago": 1576109.73,
+   "autorizado": 3188405.81,
+   "saldo_dotacao": 988405.8,
+   "pct_dotacao_usada": 69.0,
+   "hoje": {
+    "empenhado": 0.0,
+    "liquidado": 0.0,
+    "pago": 0.0
+   },
+   "meses": [
+    {
+     "mes": 1,
+     "empenhado": 125895.83,
+     "liquidado": 131655.27,
+     "pago": 94578.7
+    },
+    {
+     "mes": 2,
+     "empenhado": 173457.17,
+     "liquidado": 113534.7,
+     "pago": 116652.62
+    },
+    {
+     "mes": 3,
+     "empenhado": 164553.64,
+     "liquidado": 138085.4,
+     "pago": 99466.43
+    },
+    {
+     "mes": 4,
+     "empenhado": 207467.69,
+     "liquidado": 146963.39,
+     "pago": 133142.26
+    },
+    {
+     "mes": 5,
+     "empenhado": 164206.63,
+     "liquidado": 141853.85,
+     "pago": 152079.45
+    },
+    {
+     "mes": 6,
+     "empenhado": 206094.39,
+     "liquidado": 177318.97,
+     "pago": 140070.23
+    },
+    {
+     "mes": 7,
+     "empenhado": 191050.71,
+     "liquidado": 201088.22,
+     "pago": 159507.88
+    },
+    {
+     "mes": 8,
+     "empenhado": 241199.61,
+     "liquidado": 202323.02,
+     "pago": 165378.16
+    },
+    {
+     "mes": 9,
+     "empenhado": 203636.48,
+     "liquidado": 166537.63,
+     "pago": 142599.84
+    },
+    {
+     "mes": 10,
+     "empenhado": 232619.77,
+     "liquidado": 197160.12,
+     "pago": 157440.64
+    },
+    {
+     "mes": 11,
+     "empenhado": 217246.45,
+     "liquidado": 215153.33,
+     "pago": 151094.25
+    },
+    {
+     "mes": 12,
+     "empenhado": 72571.64,
+     "liquidado": 78114.23,
+     "pago": 64099.27
+    }
+   ],
+   "maiores_credores": [
+    {
+     "nome": "ASSOCIACAO BENEFICENTE SAO CAMILO DE BARRA DO GARCAS",
+     "empenhado": 297521.89,
+     "liquidado": 271650.42,
+     "pago": 258714.69
+    },
+    {
+     "nome": "LOCADORA PANTANAL VEICULOS E MAQUINAS LTDA",
+     "empenhado": 261575.87,
+     "liquidado": 238830.14,
+     "pago": 227457.28
+    },
+    {
+     "nome": "FERREIRA E IRMAOS MATERIAIS DE CONSTRUCAO",
+     "empenhado": 183500.81,
+     "liquidado": 167544.22,
+     "pago": 159565.92
+    },
+    {
+     "nome": "MEDICAL DISTRIBUIDORA DE MEDICAMENTOS EIRELI",
+     "empenhado": 149374.43,
+     "liquidado": 136385.35,
+     "pago": 129890.81
+    },
+    {
+     "nome": "TECNOLOGIA E SISTEMAS CERRADO LTDA ME",
+     "empenhado": 80635.96,
+     "liquidado": 73624.14,
+     "pago": 70118.23
+    },
+    {
+     "nome": "J. M. SERVICOS DE LIMPEZA E CONSERVACAO LTDA",
+     "empenhado": 68379.59,
+     "liquidado": 62433.54,
+     "pago": 59460.51
+    },
+    {
+     "nome": "AGUAS DO CERRADO SANEAMENTO LTDA",
+     "empenhado": 30781.14,
+     "liquidado": 28104.52,
+     "pago": 26766.21
+    },
+    {
+     "nome": "PAPELARIA E INFORMATICA BARRA LTDA",
+     "empenhado": 6491.84,
+     "liquidado": 5927.33,
+     "pago": 5645.08
+    },
+    {
+     "nome": "MUNICIPIO DE BARRA DO GARCAS - FOLHA DE PAGAMENTO",
+     "empenhado": 6115.41,
+     "liquidado": 5583.64,
+     "pago": 5317.75
+    },
+    {
+     "nome": "COOPERATIVA DE TRANSPORTE ESCOLAR DO ARAGUAIA",
+     "empenhado": 3138.75,
+     "liquidado": 2865.82,
+     "pago": 2729.35
+    }
+   ],
+   "acoes": [
+    {
+     "nome": "2012 - CONTRATAÇÃO DE SERVIÇOS DE TERCEIROS - PESSOA JURÍDICA",
+     "empenhado": 442355.55,
+     "liquidado": 389272.88,
+     "pago": 345037.33,
+     "autorizado": 641095.0,
+     "saldo_dotacao": 198739.45
+    },
+    {
+     "nome": "2019 - PAVIMENTAÇÃO E RECAPEAMENTO DE VIAS URBANAS",
+     "empenhado": 407220.14,
+     "liquidado": 358353.72,
+     "pago": 317631.71,
+     "autorizado": 590174.12,
+     "saldo_dotacao": 182953.98
+    },
+    {
+     "nome": "2026 - PROGRAMA DE ALIMENTAÇÃO ESCOLAR - PNAE",
+     "empenhado": 377168.94,
+     "liquidado": 331908.67,
+     "pago": 294191.77,
+     "autorizado": 546621.65,
+     "saldo_dotacao": 169452.71
+    },
+    {
+     "nome": "2033 - PAGAMENTO DE PESSOAL E ENCARGOS SOCIAIS",
+     "empenhado": 230083.19,
+     "liquidado": 202473.21,
+     "pago": 179464.89,
+     "autorizado": 333453.9,
+     "saldo_dotacao": 103370.71
+    },
+    {
+     "nome": "2040 - ENCARGOS COM CONVÊNIOS E PARCERIAS",
+     "empenhado": 108272.54,
+     "liquidado": 95279.84,
+     "pago": 84452.58,
+     "autorizado": 156916.72,
+     "saldo_dotacao": 48644.18
+    },
+    {
+     "nome": "2047 - MANUTENÇÃO DOS SERVIÇOS DE SAÚDE DA ATENÇÃO BÁSICA",
+     "empenhado": 80819.46,
+     "liquidado": 71121.12,
+     "pago": 63039.18,
+     "autorizado": 117129.65,
+     "saldo_dotacao": 36310.19
+    },
+    {
+     "nome": "2054 - REGULARIZAÇÃO FUNDIÁRIA E URBANIZAÇÃO",
+     "empenhado": 79336.32,
+     "liquidado": 69815.96,
+     "pago": 61882.33,
+     "autorizado": 114980.17,
+     "saldo_dotacao": 35643.85
+    },
+    {
+     "nome": "2061 - CONSTRUÇÃO E REFORMA DE PRÉDIOS PÚBLICOS",
+     "empenhado": 56049.23,
+     "liquidado": 49323.32,
+     "pago": 43718.4,
+     "autorizado": 81230.77,
+     "saldo_dotacao": 25181.54
+    },
+    {
+     "nome": "2068 - AQUISIÇÃO DE VEÍCULOS E EQUIPAMENTOS",
+     "empenhado": 46214.04,
+     "liquidado": 40668.36,
+     "pago": 36046.95,
+     "autorizado": 66976.87,
+     "saldo_dotacao": 20762.83
+    },
+    {
+     "nome": "2075 - OPERAÇÃO DO TRANSPORTE ESCOLAR",
+     "empenhado": 42480.59,
+     "liquidado": 37382.92,
+     "pago": 33134.86,
+     "autorizado": 61566.07,
+     "saldo_dotacao": 19085.48
+    }
+   ]
+  },
+  {
+   "codigo": "16",
+   "nome": "FUNDO MUNICIPAL DE HABITAÇÃO",
+   "nome_curto": "Fundo Municipal de Habitação",
+   "empenhado": 1900000.0,
+   "liquidado": 1670445.38,
+   "pago": 1534259.89,
+   "autorizado": null,
+   "saldo_dotacao": null,
+   "pct_dotacao_usada": null,
+   "hoje": {
+    "empenhado": 0.0,
+    "liquidado": 0.0,
+    "pago": 0.0
+   },
+   "meses": [
+    {
+     "mes": 1,
+     "empenhado": 119072.45,
+     "liquidado": 100485.49,
+     "pago": 106838.12
+    },
+    {
+     "mes": 2,
+     "empenhado": 154154.18,
+     "liquidado": 102998.88,
+     "pago": 88992.26
+    },
+    {
+     "mes": 3,
+     "empenhado": 168536.65,
+     "liquidado": 127576.14,
+     "pago": 89869.95
+    },
+    {
+     "mes": 4,
+     "empenhado": 152563.41,
+     "liquidado": 145875.44,
+     "pago": 125757.25
+    },
+    {
+     "mes": 5,
+     "empenhado": 160015.52,
+     "liquidado": 149589.52,
+     "pago": 127587.97
+    },
+    {
+     "mes": 6,
+     "empenhado": 162349.11,
+     "liquidado": 133364.98,
+     "pago": 145578.77
+    },
+    {
+     "mes": 7,
+     "empenhado": 157507.93,
+     "liquidado": 160771.78,
+     "pago": 142829.75
+    },
+    {
+     "mes": 8,
+     "empenhado": 159772.63,
+     "liquidado": 156260.88,
+     "pago": 172183.89
+    },
+    {
+     "mes": 9,
+     "empenhado": 203057.01,
+     "liquidado": 162572.83,
+     "pago": 170661.59
+    },
+    {
+     "mes": 10,
+     "empenhado": 192028.73,
+     "liquidado": 159042.57,
+     "pago": 145802.45
+    },
+    {
+     "mes": 11,
+     "empenhado": 214447.47,
+     "liquidado": 191173.27,
+     "pago": 157284.4
+    },
+    {
+     "mes": 12,
+     "empenhado": 56494.91,
+     "liquidado": 80733.6,
+     "pago": 60873.49
+    }
+   ],
+   "maiores_credores": [
+    {
+     "nome": "POSTO RIO VERMELHO COMBUSTIVEIS LTDA",
+     "empenhado": 304745.61,
+     "liquidado": 278245.99,
+     "pago": 264996.18
+    },
+    {
+     "nome": "J. M. SERVICOS DE LIMPEZA E CONSERVACAO LTDA",
+     "empenhado": 275723.28,
+     "liquidado": 251747.34,
+     "pago": 239759.37
+    },
+    {
+     "nome": "EMPRESA BRASILEIRA DE CORREIOS E TELEGRAFOS",
+     "empenhado": 189296.53,
+     "liquidado": 172835.96,
+     "pago": 164605.68
+    },
+    {
+     "nome": "SUPERMERCADO CENTRAL DO VALE LTDA",
+     "empenhado": 178892.61,
+     "liquidado": 163336.73,
+     "pago": 155558.79
+    },
+    {
+     "nome": "ASSOCIACAO BENEFICENTE SAO CAMILO DE BARRA DO GARCAS",
+     "empenhado": 35590.15,
+     "liquidado": 32495.36,
+     "pago": 30947.96
+    },
+    {
+     "nome": "PAPELARIA E INFORMATICA BARRA LTDA",
+     "empenhado": 29073.55,
+     "liquidado": 26545.42,
+     "pago": 25281.35
+    },
+    {
+     "nome": "CONSTRUTORA ARAGUAIA LTDA",
+     "empenhado": 26664.35,
+     "liquidado": 24345.71,
+     "pago": 23186.39
+    },
+    {
+     "nome": "AGUAS DO CERRADO SANEAMENTO LTDA",
+     "empenhado": 11235.28,
+     "liquidado": 10258.3,
+     "pago": 9769.81
+    },
+    {
+     "nome": "GRAFICA E EDITORA MATO GROSSO LTDA",
+     "empenhado": 7316.68,
+     "liquidado": 6680.45,
+     "pago": 6362.33
+    },
+    {
+     "nome": "OFICINA MECANICA SANTA LUZIA LTDA",
+     "empenhado": 101.29,
+     "liquidado": 92.48,
+     "pago": 88.08
+    }
+   ],
+   "acoes": [
+    {
+     "nome": "2016 - CONTRATAÇÃO DE SERVIÇOS DE TERCEIROS - PESSOA JURÍDICA",
+     "empenhado": 339977.99,
+     "liquidado": 299180.63,
+     "pago": 265182.83,
+     "autorizado": null,
+     "saldo_dotacao": null
+    },
+    {
+     "nome": "2023 - REGULARIZAÇÃO FUNDIÁRIA E URBANIZAÇÃO",
+     "empenhado": 296948.0,
+     "liquidado": 261314.24,
+     "pago": 231619.44,
+     "autorizado": null,
+     "saldo_dotacao": null
+    },
+    {
+     "nome": "2030 - ENCARGOS COM CONVÊNIOS E PARCERIAS",
+     "empenhado": 195760.75,
+     "liquidado": 172269.46,
+     "pago": 152693.39,
+     "autorizado": null,
+     "saldo_dotacao": null
+    },
+    {
+     "nome": "2037 - MANUTENÇÃO DAS ATIVIDADES ADMINISTRATIVAS",
+     "empenhado": 194970.51,
+     "liquidado": 171574.05,
+     "pago": 152077.0,
+     "autorizado": null,
+     "saldo_dotacao": null
+    },
+    {
+     "nome": "2044 - OPERAÇÃO DO TRANSPORTE ESCOLAR",
+     "empenhado": 182001.71,
+     "liquidado": 160161.5,
+     "pago": 141961.33,
+     "autorizado": null,
+     "saldo_dotacao": null
+    },
+    {
+     "nome": "2051 - PAGAMENTO DE PESSOAL E ENCARGOS SOCIAIS",
+     "empenhado": 151189.0,
+     "liquidado": 133046.32,
+     "pago": 117927.42,
+     "autorizado": null,
+     "saldo_dotacao": null
+    },
+    {
+     "nome": "2058 - AQUISIÇÃO DE VEÍCULOS E EQUIPAMENTOS",
+     "empenhado": 145188.87,
+     "liquidado": 127766.21,
+     "pago": 113247.32,
+     "autorizado": null,
+     "saldo_dotacao": null
+    },
+    {
+     "nome": "2065 - CONSTRUÇÃO E REFORMA DE PRÉDIOS PÚBLICOS",
+     "empenhado": 62739.75,
+     "liquidado": 55210.98,
+     "pago": 48937.01,
+     "autorizado": null,
+     "saldo_dotacao": null
+    },
+    {
+     "nome": "2072 - MANUTENÇÃO DOS SERVIÇOS DE SAÚDE DA ATENÇÃO BÁSICA",
+     "empenhado": 28399.06,
+     "liquidado": 24991.17,
+     "pago": 22151.27,
+     "autorizado": null,
+     "saldo_dotacao": null
+    },
+    {
+     "nome": "2079 - PAVIMENTAÇÃO E RECAPEAMENTO DE VIAS URBANAS",
+     "empenhado": 17824.35,
+     "liquidado": 15685.43,
+     "pago": 13902.99,
+     "autorizado": null,
+     "saldo_dotacao": null
+    }
+   ]
+  },
+  {
+   "codigo": "03",
+   "nome": "CONTROLADORIA GERAL DO MUNICÍPIO",
+   "nome_curto": "Controladoria Geral do Município",
+   "empenhado": 1400000.0,
+   "liquidado": 1213656.88,
+   "pago": 1015991.78,
+   "autorizado": 2187500.0,
+   "saldo_dotacao": 787500.0,
+   "pct_dotacao_usada": 64.0,
+   "hoje": {
+    "empenhado": 0.0,
+    "liquidado": 0.0,
+    "pago": 0.0
+   },
+   "meses": [
+    {
+     "mes": 1,
+     "empenhado": 78317.38,
+     "liquidado": 84406.23,
+     "pago": 73254.7
+    },
+    {
+     "mes": 2,
+     "empenhado": 116116.6,
+     "liquidado": 91887.2,
+     "pago": 63891.94
+    },
+    {
+     "mes": 3,
+     "empenhado": 119871.31,
+     "liquidado": 82328.47,
+     "pago": 72047.31
+    },
+    {
+     "mes": 4,
+     "empenhado": 116407.54,
+     "liquidado": 103852.58,
+     "pago": 76979.31
+    },
+    {
+     "mes": 5,
+     "empenhado": 127391.53,
+     "liquidado": 101820.48,
+     "pago": 74983.01
+    },
+    {
+     "mes": 6,
+     "empenhado": 144221.71,
+     "liquidado": 118585.07,
+     "pago": 99649.4
+    },
+    {
+     "mes": 7,
+     "empenhado": 119777.46,
+     "liquidado": 111275.25,
+     "pago": 95404.71
+    },
+    {
+     "mes": 8,
+     "empenhado": 116074.54,
+     "liquidado": 109165.01,
+     "pago": 111219.69
+    },
+    {
+     "mes": 9,
+     "empenhado": 129309.82,
+     "liquidado": 118494.71,
+     "pago": 109972.77
+    },
+    {
+     "mes": 10,
+     "empenhado": 143348.68,
+     "liquidado": 117529.55,
+     "pago": 107700.85
+    },
+    {
+     "mes": 11,
+     "empenhado": 145260.9,
+     "liquidado": 124838.21,
+     "pago": 87740.82
+    },
+    {
+     "mes": 12,
+     "empenhado": 43902.53,
+     "liquidado": 49474.12,
+     "pago": 43147.27
+    }
+   ],
+   "maiores_credores": [
+    {
+     "nome": "ENERGISA MATO GROSSO - DISTRIBUIDORA DE ENERGIA S.A.",
+     "empenhado": 200540.77,
+     "liquidado": 183102.44,
+     "pago": 174383.28
+    },
+    {
+     "nome": "COOPERATIVA DE TRANSPORTE ESCOLAR DO ARAGUAIA",
+     "empenhado": 157967.79,
+     "liquidado": 144231.46,
+     "pago": 137363.3
+    },
+    {
+     "nome": "SUPERMERCADO CENTRAL DO VALE LTDA",
+     "empenhado": 121543.18,
+     "liquidado": 110974.21,
+     "pago": 105689.72
+    },
+    {
+     "nome": "FERREIRA E IRMAOS MATERIAIS DE CONSTRUCAO",
+     "empenhado": 76920.29,
+     "liquidado": 70231.57,
+     "pago": 66887.21
+    },
+    {
+     "nome": "CONSTRUTORA ARAGUAIA LTDA",
+     "empenhado": 74138.8,
+     "liquidado": 67691.95,
+     "pago": 64468.52
+    },
+    {
+     "nome": "TECNOLOGIA E SISTEMAS CERRADO LTDA ME",
+     "empenhado": 54933.0,
+     "liquidado": 50156.22,
+     "pago": 47767.83
+    },
+    {
+     "nome": "OFICINA MECANICA SANTA LUZIA LTDA",
+     "empenhado": 7501.77,
+     "liquidado": 6849.44,
+     "pago": 6523.28
+    },
+    {
+     "nome": "J. M. SERVICOS DE LIMPEZA E CONSERVACAO LTDA",
+     "empenhado": 5384.51,
+     "liquidado": 4916.29,
+     "pago": 4682.18
+    },
+    {
+     "nome": "POSTO RIO VERMELHO COMBUSTIVEIS LTDA",
+     "empenhado": 1394.26,
+     "liquidado": 1273.02,
+     "pago": 1212.4
+    },
+    {
+     "nome": "AGUAS DO CERRADO SANEAMENTO LTDA",
+     "empenhado": 709.94,
+     "liquidado": 648.21,
+     "pago": 617.34
+    }
+   ],
+   "acoes": [
+    {
+     "nome": "2003 - AQUISIÇÃO DE MATERIAL DE CONSUMO",
+     "empenhado": 327755.33,
+     "liquidado": 288424.69,
+     "pago": 255649.16,
+     "autorizado": 512117.7,
+     "saldo_dotacao": 184362.37
+    },
+    {
+     "nome": "2010 - CONSTRUÇÃO E REFORMA DE PRÉDIOS PÚBLICOS",
+     "empenhado": 218331.94,
+     "liquidado": 192132.11,
+     "pago": 170298.91,
+     "autorizado": 341143.66,
+     "saldo_dotacao": 122811.72
+    },
+    {
+     "nome": "2017 - PAVIMENTAÇÃO E RECAPEAMENTO DE VIAS URBANAS",
+     "empenhado": 199749.24,
+     "liquidado": 175779.33,
+     "pago": 155804.41,
+     "autorizado": 312108.19,
+     "saldo_dotacao": 112358.95
+    },
+    {
+     "nome": "2024 - MANUTENÇÃO DOS SERVIÇOS DE SAÚDE DA ATENÇÃO BÁSICA",
+     "empenhado": 177833.4,
+     "liquidado": 156493.39,
+     "pago": 138710.05,
+     "autorizado": 277864.69,
+     "saldo_dotacao": 100031.29
+    },
+    {
+     "nome": "2031 - ENCARGOS COM CONVÊNIOS E PARCERIAS",
+     "empenhado": 73326.02,
+     "liquidado": 64526.9,
+     "pago": 57194.3,
+     "autorizado": 114571.91,
+     "saldo_dotacao": 41245.89
+    },
+    {
+     "nome": "2038 - MANUTENÇÃO DAS ATIVIDADES ADMINISTRATIVAS",
+     "empenhado": 53214.36,
+     "liquidado": 46828.64,
+     "pago": 41507.2,
+     "autorizado": 83147.44,
+     "saldo_dotacao": 29933.08
+    },
+    {
+     "nome": "2045 - AQUISIÇÃO DE VEÍCULOS E EQUIPAMENTOS",
+     "empenhado": 49676.71,
+     "liquidado": 43715.5,
+     "pago": 38747.83,
+     "autorizado": 77619.86,
+     "saldo_dotacao": 27943.15
+    },
+    {
+     "nome": "2052 - MANUTENÇÃO DA ILUMINAÇÃO PÚBLICA - COSIP",
+     "empenhado": 37957.38,
+     "liquidado": 33402.49,
+     "pago": 29606.76,
+     "autorizado": 59308.41,
+     "saldo_dotacao": 21351.03
+    },
+    {
+     "nome": "2059 - CONTRATAÇÃO DE SERVIÇOS DE TERCEIROS - PESSOA JURÍDICA",
+     "empenhado": 32546.39,
+     "liquidado": 28640.82,
+     "pago": 25386.18,
+     "autorizado": 50853.73,
+     "saldo_dotacao": 18307.34
+    },
+    {
+     "nome": "2066 - PAGAMENTO DE PESSOAL E ENCARGOS SOCIAIS",
+     "empenhado": 19609.24,
+     "liquidado": 17256.13,
+     "pago": 15295.21,
+     "autorizado": 30639.44,
+     "saldo_dotacao": 11030.2
+    }
+   ]
+  }
+ ],
+ "movimentacoes": [
+  {
+   "quando": "2026-12-10T13:03:00",
+   "secretaria_codigo": "20",
+   "secretaria": "Agricultura e Pecuária",
+   "credor": "ENERGISA MATO GROSSO - DISTRIBUIDORA DE ENERGIA S.A.",
+   "tipo": "pagamento",
+   "valor": 57303.21,
+   "mes": 12
+  },
+  {
+   "quando": "2026-12-10T12:19:00",
+   "secretaria_codigo": "06",
+   "secretaria": "Planejamento e Finanças",
+   "credor": "POSTO RIO VERMELHO COMBUSTIVEIS LTDA",
+   "tipo": "empenho",
+   "valor": 90373.11,
+   "mes": 12
+  },
+  {
+   "quando": "2026-12-10T12:12:00",
+   "secretaria_codigo": "05",
+   "secretaria": "Administração",
+   "credor": "EMPRESA BRASILEIRA DE CORREIOS E TELEGRAFOS",
+   "tipo": "liquidacao",
+   "valor": 2630.19,
+   "mes": 12
+  },
+  {
+   "quando": "2026-12-10T12:08:00",
+   "secretaria_codigo": "06",
+   "secretaria": "Planejamento e Finanças",
+   "credor": "FARMACIA POPULAR DO ARAGUAIA LTDA",
+   "tipo": "anulacao",
+   "valor": 28774.53,
+   "mes": 12
+  },
+  {
+   "quando": "2026-12-10T11:51:00",
+   "secretaria_codigo": "07",
+   "secretaria": "Saúde",
+   "credor": "ASSOCIACAO BENEFICENTE SAO CAMILO DE BARRA DO GARCAS",
+   "tipo": "empenho",
+   "valor": 55185.42,
+   "mes": 12
+  },
+  {
+   "quando": "2026-12-10T11:47:00",
+   "secretaria_codigo": "20",
+   "secretaria": "Agricultura e Pecuária",
+   "credor": "ENERGISA MATO GROSSO - DISTRIBUIDORA DE ENERGIA S.A.",
+   "tipo": "liquidacao",
+   "valor": 3940.58,
+   "mes": 12
+  },
+  {
+   "quando": "2026-12-10T11:45:00",
+   "secretaria_codigo": "19",
+   "secretaria": "Segurança Pública e Trânsito",
+   "credor": "TECNOLOGIA E SISTEMAS CERRADO LTDA ME",
+   "tipo": "anulacao",
+   "valor": 3210.5,
+   "mes": 12
+  },
+  {
+   "quando": "2026-12-10T11:43:00",
+   "secretaria_codigo": "06",
+   "secretaria": "Planejamento e Finanças",
+   "credor": "J. M. SERVICOS DE LIMPEZA E CONSERVACAO LTDA",
+   "tipo": "pagamento",
+   "valor": 56762.81,
+   "mes": 12
+  },
+  {
+   "quando": "2026-12-10T11:41:00",
+   "secretaria_codigo": "19",
+   "secretaria": "Segurança Pública e Trânsito",
+   "credor": "MEDICAL DISTRIBUIDORA DE MEDICAMENTOS EIRELI",
+   "tipo": "pagamento",
+   "valor": 4613.61,
+   "mes": 12
+  },
+  {
+   "quando": "2026-12-10T11:20:00",
+   "secretaria_codigo": "09",
+   "secretaria": "Infraestrutura, Obras e Serviços Públicos",
+   "credor": "COOPERATIVA DE TRANSPORTE ESCOLAR DO ARAGUAIA",
+   "tipo": "anulacao",
+   "valor": 5851.32,
+   "mes": 12
+  },
+  {
+   "quando": "2026-12-10T11:18:00",
+   "secretaria_codigo": "19",
+   "secretaria": "Segurança Pública e Trânsito",
+   "credor": "FARMACIA POPULAR DO ARAGUAIA LTDA",
+   "tipo": "anulacao",
+   "valor": 123460.78,
+   "mes": 12
+  },
+  {
+   "quando": "2026-12-10T11:16:00",
+   "secretaria_codigo": "06",
+   "secretaria": "Planejamento e Finanças",
+   "credor": "SUPERMERCADO CENTRAL DO VALE LTDA",
+   "tipo": "liquidacao",
+   "valor": 6938.7,
+   "mes": 12
+  },
+  {
+   "quando": "2026-12-10T10:50:00",
+   "secretaria_codigo": "06",
+   "secretaria": "Planejamento e Finanças",
+   "credor": "J. M. SERVICOS DE LIMPEZA E CONSERVACAO LTDA",
+   "tipo": "empenho",
+   "valor": 145063.21,
+   "mes": 12
+  },
+  {
+   "quando": "2026-12-10T10:40:00",
+   "secretaria_codigo": "06",
+   "secretaria": "Planejamento e Finanças",
+   "credor": "FERREIRA E IRMAOS MATERIAIS DE CONSTRUCAO",
+   "tipo": "liquidacao",
+   "valor": 5296.33,
+   "mes": 12
+  },
+  {
+   "quando": "2026-12-10T10:26:00",
+   "secretaria_codigo": "20",
+   "secretaria": "Agricultura e Pecuária",
+   "credor": "PAPELARIA E INFORMATICA BARRA LTDA",
+   "tipo": "liquidacao",
+   "valor": 9633.63,
+   "mes": 12
+  },
+  {
+   "quando": "2026-12-10T10:25:00",
+   "secretaria_codigo": "18",
+   "secretaria": "Serviço Autônomo de Água e Esgoto",
+   "credor": "OFICINA MECANICA SANTA LUZIA LTDA",
+   "tipo": "pagamento",
+   "valor": 11674.66,
+   "mes": 12
+  },
+  {
+   "quando": "2026-12-10T10:21:00",
+   "secretaria_codigo": "14",
+   "secretaria": "Desenvolvimento Urbano e Sustentável",
+   "credor": "FARMACIA POPULAR DO ARAGUAIA LTDA",
+   "tipo": "empenho",
+   "valor": 19880.96,
+   "mes": 12
+  },
+  {
+   "quando": "2026-12-10T10:17:00",
+   "secretaria_codigo": "20",
+   "secretaria": "Agricultura e Pecuária",
+   "credor": "PAPELARIA E INFORMATICA BARRA LTDA",
+   "tipo": "pagamento",
+   "valor": 1623.34,
+   "mes": 12
+  },
+  {
+   "quando": "2026-12-10T10:11:00",
+   "secretaria_codigo": "05",
+   "secretaria": "Administração",
+   "credor": "J. M. SERVICOS DE LIMPEZA E CONSERVACAO LTDA",
+   "tipo": "empenho",
+   "valor": 11429.79,
+   "mes": 12
+  },
+  {
+   "quando": "2026-12-10T10:07:00",
+   "secretaria_codigo": "20",
+   "secretaria": "Agricultura e Pecuária",
+   "credor": "CONSTRUTORA ARAGUAIA LTDA",
+   "tipo": "empenho",
+   "valor": 44435.02,
+   "mes": 12
+  },
+  {
+   "quando": "2026-12-10T10:05:00",
+   "secretaria_codigo": "06",
+   "secretaria": "Planejamento e Finanças",
+   "credor": "PAPELARIA E INFORMATICA BARRA LTDA",
+   "tipo": "liquidacao",
+   "valor": 36574.67,
+   "mes": 12
+  },
+  {
+   "quando": "2026-12-10T09:53:00",
+   "secretaria_codigo": "19",
+   "secretaria": "Segurança Pública e Trânsito",
+   "credor": "TECNOLOGIA E SISTEMAS CERRADO LTDA ME",
+   "tipo": "pagamento",
+   "valor": 9922.03,
+   "mes": 12
+  },
+  {
+   "quando": "2026-12-10T09:27:00",
+   "secretaria_codigo": "08",
+   "secretaria": "Educação, Esporte e Lazer",
+   "credor": "COOPERATIVA DE TRANSPORTE ESCOLAR DO ARAGUAIA",
+   "tipo": "empenho",
+   "valor": 37757.38,
+   "mes": 12
+  },
+  {
+   "quando": "2026-12-10T09:23:00",
+   "secretaria_codigo": "09",
+   "secretaria": "Infraestrutura, Obras e Serviços Públicos",
+   "credor": "ENERGISA MATO GROSSO - DISTRIBUIDORA DE ENERGIA S.A.",
+   "tipo": "liquidacao",
+   "valor": 383428.84,
+   "mes": 12
+  },
+  {
+   "quando": "2026-12-10T09:15:00",
+   "secretaria_codigo": "10",
+   "secretaria": "Assistência Social",
+   "credor": "FARMACIA POPULAR DO ARAGUAIA LTDA",
+   "tipo": "liquidacao",
+   "valor": 7141.57,
+   "mes": 12
+  },
+  {
+   "quando": "2026-12-10T08:41:00",
+   "secretaria_codigo": "08",
+   "secretaria": "Educação, Esporte e Lazer",
+   "credor": "TECNOLOGIA E SISTEMAS CERRADO LTDA ME",
+   "tipo": "liquidacao",
+   "valor": 771944.01,
+   "mes": 12
+  },
+  {
+   "quando": "2026-12-10T08:39:00",
+   "secretaria_codigo": "07",
+   "secretaria": "Saúde",
+   "credor": "LOCADORA PANTANAL VEICULOS E MAQUINAS LTDA",
+   "tipo": "empenho",
+   "valor": 61963.13,
+   "mes": 12
+  },
+  {
+   "quando": "2026-12-10T08:13:00",
+   "secretaria_codigo": "07",
+   "secretaria": "Saúde",
+   "credor": "J. M. SERVICOS DE LIMPEZA E CONSERVACAO LTDA",
+   "tipo": "empenho",
+   "valor": 1356.66,
+   "mes": 12
+  },
+  {
+   "quando": "2026-12-10T08:10:00",
+   "secretaria_codigo": "18",
+   "secretaria": "Serviço Autônomo de Água e Esgoto",
+   "credor": "AGUAS DO CERRADO SANEAMENTO LTDA",
+   "tipo": "pagamento",
+   "valor": 7101.54,
+   "mes": 12
+  },
+  {
+   "quando": "2026-12-10T08:08:00",
+   "secretaria_codigo": "17",
+   "secretaria": "Instituto de Previdência dos Servidores Municipais",
+   "credor": "EMPRESA BRASILEIRA DE CORREIOS E TELEGRAFOS",
+   "tipo": "empenho",
+   "valor": 17659.47,
+   "mes": 12
+  },
+  {
+   "quando": "2026-12-10T08:05:00",
+   "secretaria_codigo": "06",
+   "secretaria": "Planejamento e Finanças",
+   "credor": "MUNICIPIO DE BARRA DO GARCAS - FOLHA DE PAGAMENTO",
+   "tipo": "pagamento",
+   "valor": 10177.58,
+   "mes": 12
+  },
+  {
+   "quando": "2026-12-10T08:00:00",
+   "secretaria_codigo": "09",
+   "secretaria": "Infraestrutura, Obras e Serviços Públicos",
+   "credor": "MUNICIPIO DE BARRA DO GARCAS - FOLHA DE PAGAMENTO",
+   "tipo": "liquidacao",
+   "valor": 11325.31,
+   "mes": 12
+  },
+  {
+   "quando": "2026-12-10T07:49:00",
+   "secretaria_codigo": "20",
+   "secretaria": "Agricultura e Pecuária",
+   "credor": "FERREIRA E IRMAOS MATERIAIS DE CONSTRUCAO",
+   "tipo": "pagamento",
+   "valor": 41060.5,
+   "mes": 12
+  },
+  {
+   "quando": "2026-12-10T07:37:00",
+   "secretaria_codigo": "09",
+   "secretaria": "Infraestrutura, Obras e Serviços Públicos",
+   "credor": "J. M. SERVICOS DE LIMPEZA E CONSERVACAO LTDA",
+   "tipo": "empenho",
+   "valor": 22863.92,
+   "mes": 12
+  },
+  {
+   "quando": "2026-12-10T07:26:00",
+   "secretaria_codigo": "01",
+   "secretaria": "Gabinete do Prefeito",
+   "credor": "MEDICAL DISTRIBUIDORA DE MEDICAMENTOS EIRELI",
+   "tipo": "pagamento",
+   "valor": 172093.93,
+   "mes": 12
+  },
+  {
+   "quando": "2026-12-10T07:23:00",
+   "secretaria_codigo": "14",
+   "secretaria": "Desenvolvimento Urbano e Sustentável",
+   "credor": "ENERGISA MATO GROSSO - DISTRIBUIDORA DE ENERGIA S.A.",
+   "tipo": "pagamento",
+   "valor": 13776.14,
+   "mes": 12
+  },
+  {
+   "quando": "2026-12-10T07:20:00",
+   "secretaria_codigo": "18",
+   "secretaria": "Serviço Autônomo de Água e Esgoto",
+   "credor": "FERREIRA E IRMAOS MATERIAIS DE CONSTRUCAO",
+   "tipo": "pagamento",
+   "valor": 33879.39,
+   "mes": 12
+  },
+  {
+   "quando": "2026-12-10T07:19:00",
+   "secretaria_codigo": "18",
+   "secretaria": "Serviço Autônomo de Água e Esgoto",
+   "credor": "ASSOCIACAO BENEFICENTE SAO CAMILO DE BARRA DO GARCAS",
+   "tipo": "anulacao",
+   "valor": 3750.98,
+   "mes": 12
+  },
+  {
+   "quando": "2026-12-09T16:58:00",
+   "secretaria_codigo": "10",
+   "secretaria": "Assistência Social",
+   "credor": "GRAFICA E EDITORA MATO GROSSO LTDA",
+   "tipo": "anulacao",
+   "valor": 531.24,
+   "mes": 12
+  },
+  {
+   "quando": "2026-12-09T16:34:00",
+   "secretaria_codigo": "08",
+   "secretaria": "Educação, Esporte e Lazer",
+   "credor": "AGUAS DO CERRADO SANEAMENTO LTDA",
+   "tipo": "liquidacao",
+   "valor": 67926.44,
+   "mes": 12
+  },
+  {
+   "quando": "2026-12-09T16:09:00",
+   "secretaria_codigo": "06",
+   "secretaria": "Planejamento e Finanças",
+   "credor": "POSTO RIO VERMELHO COMBUSTIVEIS LTDA",
+   "tipo": "pagamento",
+   "valor": 9905.33,
+   "mes": 12
+  },
+  {
+   "quando": "2026-12-09T16:02:00",
+   "secretaria_codigo": "08",
+   "secretaria": "Educação, Esporte e Lazer",
+   "credor": "SUPERMERCADO CENTRAL DO VALE LTDA",
+   "tipo": "anulacao",
+   "valor": 27010.62,
+   "mes": 12
+  },
+  {
+   "quando": "2026-12-09T15:56:00",
+   "secretaria_codigo": "06",
+   "secretaria": "Planejamento e Finanças",
+   "credor": "MUNICIPIO DE BARRA DO GARCAS - FOLHA DE PAGAMENTO",
+   "tipo": "pagamento",
+   "valor": 17794.37,
+   "mes": 12
+  },
+  {
+   "quando": "2026-12-09T15:45:00",
+   "secretaria_codigo": "10",
+   "secretaria": "Assistência Social",
+   "credor": "AGUAS DO CERRADO SANEAMENTO LTDA",
+   "tipo": "liquidacao",
+   "valor": 14263.48,
+   "mes": 12
+  },
+  {
+   "quando": "2026-12-09T15:05:00",
+   "secretaria_codigo": "20",
+   "secretaria": "Agricultura e Pecuária",
+   "credor": "ENERGISA MATO GROSSO - DISTRIBUIDORA DE ENERGIA S.A.",
+   "tipo": "empenho",
+   "valor": 11173.53,
+   "mes": 12
+  },
+  {
+   "quando": "2026-12-09T14:55:00",
+   "secretaria_codigo": "05",
+   "secretaria": "Administração",
+   "credor": "ASSOCIACAO BENEFICENTE SAO CAMILO DE BARRA DO GARCAS",
+   "tipo": "anulacao",
+   "valor": 9138.61,
+   "mes": 12
+  },
+  {
+   "quando": "2026-12-09T14:22:00",
+   "secretaria_codigo": "01",
+   "secretaria": "Gabinete do Prefeito",
+   "credor": "COOPERATIVA DE TRANSPORTE ESCOLAR DO ARAGUAIA",
+   "tipo": "empenho",
+   "valor": 130608.63,
+   "mes": 12
+  },
+  {
+   "quando": "2026-12-09T14:16:00",
+   "secretaria_codigo": "05",
+   "secretaria": "Administração",
+   "credor": "J. M. SERVICOS DE LIMPEZA E CONSERVACAO LTDA",
+   "tipo": "pagamento",
+   "valor": 73493.25,
+   "mes": 12
+  },
+  {
+   "quando": "2026-12-09T13:18:00",
+   "secretaria_codigo": "06",
+   "secretaria": "Planejamento e Finanças",
+   "credor": "POSTO RIO VERMELHO COMBUSTIVEIS LTDA",
+   "tipo": "liquidacao",
+   "valor": 54811.71,
+   "mes": 12
+  },
+  {
+   "quando": "2026-12-09T13:14:00",
+   "secretaria_codigo": "06",
+   "secretaria": "Planejamento e Finanças",
+   "credor": "J. M. SERVICOS DE LIMPEZA E CONSERVACAO LTDA",
+   "tipo": "liquidacao",
+   "valor": 470973.57,
+   "mes": 12
+  },
+  {
+   "quando": "2026-12-09T13:02:00",
+   "secretaria_codigo": "18",
+   "secretaria": "Serviço Autônomo de Água e Esgoto",
+   "credor": "MUNICIPIO DE BARRA DO GARCAS - FOLHA DE PAGAMENTO",
+   "tipo": "liquidacao",
+   "valor": 51456.28,
+   "mes": 12
+  },
+  {
+   "quando": "2026-12-09T12:13:00",
+   "secretaria_codigo": "05",
+   "secretaria": "Administração",
+   "credor": "TECNOLOGIA E SISTEMAS CERRADO LTDA ME",
+   "tipo": "pagamento",
+   "valor": 19852.09,
+   "mes": 12
+  },
+  {
+   "quando": "2026-12-09T11:46:00",
+   "secretaria_codigo": "14",
+   "secretaria": "Desenvolvimento Urbano e Sustentável",
+   "credor": "MEDICAL DISTRIBUIDORA DE MEDICAMENTOS EIRELI",
+   "tipo": "pagamento",
+   "valor": 72289.45,
+   "mes": 12
+  },
+  {
+   "quando": "2026-12-09T11:44:00",
+   "secretaria_codigo": "07",
+   "secretaria": "Saúde",
+   "credor": "TECNOLOGIA E SISTEMAS CERRADO LTDA ME",
+   "tipo": "pagamento",
+   "valor": 2045.56,
+   "mes": 12
+  },
+  {
+   "quando": "2026-12-09T11:43:00",
+   "secretaria_codigo": "10",
+   "secretaria": "Assistência Social",
+   "credor": "AGUAS DO CERRADO SANEAMENTO LTDA",
+   "tipo": "pagamento",
+   "valor": 54039.69,
+   "mes": 12
+  },
+  {
+   "quando": "2026-12-09T10:43:00",
+   "secretaria_codigo": "14",
+   "secretaria": "Desenvolvimento Urbano e Sustentável",
+   "credor": "OFICINA MECANICA SANTA LUZIA LTDA",
+   "tipo": "pagamento",
+   "valor": 277459.84,
+   "mes": 12
+  },
+  {
+   "quando": "2026-12-09T10:36:00",
+   "secretaria_codigo": "09",
+   "secretaria": "Infraestrutura, Obras e Serviços Públicos",
+   "credor": "GRAFICA E EDITORA MATO GROSSO LTDA",
+   "tipo": "pagamento",
+   "valor": 32916.46,
+   "mes": 12
+  },
+  {
+   "quando": "2026-12-09T10:16:00",
+   "secretaria_codigo": "01",
+   "secretaria": "Gabinete do Prefeito",
+   "credor": "FERREIRA E IRMAOS MATERIAIS DE CONSTRUCAO",
+   "tipo": "pagamento",
+   "valor": 13147.29,
+   "mes": 12
+  },
+  {
+   "quando": "2026-12-09T10:00:00",
+   "secretaria_codigo": "01",
+   "secretaria": "Gabinete do Prefeito",
+   "credor": "GRAFICA E EDITORA MATO GROSSO LTDA",
+   "tipo": "pagamento",
+   "valor": 16882.7,
+   "mes": 12
+  },
+  {
+   "quando": "2026-12-09T09:23:00",
+   "secretaria_codigo": "06",
+   "secretaria": "Planejamento e Finanças",
+   "credor": "LOCADORA PANTANAL VEICULOS E MAQUINAS LTDA",
+   "tipo": "liquidacao",
+   "valor": 54043.77,
+   "mes": 12
+  }
+ ],
+ "alertas": [
+  {
+   "secretaria_codigo": "08",
+   "secretaria": "Educação, Esporte e Lazer",
+   "nivel": "atencao",
+   "texto": "Já usou 92% do orçamento"
+  },
+  {
+   "secretaria_codigo": "09",
+   "secretaria": "Infraestrutura, Obras e Serviços Públicos",
+   "nivel": "critico",
+   "texto": "Já usou 99% do orçamento"
+  },
+  {
+   "secretaria_codigo": "14",
+   "secretaria": "Desenvolvimento Urbano e Sustentável",
+   "nivel": "atencao",
+   "texto": "Já usou 95% do orçamento"
+  },
+  {
+   "secretaria_codigo": "17",
+   "secretaria": "Instituto de Previdência dos Servidores Municipais",
+   "nivel": "atencao",
+   "texto": "Já usou 90% do orçamento"
+  },
+  {
+   "secretaria_codigo": "12",
+   "secretaria": "Turismo",
+   "nivel": "info",
+   "texto": "Convênio novo cadastrado esta semana"
+  }
+ ]
+}

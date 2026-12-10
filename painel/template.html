@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Execução do Orçamento — Prefeitura de Barra do Garças</title>
+<link rel="stylesheet" href="painel.css">
+</head>
+<body>
+<header class="topo">
+  <h1><span class="t-longo" id="topo-titulo">Prefeitura de Barra do Garças — Execução do Orçamento</span><span class="t-curto" id="topo-titulo-curto">Barra do Garças — Orçamento</span></h1>
+  <div class="topo-info">
+    <p class="topo-data"><span class="d-longo" id="topo-data"></span><span class="d-curto" id="topo-data-curta"></span></p>
+    <p class="topo-hora"><span class="relogio" id="topo-relogio"></span> <span id="topo-atual"></span> <span class="recarga" id="topo-recarga" hidden>Atualizando…</span></p>
+  </div>
+</header>
+<div class="aviso" id="aviso" role="alert" hidden></div>
+
+<main id="tela" tabindex="-1"></main>
+
+<div class="rolagem" id="rolagem" role="group" aria-label="Rolar a tela">
+  <button type="button" id="rol-cima" aria-label="Subir a tela">▲</button>
+  <button type="button" id="rol-baixo" aria-label="Descer a tela">▼</button>
+</div>
+
+<nav class="base" aria-label="Telas do painel">
+  <div class="tv-trilho" aria-hidden="true"><div id="tv-prog"></div></div>
+  <button type="button" class="aba" data-tela="geral">Visão geral</button>
+  <button type="button" class="aba" data-tela="secretarias">Secretarias</button>
+  <button type="button" class="aba" data-tela="hoje">Hoje</button>
+  <button type="button" class="btn-tv" id="btn-tv" aria-pressed="true">
+    <span class="tv-t" id="tv-t">⏸ Modo TV ligado</span>
+    <span class="tv-s" id="tv-s"></span>
+  </button>
+  <button type="button" class="btn-letra" id="letra-menos" aria-label="Diminuir o tamanho da letra">A−</button>
+  <button type="button" class="btn-letra" id="letra-mais" aria-label="Aumentar o tamanho da letra">A+</button>
+</nav>
+
+<script id="dados" type="application/json">/*__DADOS__*/</script>
+<script src="util.js"></script>
+<script src="estado.js"></script>
+<script src="blocos.js"></script>
+<script src="grafico.js"></script>
+<script src="tela-geral.js"></script>
+<script src="tela-sec.js"></script>
+<script src="tela-hoje.js"></script>
+<script src="rolagem.js"></script>
+<script src="tv.js"></script>
+<script src="topo.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
