@@ -3,7 +3,6 @@
   var P = window.P;
   var SEGUNDOS = 20;
   var SEG_PAGINA = 10;
-  var reduzido = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var RETOMADA_MS = 120000;
   var TOP_SECRETARIAS = 8;
 
@@ -46,11 +45,10 @@
     }
   }
 
-  /* na visão geral, mostra a grade em "páginas" de 10 s para aparecerem todas as secretarias */
+  /* telas com várias páginas: 10 s por página (no máximo 4 páginas do feed de hoje) */
   function paginas() {
-    var el = document.getElementById('tela');
-    if (P.S.tela !== 'geral' || el.scrollHeight - el.clientHeight < 8) return 1;
-    return Math.ceil((el.scrollHeight - el.clientHeight) / (el.clientHeight * 0.85)) + 1;
+    var n = P.pag.total || 1;
+    return P.S.tela === 'hoje' ? Math.min(n, 4) : n;
   }
 
   function entrarNaTela() {
@@ -60,9 +58,7 @@
   }
 
   function paginar() {
-    var el = document.getElementById('tela');
-    var pag = Math.round((total - restante) / SEG_PAGINA);
-    el.scrollTo({ top: pag * el.clientHeight * 0.85, behavior: reduzido ? 'auto' : 'smooth' });
+    P.irPagina(Math.round((total - restante) / SEG_PAGINA));
   }
 
   function avancar() {

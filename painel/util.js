@@ -9,9 +9,9 @@
   P.MESES = MESES;
 
   P.METRICAS = {
-    empenhado: { rot: 'Empenhado', expl: 'dinheiro reservado', classe: 'emp', ico: '■' },
-    liquidado: { rot: 'Liquidado', expl: 'serviço ou produto entregue', classe: 'liq', ico: '▲' },
-    pago: { rot: 'Pago', expl: 'dinheiro que já saiu', classe: 'pag', ico: '●' }
+    empenhado: { rot: 'Empenhado', expl: 'dinheiro reservado', curta: 'reservado', classe: 'emp', ico: '■' },
+    liquidado: { rot: 'Liquidado', expl: 'serviço ou produto entregue', curta: 'entregue', classe: 'liq', ico: '▲' },
+    pago: { rot: 'Pago', expl: 'dinheiro que já saiu', curta: 'já saiu', classe: 'pag', ico: '●' }
   };
 
   /* ---------- DOM ---------- */
@@ -40,6 +40,8 @@
     }
     return P.anexar(el, kids);
   };
+
+  P.rem = function () { return parseFloat(getComputedStyle(document.documentElement).fontSize) || 22; };
 
   /* ---------- números e dinheiro ---------- */
   P.n = function (v) { return (typeof v === 'number' && isFinite(v)) ? v : 0; };

@@ -2,7 +2,7 @@
   'use strict';
   var P = window.P;
   var h = P.h;
-  var LIMITE = 60;
+  var LIMITE = 120;
   var SEM_HOJE = 'Ainda não há movimentações registradas hoje.';
   var EXPLICA = 'O painel mostra aqui cada novo empenho, liquidação e pagamento assim que o portal da transparência for atualizado.';
 
@@ -65,13 +65,17 @@
       corpo = [];
       aviso = [h('p', { class: 'vazio-t' }, SEM_HOJE), h('p', null, EXPLICA)];
     }
-    var lista = corpo.slice(0, LIMITE);
-    return h('div', { class: 'tela' }, [
+    return h('div', { class: 'tela tela-fixa' }, [
       h('h1', { class: 'titulo-tela' }, 'O que aconteceu hoje'),
       deHoje.length ? resumo(P.D.hoje) : null,
       aviso ? h('section', { class: 'vazio' }, aviso) : null,
-      lista.length ? h('ul', { class: 'feed', 'aria-live': 'polite' }, lista.map(function (x) { return evento(x.m, x.d); })) : null,
-      corpo.length > LIMITE ? h('p', { class: 'bloco-nota' }, 'Mostrando as ' + LIMITE + ' movimentações mais recentes.') : null
+      corpo.length
+        ? P.paginado({
+          itens: corpo.slice(0, LIMITE), tag: 'ul', classe: 'feed', minW: 36, altura: 3.7, gap: .5, aria: 'polite',
+          item: function (x) { return evento(x.m, x.d); },
+          rotulo: corpo.length > LIMITE ? 'Mostrando as ' + LIMITE + ' movimentações mais recentes' : ''
+        })
+        : null
     ]);
   };
 })();

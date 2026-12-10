@@ -2,18 +2,10 @@
   'use strict';
   var P = window.P;
   var h = P.h;
-  var LIMITE_NOME = 26;
+  var LIMITE_LONGO = 26;
 
   function abrir(s, origem) {
     return function () { P.ir('sec', s.codigo, { voltar: origem }); };
-  }
-
-  function nomes(s, classe) {
-    var longo = s.nome_curto.length > LIMITE_NOME && s.nome && s.nome !== s.nome_curto;
-    return [
-      h('span', { class: classe }, s.nome_curto),
-      longo ? h('span', { class: 'card-completo' }, P.legivel(s.nome)) : null
-    ];
   }
 
   function usoSecretaria(s) {
@@ -27,17 +19,16 @@
 
   function cartao(s) {
     return h('button', { type: 'button', class: 'card', onclick: abrir(s, 'geral') }, [
-      nomes(s, 'card-nome'),
-      h('span', { class: 'card-pago' }, [P.icone('pago'), ' Pago']),
+      h('span', { class: 'card-nome' + (s.nome_curto.length > LIMITE_LONGO ? ' longo' : '') }, s.nome_curto),
+      h('span', { class: 'card-pago' }, [h('span', null, [P.icone('pago'), ' Pago']), P.selo(s.codigo)]),
       P.dinheiro(s.pago, 'medio'),
-      usoSecretaria(s),
-      P.selo(s.codigo)
+      usoSecretaria(s)
     ]);
   }
 
   P.telaGeral = function () {
     var D = P.D, T = D.totais, H = D.hoje;
-    return h('div', { class: 'tela' }, [
+    return h('div', { class: 'tela tela-fixa' }, [
       h('h2', { class: 'oculto' }, 'Visão geral do ano ' + D.exercicio),
       h('div', { class: 'metricas' }, [
         P.metrica('empenhado', T.empenhado, H.empenhado),
@@ -45,9 +36,11 @@
         P.metrica('pago', T.pago, H.pago)
       ]),
       P.orcamento(T, 'A Prefeitura já usou', true),
-      h('h2', { class: 'subtitulo' }, 'Secretarias e órgãos — toque em um quadro para ver os detalhes'),
       P.secs.length
-        ? h('div', { class: 'grade' }, P.secs.map(cartao))
+        ? P.paginado({
+          itens: P.secs, item: cartao, minW: 15, altura: 10, gap: .8, classe: 'grade',
+          rotulo: 'Secretarias e órgãos — toque em um quadro para ver os detalhes'
+        })
         : P.vazio('Nenhuma secretaria com dados ainda.')
     ]);
   };
@@ -55,10 +48,12 @@
   function linha(s) {
     var pct = P.pctUsado(s);
     return h('button', { type: 'button', class: 'linha', onclick: abrir(s, 'secretarias') }, [
-      h('span', { class: 'linha-nome' }, nomes(s, 'linha-curto')),
-      h('span', { class: 'linha-pago' }, [P.icone('pago'), ' Pago ', P.dinheiro(s.pago, 'pequeno')]),
-      h('span', { class: 'linha-uso' }, pct == null ? 'Orçamento ainda não disponível' : ['Usado ', h('strong', null, P.pct(pct))]),
-      h('span', { class: 'linha-selo' }, P.selo(s.codigo))
+      h('span', { class: 'linha-curto' + (s.nome_curto.length > 34 ? ' longo' : '') }, s.nome_curto),
+      h('span', { class: 'linha-info' }, [
+        P.icone('pago'), ' Pago ', h('strong', null, P.extenso(s.pago)), ' · ',
+        pct == null ? 'Orçamento ainda não disponível' : ['Usado ', h('strong', null, P.pct(pct))],
+        ' ', P.selo(s.codigo)
+      ])
     ]);
   }
 
@@ -67,9 +62,11 @@
     var lista = P.secs.slice().sort(function (a, b) {
       return a.nome_curto.localeCompare(b.nome_curto, 'pt-BR');
     });
-    return h('div', { class: 'tela' }, [
+    return h('div', { class: 'tela tela-fixa' }, [
       h('h1', { class: 'titulo-tela' }, 'Secretarias e órgãos, em ordem alfabética'),
-      lista.length ? h('div', { class: 'lista' }, lista.map(linha)) : P.vazio('Nenhuma secretaria com dados ainda.')
+      lista.length
+        ? P.paginado({ itens: lista, item: linha, minW: 26, altura: 4.6, gap: .55, classe: 'lista', rotulo: 'Toque em uma secretaria para ver os detalhes' })
+        : P.vazio('Nenhuma secretaria com dados ainda.')
     ]);
   };
 })();

@@ -87,8 +87,7 @@
   };
 
   P.aplicarEscala = function () {
-    document.documentElement.style.fontSize = (22 * P.S.escala) + 'px';
-    document.body.classList.toggle('letra-grande', P.S.escala > 1.15);
+    document.documentElement.style.setProperty('--escala', P.S.escala);
   };
 
   /* ---------- navegação ---------- */

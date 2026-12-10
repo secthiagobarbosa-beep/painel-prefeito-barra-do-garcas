@@ -53,7 +53,7 @@
         P.S.escala = Math.max(1, Math.min(1.6, e));
         P.aplicarEscala();
         P.salvar();
-        P.rolagem.atualizar();
+        P.preencherDepois();
       };
     }
     $('letra-menos').addEventListener('click', mudar(-0.1));

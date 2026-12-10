@@ -39,11 +39,11 @@
     return out;
   }
 
-  /* gráfico de barras: 12 meses x 3 barras, aceita valores negativos (anulações) */
-  P.grafico = function (mesesBrutos, mesAtual) {
+  /* gráfico de barras 12 meses x 3 barras (aceita negativos). W x H em pixels reais; fs = tamanho da letra */
+  P.grafico = function (mesesBrutos, mesAtual, W, H, fs) {
     var meses = ordenar(mesesBrutos);
-    var W = 900, H = 400, ml = 104, mr = 8, mt = 16, mb = 52;
-    var pw = W - ml - mr, ph = H - mt - mb;
+    var ml = Math.round(fs * 4.6), mr = 6, mt = Math.round(fs * .7), mb = Math.round(fs * 1.9);
+    var pw = W - ml - mr, ph = Math.max(40, H - mt - mb);
     var max = 0, min = 0;
     meses.forEach(function (m) {
       SERIES.forEach(function (sr) { var v = P.n(m[sr[0]]); if (v > max) max = v; if (v < min) min = v; });
@@ -54,15 +54,16 @@
     function y(v) { return mt + ph * (topo - v) / (topo - base); }
 
     var svg = s('svg', {
-      viewBox: '0 0 ' + W + ' ' + H, role: 'img',
+      viewBox: '0 0 ' + W + ' ' + H, width: W, height: H, role: 'img',
       'aria-label': 'Gráfico de barras mês a mês, com valores empenhados, liquidados e pagos em reais'
     });
+    svg.style.fontSize = fs + 'px';
     for (var k = 0, n = Math.round((topo - base) / st); k <= n; k++) {
       var v = base + k * st;
       svg.appendChild(s('line', { x1: ml, x2: W - mr, y1: y(v), y2: y(v), class: Math.abs(v) < 1e-9 ? 'g-zero' : 'g-grade' }));
-      svg.appendChild(s('text', { x: ml - 10, y: y(v) + 8, 'text-anchor': 'end' }, rotulo(v)));
+      svg.appendChild(s('text', { x: ml - 8, y: y(v) + fs * .33, 'text-anchor': 'end' }, rotulo(v)));
     }
-    var gw = pw / 12, bw = Math.min(20, (gw - 8) / 3), gap = 2, tot = 3 * bw + 2 * gap;
+    var gw = pw / 12, bw = Math.max(2, Math.min(fs * 1.1, (gw - 6) / 3)), gap = 1, tot = 3 * bw + 2 * gap;
     meses.forEach(function (m, i) {
       var x0 = ml + i * gw + (gw - tot) / 2;
       var atual = m.mes === mesAtual;
@@ -78,17 +79,16 @@
         svg.appendChild(r);
       });
       svg.appendChild(s('text', {
-        x: ml + i * gw + gw / 2, y: H - mb + 32, 'text-anchor': 'middle', class: atual ? 'g-mes-atual' : ''
+        x: ml + i * gw + gw / 2, y: H - mb + fs * 1.3, 'text-anchor': 'middle', class: atual ? 'g-mes-atual' : ''
       }, CURTOS[i]));
     });
+    return svg;
+  };
 
-    var legenda = h('div', { class: 'legenda' }, SERIES.map(function (sr) {
+  P.legendaGrafico = function () {
+    return h('div', { class: 'legenda' }, SERIES.map(function (sr) {
       var m = P.METRICAS[sr[0]];
-      return h('span', { class: 'leg-item' }, [P.icone(sr[0]), h('strong', null, m.rot), ' (' + m.expl + ')']);
+      return h('span', { class: 'leg-item' }, [P.icone(sr[0]), h('strong', null, m.rot), ' (' + m.curta + ')']);
     }));
-    return h('figure', { class: 'grafico' }, [
-      h('p', { class: 'graf-nota' }, 'Valores em reais, mês a mês. Barras abaixo da linha zero são anulações.'),
-      svg, legenda
-    ]);
   };
 })();

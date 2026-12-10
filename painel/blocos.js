@@ -35,9 +35,11 @@
     var frasePct = [nivel ? '⚠ ' : '', frase + ' ', h('strong', { class: 'orc-pct' }, P.pct(pct)), ' do orçamento autorizado'];
     if (compacto) {
       return h('section', { class: 'orc orc-compacto ' + nivel }, [
-        h('p', { class: 'orc-frase' }, [frasePct, ' ', h('span', { class: 'orc-sub' }, sub)]),
-        P.barra(pct),
-        h('p', { class: 'orc-fim' }, fim)
+        h('div', { class: 'orc-linha' }, [
+          h('p', { class: 'orc-frase' }, [frasePct, ' ', h('span', { class: 'orc-sub' }, sub)]),
+          h('p', { class: 'orc-fim' }, fim)
+        ]),
+        P.barra(pct)
       ]);
     }
     return h('section', { class: 'orc ' + nivel }, [

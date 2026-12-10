@@ -23,7 +23,11 @@
   P.render = function (opc) {
     var el = document.getElementById('tela');
     el.textContent = '';
+    P.preenchedores = [];
+    P.pag.total = 1;
+    P.pag.i = 0;
     el.appendChild(construir());
+    P.preencher();
     el.scrollTop = 0;
     var ativa = P.S.tela === 'sec' ? P.S.voltar : P.S.tela;
     Array.prototype.forEach.call(document.querySelectorAll('.aba'), function (b) {
@@ -39,6 +43,8 @@
 
   function teclas(e) {
     if (e.key === 'Escape' && P.S.tela === 'sec') { e.preventDefault(); P.voltar(); }
+    else if (e.key === 'ArrowRight' && P.pag.total > 1) { e.preventDefault(); P.mudarPagina(1); }
+    else if (e.key === 'ArrowLeft' && P.pag.total > 1) { e.preventDefault(); P.mudarPagina(-1); }
   }
 
   function iniciar() {
@@ -54,6 +60,8 @@
     P.render({ semFoco: true });
     var el = document.getElementById('tela');
     if (P.S.scroll > 0) { el.scrollTop = P.S.scroll; P.rolagem.atualizar(); }
+    /* segunda passada depois que o navegador termina de montar a janela (tela cheia, fontes) */
+    window.addEventListener('load', function () { setTimeout(P.preencher, 300); });
     P.tv.iniciar();
     P.agendarRecarga();
     window.addEventListener('hashchange', function () {
@@ -61,7 +69,8 @@
       if (hs && (hs.tela !== P.S.tela || (hs.cod || null) !== (P.S.cod || null))) P.ir(hs.tela, hs.cod || null);
     });
     window.addEventListener('pagehide', P.salvar);
-    window.addEventListener('resize', P.rolagem.atualizar);
+    window.addEventListener('resize', P.preencherDepois);
+    window.addEventListener('orientationchange', P.preencherDepois);
   }
 
   iniciar();
