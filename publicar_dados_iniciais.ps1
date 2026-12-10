@@ -1,31 +1,59 @@
-# Cria UMA VEZ a branch órfã 'dados' no GitHub com o banco local (dados\monitor.db).
-# Pré-requisito: o repositório já existe no GitHub e este projeto tem o remoto 'origin'
+# Cria UMA VEZ a branch 'dados' (commit unico, sem pai) no GitHub com o banco local.
+# Pre-requisito: o repositorio existe no GitHub e este projeto tem o remoto 'origin':
 #   git remote add origin https://github.com/<usuario>/<repo>.git
-# Uso: powershell -ExecutionPolicy Bypass -File publicar_dados_iniciais.ps1
+# Uso:    powershell -ExecutionPolicy Bypass -File publicar_dados_iniciais.ps1
+# Se a branch 'dados' ja existir no remoto o script PARA (ela guarda o banco da nuvem);
+# use -Forcar so se quiser mesmo substitui-la pelo banco local.
+param([switch]$Forcar)
 $ErrorActionPreference = 'Stop'
 $pasta = Split-Path -Parent $MyInvocation.MyCommand.Path
 $banco = Join-Path $pasta 'dados\monitor.db'
 $json = Join-Path $pasta 'dados\dados_painel.json'
+
+function Invoke-Git {
+    param([Parameter(ValueFromRemainingArguments = $true)][string[]]$Argumentos)
+    $saida = & git @Argumentos
+    if ($LASTEXITCODE -ne 0) { throw "git $($Argumentos -join ' ') falhou (codigo $LASTEXITCODE)" }
+    return $saida
+}
+
 if (-not (Test-Path $banco)) { throw "Banco nao encontrado: $banco" }
+python (Join-Path $pasta 'verificar_db.py') $banco
+if ($LASTEXITCODE -ne 0) { throw "O banco local nao e um SQLite valido." }
 Set-Location $pasta
-git remote get-url origin | Out-Null
-if ($LASTEXITCODE -ne 0) { throw "Configure o remoto 'origin' antes (git remote add origin <url>)." }
+Invoke-Git remote get-url origin | Out-Null
+
+# Nunca depender de uma branch local 'dados'.
+& git rev-parse --verify --quiet refs/heads/dados | Out-Null
+if ($LASTEXITCODE -eq 0) { throw "Existe uma branch local 'dados'. Renomeie ou apague-a antes (git branch -m dados dados_antiga)." }
+
+# Branch remota: 0 = existe, 2 = nao existe, outro = erro (rede/credencial).
+$remoto = & git ls-remote --exit-code --heads origin dados
+$codigo = $LASTEXITCODE
+$argumentoPush = @()
+if ($codigo -eq 0) {
+    $shaRemoto = ($remoto -split "\s+")[0]
+    if (-not $Forcar) { throw "A branch 'dados' ja existe no remoto (sha $shaRemoto). Nada foi alterado. Use -Forcar para substitui-la." }
+    Write-Host "Substituindo a branch 'dados' remota (sha atual: $shaRemoto)"
+    $argumentoPush = @("--force-with-lease=refs/heads/dados:$shaRemoto")
+} elseif ($codigo -ne 2) {
+    throw "Nao foi possivel consultar o remoto (git ls-remote codigo $codigo)."
+}
 
 $tmp = Join-Path ([System.IO.Path]::GetTempPath()) ('dados_' + [guid]::NewGuid().ToString('N'))
-git worktree add --detach $tmp HEAD | Out-Null
+Invoke-Git worktree add --detach $tmp HEAD | Out-Null
 try {
     Set-Location $tmp
-    git checkout -q --orphan dados
-    git rm -rq -f .
-    git clean -fdxq
+    Invoke-Git rm -rq -f . | Out-Null
+    Invoke-Git clean -fdxq | Out-Null
     Copy-Item $banco .
     if (Test-Path $json) { Copy-Item $json . }
-    git add -A
-    git commit -q -m 'dados: carga inicial'
-    git push --force origin dados
-    Write-Host "Branch 'dados' publicada. Agora rode o workflow (Actions > Run workflow)."
+    Invoke-Git add -A | Out-Null
+    $arvore = (Invoke-Git write-tree | Select-Object -First 1).Trim()
+    $sha = (Invoke-Git -c user.name='Monitor Prefeito' -c user.email='monitor-prefeito@users.noreply.github.com' commit-tree $arvore -m 'dados: carga inicial' | Select-Object -First 1).Trim()
+    Invoke-Git push @argumentoPush origin "${sha}:refs/heads/dados" | Out-Null
+    Write-Host "Branch 'dados' publicada (commit $sha). Agora rode o workflow (Actions > Run workflow)."
 } finally {
     Set-Location $pasta
-    git worktree remove --force $tmp
-    git branch -D dados 2>$null | Out-Null
+    & git worktree remove --force $tmp
 }

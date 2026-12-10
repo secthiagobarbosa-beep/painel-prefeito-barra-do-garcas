@@ -19,7 +19,7 @@ repositório e anote o endereço em `config.json`, chave `url_publica`).
   completa diária às 05:30. Também dá para disparar à mão em *Actions > Coleta e publicação do
   painel > Run workflow*, escolhendo `rapido`, `completo` ou `teste_acesso` (só confere se o
   portal aceita acessos dos servidores do GitHub).
-- **O banco não fica no `main`.** Ele vive na branch órfã `dados` (só `monitor.db` e
+- **O banco não fica no `main`.** Ele vive na branch `dados` (commit único, sem histórico) (só `monitor.db` e
   `dados_painel.json`), com um único commit que é recriado e enviado com *force push* a cada
   execução em que o banco mudou. Assim o histórico não cresce.
 - **Primeira vez (carga inicial):** crie o repositório no GitHub, adicione o remoto

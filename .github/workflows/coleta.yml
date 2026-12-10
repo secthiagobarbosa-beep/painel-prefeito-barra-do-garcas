@@ -68,15 +68,24 @@ jobs:
         if: steps.modo.outputs.modo != 'teste_acesso'
         run: |
           mkdir -p dados
-          if git fetch --depth=1 origin dados 2>/dev/null; then
-            git show origin/dados:monitor.db > dados/monitor.db
-            python verificar_db.py dados/monitor.db
-            sha256sum dados/monitor.db | cut -d' ' -f1 > "$RUNNER_TEMP/db.sha"
-            echo "Banco restaurado de origin/dados"
-          else
+          # 0 = existe, 2 = não existe, outro = erro (rede/credencial): falha sem esconder o erro.
+          set +e
+          git ls-remote --exit-code --heads origin dados > "$RUNNER_TEMP/ls.txt"
+          rc=$?
+          set -e
+          if [ "$rc" -eq 2 ]; then
             echo "::error::Branch 'dados' não existe. Rode publicar_dados_iniciais.ps1 uma vez (veja o README)."
             exit 1
+          elif [ "$rc" -ne 0 ]; then
+            echo "::error::Falha ao consultar o remoto (git ls-remote, código $rc)."
+            exit 1
           fi
+          cut -f1 "$RUNNER_TEMP/ls.txt" > "$RUNNER_TEMP/dados.sha"
+          git fetch --depth=1 origin +refs/heads/dados:refs/remotes/origin/dados
+          git show origin/dados:monitor.db > dados/monitor.db
+          python verificar_db.py dados/monitor.db
+          sha256sum dados/monitor.db | cut -d' ' -f1 > "$RUNNER_TEMP/db.sha"
+          echo "Banco restaurado de origin/dados ($(cat "$RUNNER_TEMP/dados.sha"))"
 
       - name: Coletar
         id: coleta
@@ -89,6 +98,14 @@ jobs:
           echo "codigo=$codigo" >> "$GITHUB_OUTPUT"
           echo "Código de saída do coletor: $codigo"
           exit 0
+
+      - name: Gerar painel e dados_painel.json
+        id: painel
+        if: always() && steps.restaurar.outcome == 'success'
+        run: |
+          if python verificar_db.py dados/monitor.db; then
+            python gerar_painel.py --noindex || echo "::warning::Falha ao regenerar o painel."
+          fi
 
       - name: Salvar banco (branch dados)
         if: always() && steps.restaurar.outcome == 'success'
@@ -114,16 +131,13 @@ jobs:
           git -c user.name="github-actions[bot]" \
               -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
               commit -q -m "dados: $(date '+%Y-%m-%d %H:%M') BRT"
-          git push --force origin dados
+          git push --force-with-lease="refs/heads/dados:$(cat "$RUNNER_TEMP/dados.sha")" origin HEAD:refs/heads/dados
 
       - name: Montar site
         id: site
         if: always() && steps.restaurar.outcome == 'success'
         run: |
           mkdir -p _site
-          if python verificar_db.py dados/monitor.db; then
-            python gerar_painel.py --noindex || echo "::warning::Falha ao regenerar o painel."
-          fi
           if [ -f "Painel do Prefeito.html" ]; then
             cp "Painel do Prefeito.html" _site/index.html
             touch _site/.nojekyll
