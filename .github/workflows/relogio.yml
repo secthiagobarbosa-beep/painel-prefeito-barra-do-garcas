@@ -55,11 +55,12 @@ jobs:
             gh workflow run relogio.yml --ref main
             exit 0
           fi
-          # Se o agendamento do GitHub já disparou uma coleta há pouco, não duplica.
-          recentes=$(gh run list --workflow coleta.yml -L 5 --json createdAt \
-            -q "[.[] | select((now - (.createdAt | fromdateiso8601)) < 600)] | length")
-          if [ "${recentes:-0}" -gt 0 ]; then
-            echo "Já existe coleta recente; não disparo outra (ela religa o relógio)."
+          # Só não duplica se houver coleta AINDA rodando ou na fila (ela religa o relógio ao
+          # terminar). Coletas já terminadas não contam: senão a corrente para.
+          ativas=$(gh run list --workflow coleta.yml -L 10 --json status \
+            -q '[.[] | select(.status != "completed")] | length')
+          if [ "${ativas:-0}" -gt 0 ]; then
+            echo "Já existe coleta em andamento ou na fila; ela religa o relógio."
             exit 0
           fi
           gh workflow run coleta.yml --ref main -f modo="$MODO"
