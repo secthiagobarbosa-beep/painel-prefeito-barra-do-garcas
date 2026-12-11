@@ -2,5 +2,27 @@
  "versao": 2,
  "kdf": "PBKDF2-SHA256",
  "iteracoes": 600000,
- "usuarios": []
+ "usuarios": [
+  {
+   "id": "9786c80d3092e36aae41db6d8f1c5b01",
+   "perfil": "completo",
+   "sal": "ugqFxEDq3YN6qz3CqBf/Hw==",
+   "iv": "6RqprMG9qgZeJ8Un",
+   "chave": "3pmsrA6HgnIbwN3BPmHen1lqyhCN469hH2ixListHHP0sOrrl6mtuHnPTqJBOCJ2"
+  },
+  {
+   "id": "328ab24c3afe149bf3bae150dba8ade3",
+   "perfil": "completo",
+   "sal": "jIJq03fCHevxuKtUCy6NSg==",
+   "iv": "h4DfP9q9/xLHYoF9",
+   "chave": "DK+NHGxFaudsKBN3yrBYrNAnViqzA43iMVK9CRhjlEpqEA2ugHnv0FN30e3MsQlS"
+  },
+  {
+   "id": "17e90ef25fff0cb8403304ad2ec011b6",
+   "perfil": "completo",
+   "sal": "TcbeK4511XiCGClzQctL4A==",
+   "iv": "IYDvRu+Kb/QkXLdz",
+   "chave": "cR1LWRh4ESkThn55dJnvpOAfV3JwQqpmbGw654IcVUtXk0mICXio0BQXyjSJU0ml"
+  }
+ ]
 }
