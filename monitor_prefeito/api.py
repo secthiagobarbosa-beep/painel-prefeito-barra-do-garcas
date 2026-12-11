@@ -8,7 +8,7 @@ import urllib.request
 
 URL_API = "https://gp.srv.br/transparencia_barradogarcas/servlet/api_consulta?despesas_v1"
 USER_AGENT = "monitor-despesas/1.0"
-BASE_BACKOFF_S = 2.0
+BASE_BACKOFF_S = 20.0  # o portal às vezes devolve 404 por alguns segundos; esperar 20 s e 40 s
 
 registro = logging.getLogger("monitor.api")
 
