@@ -101,3 +101,4 @@ body.movel .btn-tv, body.movel .btn-letra, body.movel .tv-trilho { display: none
   body.movel .din-grande .din-num, body.movel .metrica.compacta .din-num { font-size: 1.5rem; }
   body.movel .m-expl, body.movel .compacta .m-expl { flex-basis: 100%; }
 }
+body.movel .btn-tela-cheia { min-height: 40px; font-size: 1.1rem; padding: 0 .55rem; }
