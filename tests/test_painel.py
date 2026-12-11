@@ -133,3 +133,50 @@ class TestRedeQdd(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+RAIZ_PROJETO = Path(__file__).resolve().parent.parent
+
+
+class TestIdentidadeVisual(unittest.TestCase):
+    """Título, manifesto, ícones, miniatura de compartilhamento e logo embutida."""
+
+    def _html(self, url=None):
+        modelo = (RAIZ_PROJETO / "painel" / "template.html").read_text(encoding="utf-8")
+        return painel.montar_html(modelo, {"versao": 1}, RAIZ_PROJETO / "painel", url_publica=url)
+
+    def test_manifesto_valido(self):
+        m = json.loads((RAIZ_PROJETO / "painel" / "manifest.webmanifest").read_text(encoding="utf-8"))
+        self.assertEqual(m["name"], "Monitor Prefeito - Barra do Garças")
+        self.assertEqual(m["short_name"], "Monitor Prefeito")
+        self.assertEqual(m["display"], "standalone")
+        self.assertEqual(m["start_url"], "./")
+        self.assertEqual(m["lang"], "pt-BR")
+        self.assertTrue(any(i.get("purpose") == "maskable" for i in m["icons"]))
+        for icone in m["icons"]:
+            self.assertTrue((RAIZ_PROJETO / "painel" / "img" / icone["src"]).is_file(), icone["src"])
+
+    def test_html_tem_titulo_manifesto_e_og_absoluto(self):
+        base = "https://exemplo.github.io/painel/"
+        html = self._html(base)
+        self.assertIn("<title>Monitor Prefeito - Barra do Garças</title>", html)
+        self.assertIn('<link rel="manifest" href="manifest.webmanifest">', html)
+        self.assertIn('href="icones/apple-touch-icon-180.png"', html)
+        self.assertIn(f'<meta property="og:image" content="{base}icones/og-1200x630.png">', html)
+        self.assertIn('content="summary_large_image"', html)
+        self.assertNotIn("__LOGO_TOPO__", html)
+        self.assertNotIn(painel.MARCADOR_META, html)
+
+    def test_sem_url_publica_og_fica_relativo(self):
+        self.assertIn('property="og:image" content="icones/og-1200x630.png"', self._html())
+
+    def test_logo_embutida_em_base64(self):
+        self.assertIn('src="data:image/webp;base64,', self._html())
+
+    def test_rodizio_da_tv_nao_inclui_secretarias(self):
+        js = (RAIZ_PROJETO / "painel" / "tv.js").read_text(encoding="utf-8")
+        trecho = js.split("function sequencia()")[1].split("function posicaoAtual")[0]
+        self.assertIn("'geral'", trecho)
+        self.assertIn("'hoje'", trecho)
+        self.assertNotIn("'sec'", trecho)
+        self.assertNotIn("secretarias", trecho)

@@ -44,9 +44,7 @@
 
   P.montarTopo = function () {
     if (P.D) {
-      $('topo-titulo').textContent = 'Prefeitura de Barra do Garças — Execução do Orçamento ' + P.D.exercicio;
-      $('topo-titulo-mini').textContent = 'Barra do Garças — ' + P.D.exercicio;
-      $('topo-titulo-curto').textContent = 'Barra do Garças — Orçamento ' + P.D.exercicio;
+      $('topo-ano').textContent = 'Orçamento ' + P.D.exercicio;
     }
     function mudar(delta) {
       return function () {
@@ -59,6 +57,8 @@
     }
     $('letra-menos').addEventListener('click', mudar(-0.1));
     $('letra-mais').addEventListener('click', mudar(0.1));
+    var logo = $('logo-topo');
+    if (logo && !logo.complete) logo.addEventListener('load', P.preencherDepois);
     P.atualizarTopo();
     setInterval(P.atualizarTopo, 1000);
   };

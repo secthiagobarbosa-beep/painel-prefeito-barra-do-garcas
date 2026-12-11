@@ -3,11 +3,12 @@ body.movel { font-size: 1rem; }
 
 /* ---------- topo compacto ---------- */
 body.movel .topo { padding: .35rem .7rem; gap: 0 .6rem; flex-wrap: wrap; justify-content: space-between; }
-body.movel .t-longo, body.movel .t-curto, body.movel .topo-data, body.movel .relogio { display: none; }
-body.movel .t-mini { display: inline; }
-body.movel .topo h1 { font-size: .95rem; white-space: normal; }
-body.movel .topo-info { white-space: normal; text-align: right; min-width: 0; }
-body.movel .topo-hora { font-size: .75rem; }
+body.movel .topo-data, body.movel .relogio { display: none; }
+body.movel .topo h1 { flex: 0 1 auto; min-width: 0; }
+body.movel .logo-topo { height: 36px; max-width: 100%; }
+body.movel .topo-info { white-space: normal; flex: 1 1 auto; justify-content: flex-end; min-width: 0; }
+body.movel .topo-hora { font-size: .75rem; text-align: right; }
+body.movel .topo-ano { margin-right: .4rem; }
 body.movel .aviso { font-size: .95rem; padding: .4rem .75rem; }
 
 /* ---------- área rolável ---------- */

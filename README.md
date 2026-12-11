@@ -139,6 +139,14 @@ horários. Para remover: `powershell -ExecutionPolicy Bypass -File remover_taref
 | Workflow `teste_acesso` falha | O portal pode estar bloqueando servidores fora do Brasil; a coleta precisará rodar localmente. |
 | Quer refazer o visual | Edite os arquivos de `painel\` e rode `python gerar_painel.py`. |
 
+## Logo, ícone do app e miniatura
+
+- A logo do topo (`painel\img\logo_topo_recortado.webp`) é embutida no HTML em base64 (arquivo único).
+- Ícones do app/atalho e miniatura do WhatsApp ficam em `painel\img\icones\` (PNG já prontos) e o
+  `painel\manifest.webmanifest` descreve o app; o workflow copia tudo para o site (`icones\`).
+  O endereço absoluto da miniatura vem de `url_publica` no `config.json`.
+- O modo TV alterna sozinho apenas entre *Visão geral* e *Hoje*; secretarias só abrem por toque.
+
 ## Para quem mantém o código
 
 Python 3.13+. Dependências: `pypdf` (só para ler o PDF do QDD), `openpyxl` (reservado) e

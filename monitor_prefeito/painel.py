@@ -1,4 +1,6 @@
 """Geração do 'Painel do Prefeito.html': um único arquivo autocontido (HTML + CSS + JS + dados)."""
+import base64
+import html as html_lib
 import json
 import os
 import re
@@ -12,6 +14,12 @@ from .dados_painel import build_dados
 META_NOINDEX = '<meta name="robots" content="noindex, nofollow">'
 MARCADOR = "/*__DADOS__*/"
 NOME_SAIDA = "Painel do Prefeito.html"
+MARCADOR_META = "<!--__META_PUBLICO__-->"
+MARCADOR_LOGO = "__LOGO_TOPO__"
+ARQUIVO_LOGO = "img/logo_topo_recortado.webp"
+TITULO = "Monitor Prefeito - Barra do Garças"
+DESCRICAO = "Execução do orçamento da Prefeitura de Barra do Garças em tempo real."
+OG_IMAGEM = "icones/og-1200x630.png"
 _LINK = re.compile(r"<link\b[^>]*>", re.IGNORECASE)
 _SCRIPT = re.compile(r"<script\b([^>]*)>\s*</script>", re.IGNORECASE)
 _ATRIBUTO = r"""\b{nome}\s*=\s*(?:"([^"]*)"|'([^']*)')"""
@@ -67,12 +75,59 @@ def _inserir_noindex(html: str) -> str:
     return html[:pos] + "\n" + META_NOINDEX + html[pos:]
 
 
-def montar_html(template: str, dados: dict, pasta_painel: Path, noindex: bool = False) -> str:
-    """Troca o marcador pelos dados e embute CSS/JS locais referenciados pelo modelo."""
+def _url_absoluta(base, relativo: str) -> str:
+    """Com base https (config.json 'url_publica') devolve a URL absoluta; senão o caminho relativo."""
+    if isinstance(base, str) and base.strip().lower().startswith("https://"):
+        return base.strip().rstrip("/") + "/" + relativo
+    return relativo
+
+
+def metas_publicas(url_publica=None) -> str:
+    """Metadados de ícone, instalação (PWA) e miniatura de compartilhamento (WhatsApp/Open Graph)."""
+    q = lambda s: html_lib.escape(s, quote=True)  # noqa: E731
+    imagem = _url_absoluta(url_publica, OG_IMAGEM)
+    linhas = [
+        '<link rel="manifest" href="manifest.webmanifest">',
+        '<link rel="icon" type="image/png" sizes="32x32" href="icones/favicon-32.png">',
+        '<link rel="apple-touch-icon" href="icones/apple-touch-icon-180.png">',
+        '<meta name="application-name" content="Monitor Prefeito">',
+        '<meta name="apple-mobile-web-app-title" content="Monitor Prefeito">',
+        '<meta name="apple-mobile-web-app-capable" content="yes">',
+        '<meta name="mobile-web-app-capable" content="yes">',
+        f'<meta name="description" content="{q(DESCRICAO)}">',
+        '<meta property="og:type" content="website">',
+        f'<meta property="og:title" content="{q(TITULO)}">',
+        f'<meta property="og:description" content="{q(DESCRICAO)}">',
+        '<meta property="og:locale" content="pt_BR">',
+        f'<meta property="og:image" content="{q(imagem)}">',
+        '<meta property="og:image:width" content="1200">',
+        '<meta property="og:image:height" content="630">',
+        '<meta name="twitter:card" content="summary_large_image">',
+        f'<meta name="twitter:title" content="{q(TITULO)}">',
+        f'<meta name="twitter:image" content="{q(imagem)}">',
+    ]
+    if isinstance(url_publica, str) and url_publica.strip().lower().startswith("https://"):
+        linhas.insert(8, f'<meta property="og:url" content="{q(url_publica.strip())}">')
+    return "\n".join(linhas)
+
+
+def _logo_data_uri(pasta: Path) -> str:
+    """Logo do topo como data URI (arquivo único); vazio se o arquivo não existir."""
+    caminho = pasta / ARQUIVO_LOGO
+    if not caminho.is_file():
+        return ""
+    return "data:image/webp;base64," + base64.b64encode(caminho.read_bytes()).decode("ascii")
+
+
+def montar_html(template: str, dados: dict, pasta_painel: Path, noindex: bool = False,
+                url_publica=None) -> str:
+    """Troca o marcador pelos dados e embute CSS/JS/logo locais referenciados pelo modelo."""
     if MARCADOR not in template:
         raise ErroPainel(f"o modelo do painel não contém o marcador {MARCADOR}")
     html = template.replace(MARCADOR, serializar_dados(dados), 1)
     html = _inline_js(_inline_css(html, Path(pasta_painel)), Path(pasta_painel))
+    html = html.replace(MARCADOR_META, metas_publicas(url_publica))
+    html = html.replace(MARCADOR_LOGO, _logo_data_uri(Path(pasta_painel)))
     return _inserir_noindex(html) if noindex else html
 
 
@@ -102,6 +157,16 @@ def escrever_atomico(destino: Path, texto: str, tentativas: int = 5) -> None:
             raise
 
 
+def _url_publica(raiz: Path):
+    """'url_publica' do config.json (ou None se ausente/ilegível)."""
+    try:
+        cfg = json.loads((raiz / "config.json").read_text(encoding="utf-8"))
+        valor = cfg.get("url_publica")
+        return valor if isinstance(valor, str) and valor.strip() else None
+    except (OSError, ValueError, AttributeError):
+        return None
+
+
 def gerar_painel(conexao, exercicio: int, raiz: Path, agora: datetime = None,
                  noindex: bool = False) -> Path:
     """Gera <raiz>/Painel do Prefeito.html e <raiz>/dados/dados_painel.json."""
@@ -110,7 +175,8 @@ def gerar_painel(conexao, exercicio: int, raiz: Path, agora: datetime = None,
     if not modelo.is_file():
         raise ErroPainel(f"modelo do painel não encontrado: {modelo}")
     dados = build_dados(conexao, exercicio, agora)
-    html = montar_html(modelo.read_text(encoding="utf-8"), dados, raiz / "painel", noindex)
+    html = montar_html(modelo.read_text(encoding="utf-8"), dados, raiz / "painel", noindex,
+                       _url_publica(raiz))
     escrever_atomico(raiz / "dados" / "dados_painel.json",
                      json.dumps(dados, ensure_ascii=False, indent=1))
     destino = raiz / NOME_SAIDA

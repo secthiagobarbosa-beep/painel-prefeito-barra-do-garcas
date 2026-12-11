@@ -3,26 +3,26 @@
   var P = window.P;
   var SEGUNDOS = 20;
   var SEG_PAGINA = 10;
-  var RETOMADA_MS = 120000;
-  var TOP_SECRETARIAS = 8;
+  var RETOMADA_MS = 180000;
 
   var rodando = false;
   var restante = SEGUNDOS;
   var total = SEGUNDOS;
   var ultimaAcao = Date.now();
 
+  /* o rodízio alterna SÓ entre Visão geral e Hoje; secretarias só abrem por toque */
   function sequencia() {
-    var seq = [{ tela: 'geral' }, { tela: 'hoje' }];
-    P.secs.slice(0, TOP_SECRETARIAS).forEach(function (s) { seq.push({ tela: 'sec', cod: s.codigo }); });
-    return seq;
+    return [{ tela: 'geral' }, { tela: 'hoje' }];
   }
 
   function posicaoAtual(seq) {
     for (var i = 0; i < seq.length; i++) {
-      if (seq[i].tela === P.S.tela && (seq[i].cod || null) === (P.S.cod || null)) return i;
+      if (seq[i].tela === P.S.tela) return i;
     }
     return -1;
   }
+
+  function naRotacao() { return posicaoAtual(sequencia()) >= 0; }
 
   function mostrar() {
     var btn = document.getElementById('btn-tv');
@@ -31,7 +31,7 @@
     btn.setAttribute('aria-pressed', rodando ? 'true' : 'false');
     if (rodando) {
       t.textContent = '⏸ Modo TV ligado';
-      sub.textContent = 'troca de tela em ' + restante + ' s';
+      sub.textContent = 'Visão geral ⇄ Hoje em ' + restante + ' s';
       prog.style.width = (restante / total * 100) + '%';
     } else if (P.S.tvPref) {
       var falta = Math.max(0, Math.ceil((RETOMADA_MS - (Date.now() - ultimaAcao)) / 1000));
@@ -64,7 +64,6 @@
   function avancar() {
     var seq = sequencia();
     var i = posicaoAtual(seq);
-    if (i < 0) i = Math.min(P.S.tvIdx, seq.length - 1);
     i = (i + 1) % seq.length;
     P.S.tvIdx = i;
     P.ir(seq[i].tela, seq[i].cod || null, { semFoco: true, voltar: 'geral' });
@@ -73,7 +72,11 @@
 
   function tique() {
     if (P.mobile()) { rodando = false; mostrar(); return; }
-    if (P.S.tvPref && !rodando && Date.now() - ultimaAcao >= RETOMADA_MS) {
+    var ocioso = Date.now() - ultimaAcao >= RETOMADA_MS;
+    /* numa secretaria (ou na lista A–Z) o rodízio fica parado; depois de um tempo sem uso volta à Visão geral */
+    if (rodando && !naRotacao()) rodando = false;
+    if (P.S.tvPref && !rodando && ocioso) {
+      if (!naRotacao()) P.ir('geral', null, { semFoco: true });
       rodando = true;
       entrarNaTela();
     } else if (rodando) {
@@ -100,7 +103,11 @@
       document.getElementById('btn-tv').addEventListener('click', function () {
         ultimaAcao = Date.now();
         if (rodando) { rodando = false; P.S.tvPref = false; }
-        else { rodando = true; P.S.tvPref = true; entrarNaTela(); }
+        else {
+          rodando = true; P.S.tvPref = true;
+          if (!naRotacao()) P.ir('geral', null, { semFoco: true });
+          entrarNaTela();
+        }
         P.salvar();
         mostrar();
       });
