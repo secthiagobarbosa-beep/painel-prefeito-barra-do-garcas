@@ -1,4 +1,4 @@
-# Cria UMA VEZ a branch 'dados' (commit unico, sem pai) no GitHub com o banco local.
+﻿# Cria UMA VEZ a branch 'dados' (commit unico, sem pai) no GitHub com o banco local.
 # Pre-requisito: o repositorio existe no GitHub e este projeto tem o remoto 'origin':
 #   git remote add origin https://github.com/<usuario>/<repo>.git
 # Uso:    powershell -ExecutionPolicy Bypass -File publicar_dados_iniciais.ps1
@@ -11,9 +11,9 @@ $banco = Join-Path $pasta 'dados\monitor.db'
 $json = Join-Path $pasta 'dados\dados_painel.json'
 
 function Invoke-Git {
-    param([Parameter(ValueFromRemainingArguments = $true)][string[]]$Argumentos)
-    $saida = & git @Argumentos
-    if ($LASTEXITCODE -ne 0) { throw "git $($Argumentos -join ' ') falhou (codigo $LASTEXITCODE)" }
+    # Funcao simples: $args repassa tudo ao git (ex.: -A) sem o PowerShell interpretar.
+    $saida = & git @args
+    if ($LASTEXITCODE -ne 0) { throw "git $($args -join ' ') falhou (codigo $LASTEXITCODE)" }
     return $saida
 }
 
@@ -57,3 +57,4 @@ try {
     Set-Location $pasta
     & git worktree remove --force $tmp
 }
+
