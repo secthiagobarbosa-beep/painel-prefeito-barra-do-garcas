@@ -45,6 +45,7 @@
   P.montarTopo = function () {
     if (P.D) {
       $('topo-titulo').textContent = 'Prefeitura de Barra do Garças — Execução do Orçamento ' + P.D.exercicio;
+      $('topo-titulo-mini').textContent = 'Barra do Garças — ' + P.D.exercicio;
       $('topo-titulo-curto').textContent = 'Barra do Garças — Orçamento ' + P.D.exercicio;
     }
     function mudar(delta) {

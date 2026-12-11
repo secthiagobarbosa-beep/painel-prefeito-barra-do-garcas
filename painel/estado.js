@@ -58,7 +58,7 @@
   P.salvar = function () {
     try {
       var el = document.getElementById('tela');
-      P.S.scroll = el ? el.scrollTop : 0;
+      sessionStorage.setItem('painel.rolagem', JSON.stringify({ tela: P.S.tela, cod: P.S.cod, topo: el ? el.scrollTop : 0 }));
       localStorage.setItem(CHAVE, JSON.stringify(P.S));
     } catch (e) { /* armazenamento indisponível: segue sem salvar */ }
   };
@@ -80,14 +80,18 @@
       });
     }
     var hash = lerHash();
-    if (hash) { P.S.tela = hash.tela; P.S.cod = hash.cod || null; P.S.scroll = 0; }
+    if (hash) { P.S.tela = hash.tela; P.S.cod = hash.cod || null; }
+    /* celular: nova visita (aba nova) começa na visão geral; recarga automática mantém a tela */
+    var viva = false;
+    try { viva = !!sessionStorage.getItem('painel.viva'); sessionStorage.setItem('painel.viva', '1'); } catch (e) { viva = true; }
+    if (!viva && P.mobile() && !hash) { P.S.tela = 'geral'; P.S.cod = null; }
     var e = Number(P.S.escala);
     P.S.escala = (e >= 1 && e <= 1.6) ? e : 1;
     P.S.tvPref = P.S.tvPref !== false;
   };
 
   P.aplicarEscala = function () {
-    document.documentElement.style.setProperty('--escala', P.S.escala);
+    document.documentElement.style.setProperty('--escala', P.mobile() ? 1 : P.S.escala);
   };
 
   /* ---------- navegação ---------- */
@@ -107,6 +111,14 @@
     } catch (e) { /* file:// restrito em alguns navegadores */ }
     P.render(opc);
     P.salvar();
+  };
+
+  /* posição de rolagem guardada só durante a sessão (sobrevive à recarga automática) */
+  P.rolagemSalva = function () {
+    try {
+      var r = JSON.parse(sessionStorage.getItem('painel.rolagem') || 'null');
+      return r && r.tela === P.S.tela && (r.cod || null) === (P.S.cod || null) ? r.topo : 0;
+    } catch (e) { return 0; }
   };
 
   P.voltar = function () { P.ir(P.S.voltar === 'secretarias' ? 'secretarias' : 'geral'); };

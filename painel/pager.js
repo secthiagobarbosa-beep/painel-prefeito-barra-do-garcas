@@ -15,7 +15,7 @@
   /* reagenda o preenchimento depois de mudar de tamanho (evita recalcular a cada pixel) */
   P.preencherDepois = function () {
     clearTimeout(timer);
-    timer = setTimeout(P.preencher, 150);
+    timer = setTimeout(function () { (P.reajustar || P.preencher)(); }, 150);
   };
 
   P.irPagina = function (k) {
@@ -35,6 +35,17 @@
 
   /* itens em grade; quantas colunas/linhas cabem é calculado pelo tamanho real da área */
   function preencher(cfg, area, rod) {
+    if (P.mobile()) {
+      /* celular: lista única com rolagem natural, sem páginas */
+      P.pag.total = 1; P.pag.i = 0;
+      var lista = h(cfg.tag || 'div', { class: 'pag-grade movel ' + (cfg.classe || '') }, cfg.itens.map(cfg.item));
+      if (cfg.aria) lista.setAttribute('aria-live', cfg.aria);
+      area.textContent = '';
+      area.appendChild(lista);
+      rod.info.textContent = '';
+      rod.nav.style.visibility = 'hidden';
+      return;
+    }
     var rem = P.rem(), gap = cfg.gap * rem;
     var W = area.clientWidth, H = area.clientHeight - 4;
     var cols = Math.max(1, Math.floor((W + gap) / (cfg.minW * rem + gap)));

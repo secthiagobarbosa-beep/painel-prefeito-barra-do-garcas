@@ -50,7 +50,7 @@
   function iniciar() {
     P.carregar();
     P.restaurar();
-    P.aplicarEscala();
+    P.aplicarModo();
     P.rolagem.iniciar();
     Array.prototype.forEach.call(document.querySelectorAll('.aba'), function (b) {
       b.addEventListener('click', function () { P.ir(b.getAttribute('data-tela')); });
@@ -59,7 +59,8 @@
     P.montarTopo();
     P.render({ semFoco: true });
     var el = document.getElementById('tela');
-    if (P.S.scroll > 0) { el.scrollTop = P.S.scroll; P.rolagem.atualizar(); }
+    var topo = P.rolagemSalva();
+    if (topo > 0) { el.scrollTop = topo; P.rolagem.atualizar(); }
     /* segunda passada depois que o navegador termina de montar a janela (tela cheia, fontes) */
     window.addEventListener('load', function () { setTimeout(P.preencher, 300); });
     P.tv.iniciar();

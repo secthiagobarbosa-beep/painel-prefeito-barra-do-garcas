@@ -72,6 +72,7 @@
   }
 
   function tique() {
+    if (P.mobile()) { rodando = false; mostrar(); return; }
     if (P.S.tvPref && !rodando && Date.now() - ultimaAcao >= RETOMADA_MS) {
       rodando = true;
       entrarNaTela();
@@ -91,7 +92,7 @@
 
   P.tv = {
     iniciar: function () {
-      rodando = P.S.tvPref;
+      rodando = P.S.tvPref && !P.mobile();
       entrarNaTela();
       ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(function (ev) {
         document.addEventListener(ev, interacao, { capture: true, passive: true });

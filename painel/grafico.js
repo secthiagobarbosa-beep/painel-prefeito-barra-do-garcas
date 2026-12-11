@@ -80,7 +80,7 @@
       });
       svg.appendChild(s('text', {
         x: ml + i * gw + gw / 2, y: H - mb + fs * 1.3, 'text-anchor': 'middle', class: atual ? 'g-mes-atual' : ''
-      }, CURTOS[i]));
+      }, gw < fs * 2.6 ? CURTOS[i].charAt(0) : CURTOS[i]));
     });
     return svg;
   };

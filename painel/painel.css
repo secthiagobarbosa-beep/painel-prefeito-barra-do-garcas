@@ -42,7 +42,7 @@ button:focus-visible, #tela:focus-visible {
 .topo h1 { margin: 0; white-space: nowrap; font-size: 1.3rem; line-height: 1.25; font-weight: 700; }
 .topo-info { display: flex; align-items: baseline; gap: 0 1.2rem; white-space: nowrap; }
 .topo-info p { margin: 0; }
-.t-curto, .d-curto { display: none; }
+.t-curto, .d-curto, .t-mini, .aba-ico { display: none; }
 @media (max-width: 1700px) { .t-longo { display: none; } .t-curto { display: inline; } }
 @media (max-width: 1500px) { .d-longo { display: none; } .d-curto { display: inline; } }
 .topo-data { font-size: 1.15rem; font-weight: 700; }

@@ -1,0 +1,101 @@
+/* Modo celular: ativado por body.movel (tela estreita ou celular deitado). Rolagem natural, sem páginas. */
+body.movel { font-size: 1rem; }
+
+/* ---------- topo compacto ---------- */
+body.movel .topo { padding: .35rem .7rem; gap: 0 .6rem; flex-wrap: wrap; justify-content: space-between; }
+body.movel .t-longo, body.movel .t-curto, body.movel .topo-data, body.movel .relogio { display: none; }
+body.movel .t-mini { display: inline; }
+body.movel .topo h1 { font-size: .95rem; white-space: normal; }
+body.movel .topo-info { white-space: normal; text-align: right; min-width: 0; }
+body.movel .topo-hora { font-size: .75rem; }
+body.movel .aviso { font-size: .95rem; padding: .4rem .75rem; }
+
+/* ---------- área rolável ---------- */
+body.movel #tela { padding: .6rem .7rem 1rem; overflow-x: hidden; -webkit-overflow-scrolling: touch; }
+body.movel .tela { min-height: 0; max-width: 100%; }
+body.movel .rolagem { display: none !important; }
+body.movel .titulo-tela { font-size: 1.35rem; margin-bottom: .4rem; }
+
+body.movel .pag-bloco { flex: none; min-height: 0; margin-top: .5rem; }
+body.movel .pag-area { overflow: visible; }
+body.movel .pag-rodape { order: -1; min-height: 0; padding: 0 0 .4rem; }
+body.movel .pag-nav { display: none; }
+body.movel .pag-rotulo { font-size: 1rem; }
+body.movel .pag-grade { display: grid; grid-template-columns: minmax(0, 1fr); gap: .6rem; height: auto; }
+body.movel .pag-grade > * { height: auto; min-height: 0; }
+@media (min-width: 560px) {
+  body.movel .pag-grade { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ---------- números e orçamento ---------- */
+body.movel .metricas { grid-template-columns: minmax(0, 1fr); gap: .5rem; }
+body.movel .metrica { padding: .35rem .8rem .45rem; }
+body.movel .m-cab strong { font-size: 1.15rem; }
+body.movel .m-cab { font-size: .9rem; }
+body.movel .m-expl, body.movel .compacta .m-expl { flex-basis: auto; font-size: .85rem; }
+body.movel .din-grande .din-num, body.movel .metrica.compacta .din-num { font-size: 1.9rem; }
+body.movel .din-rs, body.movel .din-un, body.movel .metrica.compacta .din-rs, body.movel .metrica.compacta .din-un { font-size: 1.05rem; }
+body.movel .exato { display: block !important; font-size: .85rem; }
+body.movel .m-hoje { font-size: 1rem; }
+body.movel .orc, body.movel .orc-compacto { padding: .4rem .8rem; }
+body.movel .orc-frase, body.movel .orc-compacto .orc-frase { font-size: 1.05rem; }
+body.movel .orc-pct, body.movel .orc-compacto .orc-pct { font-size: 1.3rem; }
+body.movel .orc-sub, body.movel .orc-compacto .orc-sub, body.movel .orc-fim { font-size: .9rem; }
+body.movel .orc-linha { display: block; }
+body.movel .trilho { height: 1.2rem; }
+
+/* ---------- cartões e listas ---------- */
+body.movel .card { height: auto; min-height: 48px; overflow: visible; padding: .5rem .8rem .6rem; }
+body.movel .card-nome, body.movel .card-nome.longo {
+  height: auto; display: block; overflow: visible; font-size: 1.15rem; line-height: 1.2; margin-bottom: .2rem;
+}
+body.movel .card-pago { font-size: .95rem; }
+body.movel .linha { height: auto; min-height: 48px; overflow: visible; padding: .5rem .8rem; }
+body.movel .linha-curto, body.movel .linha-curto.longo {
+  white-space: normal; overflow: visible; display: block; font-size: 1.1rem;
+}
+body.movel .linha-info { font-size: .9rem; }
+body.movel .ev { height: auto; grid-template-columns: 3rem 1.3rem minmax(0, 1fr); gap: .4rem; font-size: 1rem; padding: .4rem .6rem; }
+body.movel .ev .hora { font-size: 1rem; }
+body.movel .ev-txt { display: block; overflow: visible; }
+body.movel .hoje-resumo { font-size: 1rem; }
+body.movel .vazio { font-size: 1rem; padding: .7rem .8rem; }
+body.movel .vazio-t { font-size: 1.2rem; }
+
+/* ---------- tela da secretaria ---------- */
+body.movel .sec-topo { display: contents; }
+body.movel .btn-voltar {
+  position: sticky; top: .2rem; z-index: 5; align-self: flex-start; min-height: 48px; font-size: 1.1rem;
+  padding: .2rem 1rem; margin-bottom: .4rem; box-shadow: 0 0 0 4px var(--bg);
+}
+body.movel .sec-topo h1 { font-size: 1.05rem; overflow-wrap: anywhere; margin: 0 0 .5rem; }
+body.movel .alerta-sec { font-size: .95rem; }
+body.movel .bloco { padding: .5rem .7rem .7rem; margin-bottom: .6rem; }
+body.movel .bloco h2 { font-size: 1.15rem; }
+body.movel .sec-corpo, body.movel .sec-col { display: block; }
+body.movel .graf-area { height: 15rem; min-height: 0; }
+body.movel .legenda { font-size: .85rem; }
+body.movel .lista-area, body.movel .bloco-lista { overflow: visible; }
+body.movel .rol li, body.movel .sec-dir .bloco-lista:first-child .rol li, body.movel .sec-dir .bloco-lista:last-child .rol li {
+  height: auto !important; min-height: 2.6rem; padding: .35rem 0;
+}
+body.movel .rol .nome { display: block; overflow: visible; font-size: .95rem; }
+body.movel .rol .val { font-size: .95rem; }
+
+/* ---------- barra inferior de abas ---------- */
+body.movel .base {
+  flex-wrap: nowrap; gap: .4rem; padding: .3rem .5rem calc(.3rem + env(safe-area-inset-bottom));
+}
+body.movel .aba {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .05rem;
+  flex: 1 1 0; min-width: 0; min-height: 52px; padding: .15rem 0; font-size: .85rem; line-height: 1.1;
+}
+body.movel .aba-ico { display: block; font-size: 1.3rem; line-height: 1; }
+body.movel .btn-tv, body.movel .btn-letra, body.movel .tv-trilho { display: none; }
+
+/* celular deitado: três números lado a lado */
+@media (min-width: 560px) {
+  body.movel .metricas { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  body.movel .din-grande .din-num, body.movel .metrica.compacta .din-num { font-size: 1.5rem; }
+  body.movel .m-expl, body.movel .compacta .m-expl { flex-basis: 100%; }
+}
