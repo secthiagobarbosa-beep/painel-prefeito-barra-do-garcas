@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Diagnóstico do navegador - Monitor Prefeito</title>
+<style>
+  body { font-family: Arial, sans-serif; font-size: 28px; margin: 30px; background: #fff; color: #0B1B2E; }
+  h1 { font-size: 40px; color: #0B2F57; }
+  li { margin: 10px 0; }
+  .ok { color: #11692E; font-weight: bold; }
+  .nao { color: #B3261E; font-weight: bold; }
+  #ua { font-size: 20px; word-break: break-all; background: #EEF2F7; padding: 12px; }
+</style>
+</head>
+<body>
+<h1>Diagnóstico do navegador</h1>
+<noscript><p class="nao">JavaScript: DESLIGADO neste navegador.</p></noscript>
+<ul id="lista"><li class="nao">JavaScript não rodou.</li></ul>
+<p>Navegador:</p>
+<p id="ua"></p>
+<p>Tire uma foto desta tela e envie.</p>
+<script>
+/* Escrito em JavaScript antigo (ES3) de propósito, para rodar em qualquer navegador. */
+(function () {
+  var itens = [];
+  function teste(nome, fn) {
+    var ok = false;
+    try { ok = !!fn(); } catch (e) { ok = false; }
+    itens.push('<li>' + nome + ': <span class="' + (ok ? 'ok">SIM' : 'nao">NÃO') + '</span></li>');
+  }
+  itens.push('<li>JavaScript: <span class="ok">LIGADO</span></li>');
+  teste('JavaScript moderno (ES2017)', function () { return new Function('async function f(){ const a = () => 1; await 0; return a(); } return 1;')(); });
+  teste('Criptografia (crypto.subtle)', function () { return window.crypto && window.crypto.subtle && window.crypto.subtle.importKey; });
+  teste('Promise', function () { return typeof Promise !== 'undefined'; });
+  teste('fetch', function () { return typeof fetch !== 'undefined'; });
+  teste('TextDecoder', function () { return typeof TextDecoder !== 'undefined'; });
+  teste('Armazenamento (localStorage)', function () { localStorage.setItem('t', '1'); localStorage.removeItem('t'); return true; });
+  teste('Página segura (https)', function () { return window.isSecureContext !== false && location.protocol === 'https:'; });
+  teste('Tela cheia', function () { var d = document.documentElement; return d.requestFullscreen || d.webkitRequestFullscreen; });
+  itens.push('<li>Tela: ' + screen.width + ' x ' + screen.height + ' (janela ' + (window.innerWidth || '?') + ' x ' + (window.innerHeight || '?') + ')</li>');
+  document.getElementById('lista').innerHTML = itens.join('');
+  document.getElementById('ua').appendChild(document.createTextNode(navigator.userAgent));
+})();
+</script>
+</body>
+</html>

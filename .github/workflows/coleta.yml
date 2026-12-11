@@ -181,6 +181,7 @@ jobs:
           if [ -f "Painel do Prefeito.html" ]; then
             cp "Painel do Prefeito.html" _site/index.html
             cp painel/manifest.webmanifest _site/manifest.webmanifest
+            cp painel/diagnostico.html _site/diagnostico.html
             mkdir -p _site/icones
             cp painel/img/icones/* _site/icones/
             touch _site/.nojekyll
