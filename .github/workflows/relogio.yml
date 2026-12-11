@@ -1,0 +1,66 @@
+name: Relógio das coletas
+
+# Disparo encadeado: cada coleta, ao terminar, liga este relógio; ele espera até o próximo
+# horário (05:30 completa; 06:00–19:00 a cada 30 min rápida, horário de Brasília) e dispara
+# a coleta. Serve de reserva para o agendamento (schedule) do GitHub, que pode atrasar ou falhar.
+# Só existe um relógio por vez: um novo cancela o anterior.
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: relogio
+  cancel-in-progress: true
+
+permissions:
+  actions: write
+  contents: read
+
+env:
+  TZ: America/Sao_Paulo
+  PYTHONUTF8: "1"
+
+jobs:
+  esperar_e_disparar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - name: Checkout (main)
+        uses: actions/checkout@v4
+
+      - name: Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Calcular próximo horário
+        id: proximo
+        run: python proximo_horario.py >> "$GITHUB_OUTPUT"
+
+      - name: Esperar
+        env:
+          ESPERA: ${{ steps.proximo.outputs.espera }}
+          MODO: ${{ steps.proximo.outputs.modo }}
+        run: |
+          echo "Próximo: $MODO daqui a $ESPERA s ($(date -d "+$ESPERA seconds" '+%d/%m %H:%M'))"
+          sleep "$ESPERA"
+
+      - name: Disparar
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MODO: ${{ steps.proximo.outputs.modo }}
+        run: |
+          if [ "$MODO" = "relogio" ]; then
+            echo "Noite longa: religando o relógio."
+            gh workflow run relogio.yml --ref main
+            exit 0
+          fi
+          # Se o agendamento do GitHub já disparou uma coleta há pouco, não duplica.
+          recentes=$(gh run list --workflow coleta.yml -L 5 --json createdAt \
+            -q "[.[] | select((now - (.createdAt | fromdateiso8601)) < 600)] | length")
+          if [ "${recentes:-0}" -gt 0 ]; then
+            echo "Já existe coleta recente; não disparo outra (ela religa o relógio)."
+            exit 0
+          fi
+          gh workflow run coleta.yml --ref main -f modo="$MODO"
+          echo "Coleta $MODO disparada."

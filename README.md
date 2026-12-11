@@ -228,3 +228,11 @@ Módulos em `monitor_prefeito\`: `api` (API de despesas), `parser` (hierarquia a
 formulário GeneXus do portal), `qdd_pdf` (leitura do Anexo 11 por posição do texto), `qdd_db`,
 `qdd_coleta`, `nomes`. O intervalo de órgãos do QDD usa o par `vORGAO_CODIGO_FINAL_1` /
 `vORGAO_CODIGO_INICIAL_1` (nessa ordem) do formulário do portal.
+
+## Disparo encadeado (reserva do agendamento)
+
+O agendamento (`schedule`) do GitHub pode atrasar ou ficar dias sem disparar em repositórios novos.
+Por isso cada coleta, ao terminar, liga o workflow **Relógio das coletas** (`relogio.yml`): ele espera
+até o próximo horário (05:30 completa; 06:00–19:00 a cada 30 min rápida, horário de Brasília) e
+dispara a coleta, que religa o relógio. Só existe um relógio por vez, e ele não dispara se já houve
+coleta nos últimos 10 minutos. Se a corrente parar, basta rodar a coleta uma vez em Actions.

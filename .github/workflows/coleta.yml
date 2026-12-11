@@ -214,3 +214,18 @@ jobs:
       - name: Publicar no GitHub Pages
         id: pages
         uses: actions/deploy-pages@v4
+
+  encadear:
+    # Liga o relógio que dispara a próxima coleta (reserva do agendamento do GitHub).
+    needs: [coletar, publicar]
+    if: always() && (github.event_name != 'workflow_dispatch' || inputs.modo != 'teste_acesso')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - name: Ligar o relógio
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh workflow run relogio.yml --ref main
