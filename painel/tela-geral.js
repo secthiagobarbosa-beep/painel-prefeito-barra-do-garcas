@@ -18,7 +18,8 @@
   }
 
   function cartao(s) {
-    return h('button', { type: 'button', class: 'card', onclick: abrir(s, 'geral') }, [
+    var tv = P.perfil === 'tv';
+    return h(tv ? 'div' : 'button', tv ? { class: 'card fixo' } : { type: 'button', class: 'card', onclick: abrir(s, 'geral') }, [
       h('span', { class: 'card-nome' + (s.nome_curto.length > LIMITE_LONGO ? ' longo' : '') }, s.nome_curto),
       h('span', { class: 'card-pago' }, [h('span', null, [P.icone('pago'), ' Pago']), P.selo(s.codigo)]),
       P.dinheiro(s.pago, 'medio'),
@@ -39,7 +40,7 @@
       P.secs.length
         ? P.paginado({
           itens: P.secs, item: cartao, minW: 15, altura: 10, gap: .8, classe: 'grade',
-          rotulo: 'Secretarias e órgãos — toque em um quadro para ver os detalhes'
+          rotulo: P.perfil === 'tv' ? 'Secretarias e órgãos' : 'Secretarias e órgãos — toque em um quadro para ver os detalhes'
         })
         : P.vazio('Nenhuma secretaria com dados ainda.')
     ]);

@@ -4,6 +4,9 @@
   var CHAVE = 'painel.prefeito.v1';
 
   P.S = { tela: 'geral', cod: null, voltar: 'geral', escala: 1, tvPref: true, tvIdx: 0, scroll: 0 };
+  /* perfil da página: no "tv" só existem a Visão geral e Hoje (os dados das secretarias nem vêm no arquivo) */
+  P.perfil = document.body.getAttribute('data-perfil') === 'tv' ? 'tv' : 'completo';
+  P.telaPermitida = function (tela) { return P.perfil !== 'tv' || tela === 'geral' || tela === 'hoje'; };
   P.D = null;
   P.secs = [];
   P.porCod = {};
@@ -80,6 +83,14 @@
       });
     }
     var hash = lerHash();
+    if (P.perfil === 'tv') {
+      P.S.tvPref = true;
+      if (!P.telaPermitida(P.S.tela)) { P.S.tela = 'geral'; P.S.cod = null; }
+      if (hash && !P.telaPermitida(hash.tela)) {
+        hash = null;
+        try { history.replaceState(null, '', '#' + P.S.tela); } catch (e) { /* ignora */ }
+      }
+    }
     if (hash) { P.S.tela = hash.tela; P.S.cod = hash.cod || null; }
     /* celular: nova visita (aba nova) começa na visão geral; recarga automática mantém a tela */
     var viva = false;
@@ -98,6 +109,7 @@
   P.ir = function (tela, cod, opc) {
     opc = opc || {};
     var S = P.S;
+    if (!P.telaPermitida(tela)) { tela = 'geral'; cod = null; }
     if (tela === 'sec') {
       if (opc.voltar) S.voltar = opc.voltar;
       else if (S.tela === 'geral' || S.tela === 'secretarias') S.voltar = S.tela;

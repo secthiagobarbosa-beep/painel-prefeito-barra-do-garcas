@@ -59,6 +59,20 @@ arquivo publicado é só texto cifrado.
 de qualquer mudança o programa avisa "Agora peça para publicar": só `usuarios.json` muda, e ele
 precisa ser enviado ao GitHub (commit e push) para valer. Equivale a `python usuarios.py ...`.
 
+**Perfis de acesso:** cada usuário tem um perfil, escolhido ao criá-lo (`1` Completo, `2` TV).
+- **Completo:** vê tudo (Visão geral, Secretarias, Hoje e o detalhe de cada secretaria).
+- **TV:** só *Visão geral* e *Hoje*. Use este perfil na conta da TV do gabinete. A separação é real:
+  a página publicada tem dois painéis cifrados com chaves diferentes (derivadas da chave mestra por
+  HKDF) e o painel "TV" é montado **sem** os detalhes das secretarias (credores, ações e série
+  mensal de cada uma), que portanto nem chegam ao aparelho. A conta TV também não abre o banco.
+  Na TV os quadros das secretarias não são clicáveis, não existe a aba Secretarias e o Modo TV
+  começa ligado.
+- Para mudar o perfil: `Gerenciar usuários.bat`, opção **6** (ou `python usuarios.py perfil NOME`).
+  É preciso digitar a senha de novo, pois ela não fica guardada em lugar nenhum. Aparelhos que já
+  entraram com o perfil completo continuam vendo tudo até tocarem em "Sair".
+- `usuarios.json` está na versão 2 (com o campo público `perfil`); arquivos da versão 1 são recusados
+  com aviso: recrie os usuários.
+
 **Aparelho da TV:** a caixa "Manter conectado neste aparelho" vem marcada; a chave fica guardada no
 navegador e a recarga automática a cada 5 minutos (e o reinício do computador) não pedem senha de
 novo. O botão **Sair** (canto superior direito) apaga essa chave do aparelho.

@@ -19,12 +19,12 @@ RAIZ = Path(__file__).resolve().parent.parent
 ITER = 1000  # só nos testes (o padrão de produção é 600000)
 SENHA = "girassol azul viaja 77"
 USUARIO = "Maria.Teste"
-MODELO = '<!DOCTYPE html><html><head><link rel="stylesheet" href="painel.css"></head><body>\n' \
+MODELO = '<!DOCTYPE html><html><head><link rel="stylesheet" href="painel.css"></head><body data-perfil="__PERFIL__">\n' \
          '<script id="dados" type="application/json">/*__DADOS__*/</script>' \
          '<button data-sair="__SAIR__">Sair</button></body></html>'
 LOGIN = '<!DOCTYPE html><html><head><!--__META_PUBLICO__--></head><body><img src="__LOGO_TOPO__">' \
         '<script id="usuarios" type="application/json">/*__USUARIOS__*/</script>' \
-        '<script id="cifrado" type="text/plain">__PAINEL_CIFRADO__</script></body></html>'
+        '<script id="cifrado" type="application/json">__PAINEL_CIFRADO__</script></body></html>'
 
 
 class TestCripto(unittest.TestCase):
@@ -41,8 +41,10 @@ class TestCripto(unittest.TestCase):
 
     def test_entrada_abre_com_senha_certa(self):
         entrada = cripto.criar_entrada(USUARIO, SENHA, self.chave, ITER)
-        self.assertEqual(set(entrada), {"id", "sal", "iv", "chave"})
-        self.assertEqual(cripto.abrir_entrada(entrada, " maria.TESTE", SENHA, ITER), self.chave)
+        self.assertEqual(set(entrada), {"id", "perfil", "sal", "iv", "chave"})
+        self.assertEqual(cripto.abrir_entrada(entrada, " maria.TESTE", SENHA, ITER),
+                         cripto.chave_do_perfil(self.chave, "completo"))
+        self.assertNotEqual(cripto.abrir_entrada(entrada, USUARIO, SENHA, ITER), self.chave)
 
     def test_senha_errada_ou_usuario_errado_falha(self):
         entrada = cripto.criar_entrada(USUARIO, SENHA, self.chave, ITER)
@@ -56,9 +58,44 @@ class TestCripto(unittest.TestCase):
         dados["iteracoes"] = ITER
         for nome in ("ana.lima", "bruno.souza"):
             dados["usuarios"].append(cripto.criar_entrada(nome, SENHA, self.chave, ITER))
-        self.assertEqual(cripto.abrir_usuarios(dados, "Bruno.Souza", SENHA), self.chave)
+        self.assertEqual(cripto.abrir_usuarios(dados, "Bruno.Souza", SENHA),
+                         ("completo", cripto.chave_do_perfil(self.chave, "completo")))
         with self.assertRaises(ErroCripto):
             cripto.abrir_usuarios(dados, "carlos", SENHA)
+
+    def test_chaves_de_perfil_separadas(self):
+        completo = cripto.chave_do_perfil(self.chave, "completo")
+        tv = cripto.chave_do_perfil(self.chave, "tv")
+        banco = cripto.chave_do_banco(self.chave)
+        self.assertEqual(len({completo, tv, banco, self.chave}), 4)
+        with self.assertRaises(ErroCripto):
+            cripto.chave_do_perfil(self.chave, "outro")
+
+    def test_usuario_tv_nao_abre_painel_completo(self):
+        usuarios = cripto.usuarios_vazio()
+        usuarios["iteracoes"] = ITER
+        usuarios["usuarios"].append(cripto.criar_entrada("tv.gabinete", SENHA, self.chave, ITER, perfil="tv"))
+        perfil, chave_tv = cripto.abrir_usuarios(usuarios, "tv.gabinete", SENHA)
+        self.assertEqual(perfil, "tv")
+        p_tv = cripto.cifrar_painel("<tv>", cripto.chave_do_perfil(self.chave, "tv"), "tv")
+        p_full = cripto.cifrar_painel("<full>", cripto.chave_do_perfil(self.chave, "completo"), "completo")
+        self.assertEqual(cripto.decifrar_painel(p_tv, chave_tv, "tv"), "<tv>")
+        with self.assertRaises(ErroCripto):
+            cripto.decifrar_painel(p_full, chave_tv, "completo")
+        with self.assertRaises(ErroCripto):  # nem trocando o rótulo do perfil
+            cripto.decifrar_painel(p_tv, chave_tv, "completo")
+        with self.assertRaises(ErroCripto):  # a chave do perfil não abre o banco
+            cripto.decifrar_banco(cripto.cifrar_banco(b"x", self.chave), chave_tv)
+
+    def test_usuarios_json_v1_rejeitado(self):
+        antigo = {"versao": 1, "kdf": cripto.KDF, "iteracoes": ITER, "usuarios": []}
+        with self.assertRaisesRegex(ErroCripto, "formato antigo"):
+            cripto.validar_usuarios(antigo)
+        ruim = cripto.usuarios_vazio()
+        ruim["usuarios"].append(dict(cripto.criar_entrada(USUARIO, SENHA, self.chave, ITER), perfil="root"))
+        with self.assertRaises(ErroCripto):
+            cripto.validar_usuarios(ruim)
+        self.assertEqual(cripto.usuarios_vazio()["versao"], 2)
 
     def test_senhas_fracas_rejeitadas(self):
         fracas = ["curta1234", "aaaaaaaaaaaaaa", "abababababab", "123456789012345", "abcdefghijklmno",
@@ -101,7 +138,7 @@ class TestCripto(unittest.TestCase):
         dados["usuarios"].append(cripto.criar_entrada(USUARIO, SENHA, self.chave, ITER))
         self.assertIs(cripto.validar_usuarios(dados), dados)
         self.assertNotIn(USUARIO.lower(), json.dumps(dados).lower())
-        for ruim in ({}, dict(dados, versao=2), dict(dados, kdf="x"), dict(dados, iteracoes=5),
+        for ruim in ({}, dict(dados, versao=3), dict(dados, kdf="x"), dict(dados, iteracoes=5),
                      dict(dados, usuarios=[{"id": "a"}]), dict(dados, usuarios=dados["usuarios"] * 2)):
             with self.assertRaises(ErroCripto):
                 cripto.validar_usuarios(ruim)
@@ -195,11 +232,11 @@ class TestUsuariosEPainel(unittest.TestCase):
         self.env.stop()
         shutil.rmtree(self.pasta, ignore_errors=True)
 
-    def _cria_usuario(self, nome=USUARIO, senha=SENHA):
+    def _cria_usuario(self, nome=USUARIO, senha=SENHA, perfil="completo"):
         if not (self.seg / cripto.NOME_CHAVE).exists():
             adm.iniciar(self.ctx)
         self.senhas += [senha, senha]
-        adm.adicionar(self.ctx, nome)
+        adm.adicionar(self.ctx, nome, perfil)
 
     def test_iniciar_nao_sobrescreve_sem_forcar(self):
         adm.iniciar(self.ctx)
@@ -247,7 +284,7 @@ class TestUsuariosEPainel(unittest.TestCase):
             adm.adicionar(self.ctx, 'a"b')
         for i in range(11):
             self.senhas[:] = [SENHA, SENHA]
-            adm.adicionar(self.ctx, f"usuario{i:02d}")
+            adm.adicionar(self.ctx, f"usuario{i:02d}", "tv")
         self.assertIn("Aviso", "\n".join(self.saida))
 
     def test_senha_so_em_terminal_interativo(self):
@@ -264,6 +301,27 @@ class TestUsuariosEPainel(unittest.TestCase):
         adm.iniciar(self.ctx, forcar=True)
         copias = [p.read_text() for p in self.seg.glob("chave_painel_anterior*.txt")]
         self.assertEqual(sorted(copias), sorted([k1, k2]))
+
+    def test_perfil_no_adicionar_listar_e_trocar(self):
+        adm.iniciar(self.ctx)
+        self.senhas[:] = [SENHA, SENHA]
+        respostas = iter(["2"])
+        self.ctx.ler_texto = lambda _p: next(respostas)
+        adm.adicionar(self.ctx, "tv.gabinete")  # pergunta o perfil: 2 = TV
+        self.assertEqual(self.ctx.usuarios()["usuarios"][0]["perfil"], "tv")
+        self.saida.clear()
+        adm.listar(self.ctx)
+        self.assertIn("perfil TV", "\n".join(self.saida))
+        antes = self.ctx.usuarios()["usuarios"][0]
+        respostas = iter(["1"])
+        self.ctx.ler_texto = lambda _p: next(respostas)
+        self.senhas[:] = [SENHA, SENHA]
+        adm.trocar_perfil(self.ctx, "TV.gabinete")
+        depois = self.ctx.usuarios()["usuarios"][0]
+        self.assertEqual((depois["id"], depois["perfil"]), (antes["id"], "completo"))
+        self.assertNotEqual(depois["chave"], antes["chave"])
+        perfil, _ = cripto.abrir_usuarios(self.ctx.usuarios(), "tv.gabinete", SENHA)
+        self.assertEqual(perfil, "completo")
 
     def test_trocar_chave_apaga_usuarios_e_guarda_anterior(self):
         self._cria_usuario()
@@ -302,10 +360,30 @@ class TestUsuariosEPainel(unittest.TestCase):
             self.assertNotIn(proibido, html)
         self.assertIn("noindex", html)
         self.assertNotIn("__PAINEL_CIFRADO__", html)
-        carga = html.split('type="text/plain">')[1].split("</script>")[0]
-        interno = cripto.decifrar_painel(carga, cripto.carregar_chave(self.pasta))
-        self.assertIn('data-sair="sim"', interno)
-        self.assertIn('"versao":1', interno)
+        cargas = json.loads(html.split('type="application/json">')[2].split("</script>")[0])
+        self.assertEqual(sorted(cargas), ["completo", "tv"])
+        chave = cripto.carregar_chave(self.pasta)
+        completo = cripto.decifrar_painel(cargas["completo"], cripto.chave_do_perfil(chave, "completo"), "completo")
+        tv = cripto.decifrar_painel(cargas["tv"], cripto.chave_do_perfil(chave, "tv"), "tv")
+        self.assertIn('data-sair="sim"', completo)
+        self.assertIn('data-perfil="completo"', completo)
+        self.assertIn('data-perfil="tv"', tv)
+        self.assertIn('"versao":1', tv)
+
+    def test_painel_tv_sem_detalhe_das_secretarias(self):
+        dados = {"versao": 1, "totais": {"pago": 1}, "meses": [{"mes": 1}], "movimentacoes": [{"credor": "X"}],
+                 "secretarias": [{"codigo": "01", "nome": "A", "pago": 5, "hoje": {"pago": 1},
+                                  "meses": [{"mes": 1}], "maiores_credores": [{"credor": "SO NO DETALHE"}],
+                                  "acoes": [{"acao": "Y"}]}]}
+        tv = painel.dados_do_perfil(dados, "tv")
+        self.assertEqual(set(tv["secretarias"][0]), {"codigo", "nome", "pago", "hoje"})
+        self.assertEqual(tv["movimentacoes"], dados["movimentacoes"])
+        self.assertIn("maiores_credores", dados["secretarias"][0])  # original intacto
+        self.assertIs(painel.dados_do_perfil(dados, "completo"), dados)
+        html = painel.montar_html(MODELO, dados, self.pasta / "painel", perfil="tv")
+        for proibido in ("maiores_credores", "SO NO DETALHE", '"acoes"'):
+            self.assertNotIn(proibido, html)
+        self.assertIn("maiores_credores", painel.montar_html(MODELO, dados, self.pasta / "painel"))
 
     def test_sem_protegido_continua_igual(self):
         html = painel.gerar_painel(self.conexao, 2026, self.pasta).read_text(encoding="utf-8")
@@ -319,16 +397,23 @@ class TestUsuariosEPainel(unittest.TestCase):
         chave = cripto.carregar_chave(self.pasta)
         usuarios = cripto.usuarios_vazio()
         usuarios["iteracoes"] = ITER
-        usuarios["usuarios"].append(cripto.criar_entrada(USUARIO, SENHA, chave, ITER))
+        usuarios["usuarios"].append(cripto.criar_entrada(USUARIO, SENHA, chave, ITER, perfil="completo"))
+        usuarios["usuarios"].append(cripto.criar_entrada("tv.sala", SENHA, chave, ITER, perfil="tv"))
         html_app = "<html><body>Olá, painel ção</body></html>"
-        entrada = {"usuarios": usuarios, "usuario": "  MARIA.teste", "senha": SENHA,
-                   "cifrado": cripto.cifrar_painel(html_app, chave)}
+        cifrado = {p: cripto.cifrar_painel(f"{p}:{html_app}", cripto.chave_do_perfil(chave, p), p)
+                   for p in cripto.PERFIS}
+        entrada = {"usuarios": usuarios, "usuario": "  MARIA.teste", "senha": SENHA, "cifrado": cifrado}
         arquivo = self.pasta / "compat.json"
         arquivo.write_text(json.dumps(entrada), encoding="utf-8")
         r = subprocess.run(["node", str(RAIZ / "tests" / "compat_node.js"), str(arquivo)],
                            capture_output=True, timeout=60)
         self.assertEqual(r.returncode, 0, r.stderr.decode("utf-8", "replace"))
-        self.assertEqual(r.stdout.decode("utf-8"), html_app)
+        self.assertEqual(r.stdout.decode("utf-8"), "completo|completo:" + html_app)
+        entrada["usuario"] = "TV.sala"
+        arquivo.write_text(json.dumps(entrada), encoding="utf-8")
+        r = subprocess.run(["node", str(RAIZ / "tests" / "compat_node.js"), str(arquivo)],
+                           capture_output=True, timeout=60)
+        self.assertEqual(r.stdout.decode("utf-8"), "tv|tv:" + html_app)
         entrada["senha"] = "errada-errada"
         arquivo.write_text(json.dumps(entrada), encoding="utf-8")
         r = subprocess.run(["node", str(RAIZ / "tests" / "compat_node.js"), str(arquivo)],

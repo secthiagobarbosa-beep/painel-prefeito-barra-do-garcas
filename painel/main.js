@@ -49,6 +49,10 @@
 
   function iniciar() {
     P.carregar();
+    if (P.perfil === 'tv') {
+      var aba = document.querySelector('.aba[data-tela="secretarias"]');
+      if (aba) aba.parentNode.removeChild(aba);
+    }
     P.restaurar();
     P.aplicarModo();
     P.rolagem.iniciar();

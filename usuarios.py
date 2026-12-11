@@ -1,7 +1,7 @@
 """Administração dos usuários do painel protegido por senha.
 
 Uso: python usuarios.py iniciar [--forcar]
-     python usuarios.py adicionar NOME | senha NOME | remover NOME | listar | trocar-chave
+     python usuarios.py adicionar NOME | senha NOME | perfil NOME | remover NOME | listar | trocar-chave
 As senhas são sempre digitadas no teclado (não aparecem na tela e nunca vão na linha de comando).
 Depois de qualquer mudança, peça para publicar: este programa não envia nada ao GitHub.
 """
@@ -17,6 +17,7 @@ from monitor_prefeito.cripto import ErroCripto
 
 RAIZ = Path(__file__).resolve().parent
 MAX_USUARIOS_CONFORTAVEL = 10
+NOMES_PERFIL = {"completo": "Completo", "tv": "TV"}
 PUBLICAR = "Agora peça para publicar (as mudanças só valem depois de publicadas)."
 
 
@@ -70,6 +71,20 @@ class Contexto:
                 return ident
         return None
 
+    def pedir_perfil(self, atual: str = None) -> str:
+        """1 = completo, 2 = tv. Enter mantém o perfil atual (quando há)."""
+        self.escrever("Perfil de acesso:")
+        self.escrever("  1 - Completo (vê tudo, inclusive o detalhe de cada secretaria)")
+        self.escrever("  2 - TV (só Visão geral e Hoje; os detalhes das secretarias nem chegam ao aparelho)")
+        sufixo = f" [Enter = {NOMES_PERFIL[atual]}]" if atual else ""
+        for _ in range(3):
+            resposta = self.ler_texto(f"Digite 1 ou 2{sufixo}: ").strip()
+            if resposta == "" and atual:
+                return atual
+            if resposta in ("1", "2"):
+                return cripto.PERFIS[int(resposta) - 1]
+        raise ErroCripto("Perfil não escolhido. Nada foi alterado.")
+
     def pedir_senha_nova(self, nome: str) -> str:
         senha = self.ler_senha("Senha (mínimo %d caracteres): " % cripto.SENHA_MINIMA)
         cripto.validar_senha(senha, nome)
@@ -105,18 +120,20 @@ def iniciar(ctx: Contexto, forcar: bool = False) -> None:
     ctx.escrever(" 3. Nunca envie a pasta 'segredo' ao GitHub (ela já é ignorada pelo git).")
 
 
-def adicionar(ctx: Contexto, nome: str) -> None:
+def adicionar(ctx: Contexto, nome: str, perfil: str = None) -> None:
     nome = _nome_valido(nome)
     chave = ctx.chave()
     usuarios, nomes = ctx.usuarios(), ctx.nomes()
     if ctx.achar_id(nome, usuarios, nomes):
         raise ErroCripto(f"O usuário '{nome}' já existe. Para mudar a senha dele, use: "
                          f"python usuarios.py senha \"{nome}\"")
-    entrada = cripto.criar_entrada(nome, ctx.pedir_senha_nova(nome), chave, usuarios["iteracoes"])
+    perfil = cripto.validar_perfil(perfil) if perfil else ctx.pedir_perfil()
+    entrada = cripto.criar_entrada(nome, ctx.pedir_senha_nova(nome), chave, usuarios["iteracoes"],
+                                   perfil=perfil)
     usuarios["usuarios"].append(entrada)
     nomes[entrada["id"]] = {"nome": nome, "criado": date.today().isoformat()}
     _salvar(ctx, usuarios, nomes)
-    ctx.escrever(f"Usuário '{nome}' adicionado. Entregue a senha pessoalmente (maiúsculas e "
+    ctx.escrever(f"Usuário '{nome}' adicionado (perfil {NOMES_PERFIL[perfil]}). Entregue a senha pessoalmente (maiúsculas e "
                  "minúsculas no nome de usuário não fazem diferença).")
     if len(usuarios["usuarios"]) > MAX_USUARIOS_CONFORTAVEL:
         ctx.escrever(f"Aviso: com mais de {MAX_USUARIOS_CONFORTAVEL} usuários a entrada no painel "
@@ -131,11 +148,35 @@ def trocar_senha(ctx: Contexto, nome: str) -> None:
     ident = ctx.achar_id(nome, usuarios, nomes)
     if ident is None:
         raise ErroCripto(f"Não existe o usuário '{nome}' (neste computador). Veja: python usuarios.py listar")
-    nova = cripto.criar_entrada(nome, ctx.pedir_senha_nova(nome), chave, usuarios["iteracoes"], ident)
+    atual = next(u["perfil"] for u in usuarios["usuarios"] if u["id"] == ident)
+    nova = cripto.criar_entrada(nome, ctx.pedir_senha_nova(nome), chave, usuarios["iteracoes"], ident,
+                                atual)
     usuarios["usuarios"] = [nova if u["id"] == ident else u for u in usuarios["usuarios"]]
     _salvar(ctx, usuarios, nomes)
     ctx.escrever(f"Senha de '{nome}' alterada.")
     ctx.escrever("Se a senha antiga foi vista por quem não deve, use também 'trocar-chave'.")
+    ctx.escrever(PUBLICAR)
+
+
+def trocar_perfil(ctx: Contexto, nome: str, perfil: str = None) -> None:
+    nome = _nome_valido(nome)
+    chave = ctx.chave()
+    usuarios, nomes = ctx.usuarios(), ctx.nomes()
+    ident = ctx.achar_id(nome, usuarios, nomes)
+    if ident is None:
+        raise ErroCripto(f"Não existe o usuário '{nome}' (neste computador). Veja: python usuarios.py listar")
+    atual = next(u["perfil"] for u in usuarios["usuarios"] if u["id"] == ident)
+    ctx.escrever(f"Perfil atual de '{nome}': {NOMES_PERFIL[atual]}.")
+    novo = cripto.validar_perfil(perfil) if perfil else ctx.pedir_perfil(atual)
+    ctx.escrever("Para trocar o perfil é preciso digitar a senha de novo: a senha não fica guardada "
+                 "em lugar nenhum, e a chave do perfil novo precisa ser cifrada com ela.")
+    entrada = cripto.criar_entrada(nome, ctx.pedir_senha_nova(nome), chave, usuarios["iteracoes"], ident, novo)
+    usuarios["usuarios"] = [entrada if u["id"] == ident else u for u in usuarios["usuarios"]]
+    _salvar(ctx, usuarios, nomes)
+    ctx.escrever(f"Perfil de '{nome}' agora é {NOMES_PERFIL[novo]}.")
+    if atual == "completo" and novo == "tv":
+        ctx.escrever("Aparelhos em que ele já entrou com o perfil completo continuam vendo tudo até tocarem "
+                     "em 'Sair' (ou até 'trocar-chave').")
     ctx.escrever(PUBLICAR)
 
 
@@ -164,9 +205,10 @@ def listar(ctx: Contexto) -> None:
     for entrada in usuarios["usuarios"]:
         info = nomes.get(entrada["id"])
         if info:
-            ctx.escrever(f" - {info['nome']} (criado em {info['criado']})")
+            ctx.escrever(f" - {info['nome']} - perfil {NOMES_PERFIL[entrada['perfil']]} (criado em {info['criado']})")
         else:
-            ctx.escrever(f" - (nome desconhecido neste computador) código {entrada['id'][:12]}…")
+            ctx.escrever(f" - (nome desconhecido neste computador) código {entrada['id'][:12]}… "
+                         f"- perfil {NOMES_PERFIL[entrada['perfil']]}")
 
 
 def trocar_chave(ctx: Contexto) -> None:
@@ -199,6 +241,7 @@ def main(argv=None, ctx: Contexto = None) -> int:
     p = sub.add_parser("iniciar", help="cria a chave do painel (uma vez)")
     p.add_argument("--forcar", action="store_true", help="sobrescreve a chave existente")
     for comando, ajuda in (("adicionar", "cria um usuário"), ("senha", "troca a senha de um usuário"),
+                           ("perfil", "troca o perfil (completo ou tv) de um usuário"),
                            ("remover", "remove um usuário")):
         sub.add_parser(comando, help=ajuda).add_argument("nome")
     sub.add_parser("listar", help="mostra os usuários")
@@ -212,6 +255,8 @@ def main(argv=None, ctx: Contexto = None) -> int:
             adicionar(ctx, args.nome)
         elif args.comando == "senha":
             trocar_senha(ctx, args.nome)
+        elif args.comando == "perfil":
+            trocar_perfil(ctx, args.nome)
         elif args.comando == "remover":
             remover(ctx, args.nome)
         elif args.comando == "listar":

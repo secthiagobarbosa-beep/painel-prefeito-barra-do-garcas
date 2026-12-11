@@ -2,8 +2,8 @@
   'use strict';
   /* Entrada com usuário e senha: a senha abre a chave do painel (PBKDF2 + AES-GCM, WebCrypto) e a
      chave decifra o painel inteiro, que então substitui esta página. Formato: monitor_prefeito/cripto.py */
-  var CHAVE_ACESSO = 'monitor-prefeito.chave.v1';
-  var AAD_PAINEL = 'monitor-prefeito:painel:v1';
+  var CHAVE_ACESSO = 'monitor-prefeito.chave.v2';
+  var AAD_PAINEL = 'monitor-prefeito:painel:v1:';
   var TAM_IV = 12;
   var enc = new TextEncoder();
   function $(id) { return document.getElementById(id); }
@@ -27,7 +27,7 @@
   var usuarios, cifrado;
   try {
     usuarios = JSON.parse($('usuarios').textContent);
-    cifrado = $('cifrado').textContent.trim();
+    cifrado = JSON.parse($('cifrado').textContent);
   } catch (e) { usuarios = null; }
 
   function mostrarErro(msg) { var e = $('erro'); e.textContent = msg; e.hidden = !msg; }
@@ -38,11 +38,12 @@
     $('usuario').focus();
   }
 
-  /* decifra o painel com a chave K (bytes) e troca a página por ele */
-  async function abrirPainel(bytesChave) {
+  /* decifra o painel do perfil com a chave do perfil (bytes) e troca a página por ele */
+  async function abrirPainel(perfil, bytesChave) {
+    if (!cifrado[perfil]) throw new Error('perfil desconhecido');
     var chave = await subtle.importKey('raw', bytesChave, 'AES-GCM', false, ['decrypt']);
-    var carga = dec64(cifrado);
-    var claro = await subtle.decrypt({ name: 'AES-GCM', iv: carga.slice(0, TAM_IV), additionalData: enc.encode(AAD_PAINEL) },
+    var carga = dec64(cifrado[perfil]);
+    var claro = await subtle.decrypt({ name: 'AES-GCM', iv: carga.slice(0, TAM_IV), additionalData: enc.encode(AAD_PAINEL + perfil) },
       chave, carga.slice(TAM_IV));
     var html = new TextDecoder().decode(claro);
     document.open();
@@ -66,13 +67,15 @@
     var lista = usuarios.usuarios.length ? usuarios.usuarios
       : [{ id: 'x', sal: 'AAAAAAAAAAAAAAAAAAAAAA==', iv: 'AAAAAAAAAAAAAAAA', chave: enc64(new Uint8Array(48)) }];
     for (var i = 0; i < lista.length; i++) {
-      try { return await desembrulhar(lista[i], nome, senha, usuarios.iteracoes); } catch (e) { /* próxima */ }
+      try {
+        return { perfil: lista[i].perfil, chave: await desembrulhar(lista[i], nome, senha, usuarios.iteracoes) };
+      } catch (e) { /* próxima */ }
     }
     return null;
   }
 
-  function guardar(bytesChave, manter) {
-    var texto = enc64(bytesChave);
+  function guardar(perfil, bytesChave, manter) {
+    var texto = perfil + ':' + enc64(bytesChave);
     try {
       (manter ? localStorage : sessionStorage).setItem(CHAVE_ACESSO, texto);
       (manter ? sessionStorage : localStorage).removeItem(CHAVE_ACESSO);
@@ -87,7 +90,11 @@
     var texto = null;
     try { texto = localStorage.getItem(CHAVE_ACESSO) || sessionStorage.getItem(CHAVE_ACESSO); } catch (e) { texto = null; }
     if (!texto) return false;
-    try { await abrirPainel(dec64(texto)); return true; } catch (e) { esquecer(); return false; }
+    try {
+      var i = texto.indexOf(':');
+      await abrirPainel(texto.slice(0, i), dec64(texto.slice(i + 1)));
+      return true;
+    } catch (e) { esquecer(); return false; }
   }
 
   async function entrar(ev) {
@@ -100,11 +107,11 @@
     var senha = $('senha').value;
     try {
       var nome = $('usuario').value.normalize('NFC').trim().toLowerCase();
-      var bytes = await abrirUsuario(nome, senha);
-      if (!bytes) { mostrarErro('Usuário ou senha incorretos.'); return; }
+      var achado = await abrirUsuario(nome, senha);
+      if (!achado) { mostrarErro('Usuário ou senha incorretos.'); return; }
       var manter = $('manter').checked;
-      await abrirPainel(bytes);
-      guardar(bytes, manter);
+      await abrirPainel(achado.perfil, achado.chave);
+      guardar(achado.perfil, achado.chave, manter);
     } catch (e) {
       mostrarErro('Não foi possível abrir o painel. Tente de novo; se continuar, avise o administrador.');
     } finally {

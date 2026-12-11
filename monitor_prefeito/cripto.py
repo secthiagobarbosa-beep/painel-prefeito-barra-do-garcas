@@ -21,7 +21,10 @@ from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from cryptography.hazmat.primitives.kdf.hkdf import HKDF
 from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
 
-VERSAO = 1
+VERSAO = 2
+PERFIS = ("completo", "tv")
+PERFIL_PADRAO = "completo"
+INFO_PERFIL = "monitor-prefeito:perfil:"
 KDF = "PBKDF2-SHA256"
 ITERACOES = 600_000
 ITERACOES_MINIMAS = 100_000
@@ -121,21 +124,34 @@ def gerar_chave() -> bytes:
     return secrets.token_bytes(TAM_CHAVE)
 
 
+def validar_perfil(perfil: str) -> str:
+    if perfil not in PERFIS:
+        raise ErroCripto(f"Perfil desconhecido: {perfil!r} (use {' ou '.join(PERFIS)}).")
+    return perfil
+
+
+def chave_do_perfil(chave: bytes, perfil: str) -> bytes:
+    """Chave da página de cada perfil, derivada da chave mestra (HKDF-SHA256). Quem tem só a chave
+    do perfil "tv" não consegue calcular a do "completo", nem a do banco, nem a mestra."""
+    info = (INFO_PERFIL + validar_perfil(perfil)).encode("ascii")
+    return HKDF(algorithm=hashes.SHA256(), length=32, salt=None, info=info).derive(chave)
+
+
 def criar_entrada(usuario: str, senha: str, chave: bytes, iteracoes: int = ITERACOES,
-                  ident: str = None) -> dict:
-    """Entrada de usuarios.json: a chave do painel cifrada com usuário+senha. O id é aleatório
-    (nenhum nome, nem hash de nome, fica no arquivo público); AAD = id."""
+                  ident: str = None, perfil: str = PERFIL_PADRAO) -> dict:
+    """Entrada de usuarios.json: a chave DO PERFIL (nunca a mestra) cifrada com usuário+senha.
+    O id é aleatório (nenhum nome, nem hash de nome, fica no arquivo público); AAD = id."""
     validar_senha(senha, usuario)
     ident = ident or novo_id()
     sal = secrets.token_bytes(TAM_SAL)
     iv = secrets.token_bytes(TAM_IV)
     envoltorio = derivar_chave_envoltorio(usuario, senha, sal, iteracoes)
-    cifrado = AESGCM(envoltorio).encrypt(iv, chave, ident.encode("ascii"))
-    return {"id": ident, "sal": b64(sal), "iv": b64(iv), "chave": b64(cifrado)}
+    cifrado = AESGCM(envoltorio).encrypt(iv, chave_do_perfil(chave, perfil), ident.encode("ascii"))
+    return {"id": ident, "perfil": perfil, "sal": b64(sal), "iv": b64(iv), "chave": b64(cifrado)}
 
 
 def abrir_entrada(entrada: dict, usuario: str, senha: str, iteracoes: int = ITERACOES) -> bytes:
-    """Devolve a chave do painel ou levanta ErroCripto (usuário ou senha incorretos)."""
+    """Devolve a chave do perfil da entrada ou levanta ErroCripto (usuário ou senha incorretos)."""
     try:
         envoltorio = derivar_chave_envoltorio(usuario, senha, de_b64(entrada["sal"]), iteracoes)
         return AESGCM(envoltorio).decrypt(de_b64(entrada["iv"]), de_b64(entrada["chave"]),
@@ -144,26 +160,31 @@ def abrir_entrada(entrada: dict, usuario: str, senha: str, iteracoes: int = ITER
         raise ErroCripto("Usuário ou senha incorretos.") from None
 
 
-def abrir_usuarios(usuarios: dict, usuario: str, senha: str) -> bytes:
-    """Como o navegador: tenta cada entrada até uma abrir."""
+def abrir_usuarios(usuarios: dict, usuario: str, senha: str):
+    """Como o navegador: tenta cada entrada até uma abrir. Devolve (perfil, chave do perfil)."""
     for entrada in usuarios["usuarios"]:
         try:
-            return abrir_entrada(entrada, usuario, senha, usuarios["iteracoes"])
+            return entrada["perfil"], abrir_entrada(entrada, usuario, senha, usuarios["iteracoes"])
         except ErroCripto:
             continue
     raise ErroCripto("Usuário ou senha incorretos.")
 
 
-def cifrar_painel(html: str, chave: bytes) -> str:
-    """base64(iv + texto cifrado + etiqueta GCM)."""
+def _aad_painel(perfil: str) -> bytes:
+    return AAD_PAINEL + b":" + validar_perfil(perfil).encode("ascii")
+
+
+def cifrar_painel(html: str, chave_perfil: bytes, perfil: str = PERFIL_PADRAO) -> str:
+    """base64(iv + texto cifrado + etiqueta GCM), com a chave DO PERFIL."""
     iv = secrets.token_bytes(TAM_IV)
-    return b64(iv + AESGCM(chave).encrypt(iv, html.encode("utf-8"), AAD_PAINEL))
+    return b64(iv + AESGCM(chave_perfil).encrypt(iv, html.encode("utf-8"), _aad_painel(perfil)))
 
 
-def decifrar_painel(carga: str, chave: bytes) -> str:
+def decifrar_painel(carga: str, chave_perfil: bytes, perfil: str = PERFIL_PADRAO) -> str:
     bruto = de_b64(carga)
     try:
-        return AESGCM(chave).decrypt(bruto[:TAM_IV], bruto[TAM_IV:], AAD_PAINEL).decode("utf-8")
+        return AESGCM(chave_perfil).decrypt(bruto[:TAM_IV], bruto[TAM_IV:],
+                                            _aad_painel(perfil)).decode("utf-8")
     except InvalidTag:
         raise ErroCripto("Chave do painel incorreta.") from None
 
@@ -233,6 +254,9 @@ def usuarios_vazio() -> dict:
 
 def validar_usuarios(dados) -> dict:
     """Confere o esquema de usuarios.json; devolve o próprio dicionário."""
+    if isinstance(dados, dict) and dados.get("versao") == 1:
+        raise ErroCripto("usuarios.json está no formato antigo (versão 1, sem perfis). Apague os "
+                         "usuários (use 'trocar-chave' ou esvazie o arquivo) e crie-os de novo.")
     if not isinstance(dados, dict) or dados.get("versao") != VERSAO or dados.get("kdf") != KDF:
         raise ErroCripto("usuarios.json em formato desconhecido.")
     if not isinstance(dados.get("iteracoes"), int) or dados["iteracoes"] < ITERACOES_MINIMAS:
@@ -242,7 +266,8 @@ def validar_usuarios(dados) -> dict:
         raise ErroCripto("usuarios.json: lista de usuários inválida.")
     vistos = set()
     for entrada in lista:
-        if not isinstance(entrada, dict) or set(entrada) != {"id", "sal", "iv", "chave"}:
+        if not isinstance(entrada, dict) or set(entrada) != {"id", "perfil", "sal", "iv", "chave"} \
+                or entrada["perfil"] not in PERFIS:
             raise ErroCripto("usuarios.json: entrada de usuário inválida.")
         if entrada["id"] in vistos:
             raise ErroCripto("usuarios.json: usuário repetido.")

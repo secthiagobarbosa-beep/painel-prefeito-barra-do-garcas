@@ -15,6 +15,7 @@ echo   2 - Trocar a senha de um usuario
 echo   3 - Remover usuario
 echo   4 - Ver a lista de usuarios
 echo   5 - Primeira vez: criar a chave do painel
+echo   6 - Trocar o perfil de um usuario (Completo ou TV)
 echo   0 - Sair
 echo.
 set "OP="
@@ -26,6 +27,7 @@ if "%OP%"=="2" set "CMD=senha"
 if "%OP%"=="3" set "CMD=remover"
 if "%OP%"=="4" set "CMD=listar"
 if "%OP%"=="5" set "CMD=iniciar"
+if "%OP%"=="6" set "CMD=perfil"
 if not defined CMD goto :menu
 if "%CMD%"=="listar" goto :executar
 if "%CMD%"=="iniciar" goto :executar

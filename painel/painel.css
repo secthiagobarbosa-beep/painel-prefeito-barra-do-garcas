@@ -141,6 +141,8 @@ button:focus-visible, #tela:focus-visible {
   display: flex; flex-direction: column; align-items: flex-start; gap: .1rem; width: 100%; height: 100%; overflow: hidden; text-align: left;
   background: var(--card); border: 3px solid var(--borda); border-radius: .6rem; padding: .35rem .8rem .4rem; cursor: pointer;
 }
+.card.fixo { cursor: default; }
+.card.fixo:hover { border-color: var(--borda); background: var(--card); }
 .card:hover, .linha:hover { border-color: var(--marca); background: #F5F9FE; }
 .card-nome { flex: none; height: 2.9rem; font-size: 1.15rem; font-weight: 700; line-height: 1.2; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 .card-nome.longo { font-size: .92rem; line-height: 1.1; -webkit-line-clamp: 3; }

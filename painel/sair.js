@@ -1,7 +1,7 @@
 (function () {
   'use strict';
   /* Botão "Sair": só aparece no painel protegido por senha (data-sair="sim"). */
-  var CHAVE_ACESSO = 'monitor-prefeito.chave.v1';
+  var CHAVE_ACESSO = 'monitor-prefeito.chave.v2';
   var botao = document.getElementById('btn-sair');
   if (!botao) return;
   botao.addEventListener('click', function () {
