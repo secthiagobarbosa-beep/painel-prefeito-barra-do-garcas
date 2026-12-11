@@ -2,7 +2,6 @@
   'use strict';
   var P = window.P;
   var RECARGA_MS = 5 * 60 * 1000;
-  var AVISO_ANTES_MS = 5000;
   var VELHO_MS = 24 * 3600 * 1000;
 
   function $(id) { return document.getElementById(id); }
@@ -63,9 +62,5 @@
     setInterval(P.atualizarTopo, 1000);
   };
 
-  /* o servidor reescreve o arquivo; a página só precisa recarregar */
-  P.agendarRecarga = function () {
-    setTimeout(function () { $('topo-recarga').hidden = false; }, RECARGA_MS - AVISO_ANTES_MS);
-    setTimeout(function () { P.salvar(); location.reload(); }, RECARGA_MS);
-  };
+  P.recargaMs = RECARGA_MS;
 })();

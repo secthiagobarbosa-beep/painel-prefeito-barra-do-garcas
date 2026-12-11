@@ -15,10 +15,12 @@
   var ORDEM_NIVEL = { info: 1, atencao: 2, critico: 3 };
 
   /* ---------- dados ---------- */
-  P.carregar = function () {
+  P.carregar = function (texto) {
     var d = null;
+    if (typeof texto !== 'string') texto = document.getElementById('dados').textContent;
+    P.dadosTexto = texto;
     try {
-      d = JSON.parse(document.getElementById('dados').textContent);
+      d = JSON.parse(texto);
     } catch (e) {
       d = null;
     }

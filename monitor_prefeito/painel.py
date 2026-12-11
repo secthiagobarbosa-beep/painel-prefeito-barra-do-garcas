@@ -1,5 +1,6 @@
 """Geração do 'Painel do Prefeito.html': um único arquivo autocontido (HTML + CSS + JS + dados)."""
 import base64
+import hashlib
 import html as html_lib
 import json
 import os
@@ -19,6 +20,7 @@ MARCADOR_META = "<!--__META_PUBLICO__-->"
 MARCADOR_LOGO = "__LOGO_TOPO__"
 MARCADOR_SAIR = "__SAIR__"
 MARCADOR_PERFIL = "__PERFIL__"
+MARCADOR_VERSAO = "__VERSAO_APP__"
 CAMPOS_DETALHE = ("meses", "maiores_credores", "acoes")  # detalhe por secretaria (só no perfil completo)
 MARCADOR_USUARIOS = "/*__USUARIOS__*/"
 MARCADOR_CIFRADO = "__PAINEL_CIFRADO__"
@@ -143,8 +145,12 @@ def montar_html(template: str, dados: dict, pasta_painel: Path, noindex: bool = 
     `protegido` mostra o botão "Sair" (só faz sentido dentro da página com senha)."""
     if MARCADOR not in template:
         raise ErroPainel(f"o modelo do painel não contém o marcador {MARCADOR}")
-    html = template.replace(MARCADOR, serializar_dados(dados_do_perfil(dados, perfil)), 1)
+    texto_dados = serializar_dados(dados_do_perfil(dados, perfil))
+    html = template.replace(MARCADOR, texto_dados, 1)
     html = _inline_js(_inline_css(html, Path(pasta_painel)), Path(pasta_painel))
+    # versão do programa (modelo + JS + CSS + logo), sem os dados: o painel aberto a compara com a nova
+    html = html.replace(MARCADOR_VERSAO, "sha256-" + hashlib.sha256(
+        html.replace(texto_dados, "", 1).encode("utf-8")).hexdigest()[:16])
     html = html.replace(MARCADOR_META, metas_publicas(url_publica))
     html = html.replace(MARCADOR_LOGO, _logo_data_uri(Path(pasta_painel)))
     html = html.replace(MARCADOR_SAIR, "sim" if protegido else "nao").replace(MARCADOR_PERFIL, perfil)

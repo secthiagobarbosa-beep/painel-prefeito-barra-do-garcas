@@ -145,6 +145,38 @@ class TestCripto(unittest.TestCase):
         self.assertEqual(cripto.ITERACOES, 600000)
 
 
+class TestVersaoDoPrograma(unittest.TestCase):
+    MODELO = ('<html><head><meta name="versao-app" content="__VERSAO_APP__"></head><body>'
+              '<script id="dados" type="application/json">/*__DADOS__*/</script>'
+              '<script src="a.js"></script></body></html>')
+
+    def _gera(self, js, dados):
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "a.js").write_text(js, encoding="utf-8")
+            html = painel.montar_html(self.MODELO, dados, Path(d))
+        return html.split('name="versao-app" content="')[1].split('"')[0]
+
+    def test_versao_muda_com_o_js_mas_nao_com_os_dados(self):
+        v1 = self._gera("var a=1;", {"x": 1})
+        self.assertRegex(v1, r"^sha256-[0-9a-f]{16}$")
+        self.assertEqual(v1, self._gera("var a=1;", {"x": 2, "y": [1, 2, 3]}))
+        self.assertNotEqual(v1, self._gera("var a=2;", {"x": 1}))
+
+    def test_painel_real_tem_a_meta_e_o_modulo_de_atualizacao(self):
+        modelo = (RAIZ / "painel" / "template.html").read_text(encoding="utf-8")
+        html = painel.montar_html(modelo, {"totais": {}, "secretarias": []}, RAIZ / "painel")
+        self.assertRegex(html, r'<meta name="versao-app" content="sha256-[0-9a-f]{16}">')
+        self.assertNotIn("__VERSAO_APP__", html)
+        self.assertIn("P.atualizarAgora", html)
+        self.assertNotIn("location.reload();\n  };\n  P.agendarRecarga", html)
+
+    @unittest.skipUnless(shutil.which("node"), "node não encontrado")
+    def test_js_sem_erro_de_sintaxe(self):
+        for js in sorted((RAIZ / "painel").glob("*.js")):
+            r = subprocess.run(["node", "--check", str(js)], capture_output=True, timeout=30)
+            self.assertEqual(r.returncode, 0, f"{js.name}: {r.stderr.decode('utf-8', 'replace')}")
+
+
 class TestBancoCifrado(unittest.TestCase):
     def setUp(self):
         self.chave = cripto.gerar_chave()
