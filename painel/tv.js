@@ -1,8 +1,8 @@
 (function () {
   'use strict';
   var P = window.P;
-  var SEGUNDOS = 40;
-  var SEG_PAGINA = 40;
+  var SEGUNDOS = 20;
+  var SEG_PAGINA = 20;
   var RETOMADA_MS = 180000;
 
   var rodando = false;
