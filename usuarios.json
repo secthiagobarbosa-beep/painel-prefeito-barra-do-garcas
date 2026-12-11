@@ -1,0 +1,6 @@
+{
+ "versao": 1,
+ "kdf": "PBKDF2-SHA256",
+ "iteracoes": 600000,
+ "usuarios": []
+}

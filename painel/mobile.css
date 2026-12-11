@@ -9,6 +9,7 @@ body.movel .logo-topo { height: 36px; max-width: 100%; }
 body.movel .topo-info { white-space: normal; flex: 1 1 auto; justify-content: flex-end; min-width: 0; }
 body.movel .topo-hora { font-size: .75rem; text-align: right; }
 body.movel .topo-ano { margin-right: .4rem; }
+body.movel .btn-sair { min-height: 40px; font-size: .9rem; padding: 0 .7rem; margin-left: .3rem; }
 body.movel .aviso { font-size: .95rem; padding: .4rem .75rem; }
 
 /* ---------- área rolável ---------- */

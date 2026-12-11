@@ -9,6 +9,7 @@ import time
 from datetime import datetime
 from pathlib import Path
 
+from . import cripto
 from .dados_painel import build_dados
 
 META_NOINDEX = '<meta name="robots" content="noindex, nofollow">'
@@ -16,6 +17,10 @@ MARCADOR = "/*__DADOS__*/"
 NOME_SAIDA = "Painel do Prefeito.html"
 MARCADOR_META = "<!--__META_PUBLICO__-->"
 MARCADOR_LOGO = "__LOGO_TOPO__"
+MARCADOR_SAIR = "__SAIR__"
+MARCADOR_USUARIOS = "/*__USUARIOS__*/"
+MARCADOR_CIFRADO = "__PAINEL_CIFRADO__"
+MODELO_LOGIN = "login.html"
 ARQUIVO_LOGO = "img/logo_topo_recortado.webp"
 TITULO = "Monitor Prefeito - Barra do Garças"
 DESCRICAO = "Execução do orçamento da Prefeitura de Barra do Garças em tempo real."
@@ -120,14 +125,31 @@ def _logo_data_uri(pasta: Path) -> str:
 
 
 def montar_html(template: str, dados: dict, pasta_painel: Path, noindex: bool = False,
-                url_publica=None) -> str:
-    """Troca o marcador pelos dados e embute CSS/JS/logo locais referenciados pelo modelo."""
+                url_publica=None, protegido: bool = False) -> str:
+    """Troca o marcador pelos dados e embute CSS/JS/logo locais referenciados pelo modelo.
+    `protegido` mostra o botão "Sair" (só faz sentido dentro da página com senha)."""
     if MARCADOR not in template:
         raise ErroPainel(f"o modelo do painel não contém o marcador {MARCADOR}")
     html = template.replace(MARCADOR, serializar_dados(dados), 1)
     html = _inline_js(_inline_css(html, Path(pasta_painel)), Path(pasta_painel))
     html = html.replace(MARCADOR_META, metas_publicas(url_publica))
     html = html.replace(MARCADOR_LOGO, _logo_data_uri(Path(pasta_painel)))
+    html = html.replace(MARCADOR_SAIR, "sim" if protegido else "nao")
+    return _inserir_noindex(html) if noindex else html
+
+
+def montar_login(modelo: str, usuarios: dict, html_app: str, chave: bytes, pasta_painel: Path,
+                 noindex: bool = False, url_publica=None) -> str:
+    """Página de entrada (login) com o painel cifrado e a lista de usuários embutidos."""
+    for marcador in (MARCADOR_USUARIOS, MARCADOR_CIFRADO):
+        if marcador not in modelo:
+            raise ErroPainel(f"o modelo de login não contém o marcador {marcador}")
+    pasta = Path(pasta_painel)
+    html = _inline_js(_inline_css(modelo, pasta), pasta)
+    html = html.replace(MARCADOR_META, metas_publicas(url_publica))
+    html = html.replace(MARCADOR_LOGO, _logo_data_uri(pasta))
+    html = html.replace(MARCADOR_USUARIOS, serializar_dados(usuarios), 1)
+    html = html.replace(MARCADOR_CIFRADO, cripto.cifrar_painel(html_app, chave), 1)
     return _inserir_noindex(html) if noindex else html
 
 
@@ -168,17 +190,30 @@ def _url_publica(raiz: Path):
 
 
 def gerar_painel(conexao, exercicio: int, raiz: Path, agora: datetime = None,
-                 noindex: bool = False) -> Path:
-    """Gera <raiz>/Painel do Prefeito.html e <raiz>/dados/dados_painel.json."""
+                 noindex: bool = False, protegido: bool = False, saida: Path = None) -> Path:
+    """Gera <raiz>/Painel do Prefeito.html (ou `saida`) e <raiz>/dados/dados_painel.json.
+    Com `protegido`, o arquivo é a página de login com o painel cifrado; exige a chave do painel
+    e ao menos um usuário, senão levanta ErroPainel (nunca publica sem proteção por engano)."""
     raiz = Path(raiz)
     modelo = raiz / "painel" / "template.html"
     if not modelo.is_file():
         raise ErroPainel(f"modelo do painel não encontrado: {modelo}")
+    chave = usuarios = None
+    if protegido:
+        try:
+            chave = cripto.carregar_chave(raiz)
+            usuarios = cripto.carregar_usuarios(raiz, exigir_algum=True)
+        except cripto.ErroCripto as erro:
+            raise ErroPainel(f"painel protegido não gerado: {erro}") from None
     dados = build_dados(conexao, exercicio, agora)
-    html = montar_html(modelo.read_text(encoding="utf-8"), dados, raiz / "painel", noindex,
-                       _url_publica(raiz))
+    url = _url_publica(raiz)
+    html = montar_html(modelo.read_text(encoding="utf-8"), dados, raiz / "painel", noindex, url,
+                       protegido=protegido)
+    if protegido:
+        html = montar_login((raiz / "painel" / MODELO_LOGIN).read_text(encoding="utf-8"), usuarios,
+                            html, chave, raiz / "painel", noindex, url)
     escrever_atomico(raiz / "dados" / "dados_painel.json",
                      json.dumps(dados, ensure_ascii=False, indent=1))
-    destino = raiz / NOME_SAIDA
+    destino = Path(saida) if saida else raiz / NOME_SAIDA
     escrever_atomico(destino, html)
     return destino

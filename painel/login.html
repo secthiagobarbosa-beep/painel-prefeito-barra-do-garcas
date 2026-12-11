@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B2F57">
+<meta name="color-scheme" content="light">
+<title>Monitor Prefeito - Barra do Garças</title>
+<!--__META_PUBLICO__-->
+<link rel="stylesheet" href="login.css">
+</head>
+<body>
+<header class="topo">
+  <h1 class="topo-marca"><img class="logo-topo" src="__LOGO_TOPO__" alt="Prefeitura Barra do Garças – Painel Prefeito"></h1>
+</header>
+<main class="centro">
+  <p class="abrindo" id="abrindo" hidden role="status">Abrindo o painel…</p>
+  <form class="cartao" id="form" autocomplete="on" hidden>
+    <h2>Entrar no painel</h2>
+    <label for="usuario">Usuário</label>
+    <input id="usuario" name="username" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required>
+    <label for="senha">Senha</label>
+    <input id="senha" name="password" type="password" autocomplete="current-password" required>
+    <label class="opcao"><input id="ver-senha" type="checkbox"> Mostrar a senha</label>
+    <label class="opcao"><input id="manter" type="checkbox" checked> Manter conectado neste aparelho</label>
+    <p class="nota">Neste aparelho o painel continua liberado até alguém tocar em "Sair" no alto da tela. Em aparelho de outras pessoas, desmarque a caixa acima.</p>
+    <p class="erro" id="erro" role="alert" hidden></p>
+    <button type="submit" id="entrar">Entrar</button>
+  </form>
+  <p class="erro" id="sem-js">Para abrir o painel é preciso ativar o JavaScript no navegador.</p>
+</main>
+<script id="usuarios" type="application/json">/*__USUARIOS__*/</script>
+<script id="cifrado" type="text/plain">__PAINEL_CIFRADO__</script>
+<script src="login.js"></script>
+</body>
+</html>

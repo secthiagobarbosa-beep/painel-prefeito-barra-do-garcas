@@ -49,13 +49,27 @@ jobs:
       - name: Dependências
         run: pip install -r requirements.txt
 
+      - name: Conferir a chave do painel
+        if: github.event_name != 'workflow_dispatch' || inputs.modo != 'teste_acesso'
+        env:
+          CHAVE_PAINEL: ${{ secrets.CHAVE_PAINEL }}
+        run: |
+          if [ -z "$CHAVE_PAINEL" ]; then
+            echo "::error::O segredo CHAVE_PAINEL não está cadastrado. Cadastre em Settings > Secrets and variables > Actions (veja o README). Nada foi publicado nem alterado."
+            exit 1
+          fi
+
       - name: Definir modo
         id: modo
+        env:
+          EVENTO: ${{ github.event_name }}
+          CRON: ${{ github.event.schedule }}
+          ENTRADA: ${{ inputs.modo }}
         run: |
           modo=$(python modo_do_evento.py \
-            --evento "${{ github.event_name }}" \
-            --cron "${{ github.event.schedule }}" \
-            --entrada "${{ inputs.modo }}")
+            --evento "$EVENTO" \
+            --cron "$CRON" \
+            --entrada "$ENTRADA")
           echo "modo=$modo" >> "$GITHUB_OUTPUT"
           echo "Modo: $modo"
 
@@ -66,6 +80,9 @@ jobs:
       - name: Restaurar banco (branch dados)
         id: restaurar
         if: steps.modo.outputs.modo != 'teste_acesso'
+        env:
+          CHAVE_PAINEL: ${{ secrets.CHAVE_PAINEL }}
+          CHAVE_PAINEL_ANTERIOR: ${{ secrets.CHAVE_PAINEL_ANTERIOR }}
         run: |
           mkdir -p dados
           # 0 = existe, 2 = não existe, outro = erro (rede/credencial): falha sem esconder o erro.
@@ -82,7 +99,12 @@ jobs:
           fi
           cut -f1 "$RUNNER_TEMP/ls.txt" > "$RUNNER_TEMP/dados.sha"
           git fetch --depth=1 origin +refs/heads/dados:refs/remotes/origin/dados
-          git show origin/dados:monitor.db > dados/monitor.db
+          if ! git cat-file -e origin/dados:monitor.db.enc 2>/dev/null; then
+            echo "::error::A branch dados não tem monitor.db.enc (banco cifrado). Rode publicar_dados_iniciais.ps1 -Forcar no computador do administrador (veja o README). Nada foi alterado."
+            exit 1
+          fi
+          git show origin/dados:monitor.db.enc > "$RUNNER_TEMP/monitor.db.enc"
+          python cripto_banco.py decifrar "$RUNNER_TEMP/monitor.db.enc" dados/monitor.db
           python verificar_db.py dados/monitor.db
           sha256sum dados/monitor.db | cut -d' ' -f1 > "$RUNNER_TEMP/db.sha"
           echo "Banco restaurado de origin/dados ($(cat "$RUNNER_TEMP/dados.sha"))"
@@ -90,10 +112,12 @@ jobs:
       - name: Coletar
         id: coleta
         if: steps.modo.outputs.modo != 'teste_acesso'
+        env:
+          MODO: ${{ steps.modo.outputs.modo }}
         timeout-minutes: ${{ steps.modo.outputs.modo == 'completo' && 60 || 20 }}
         run: |
           set +e
-          python coletar.py --${{ steps.modo.outputs.modo }} --noindex
+          python coletar.py --"$MODO" --noindex
           codigo=$?
           echo "codigo=$codigo" >> "$GITHUB_OUTPUT"
           echo "Código de saída do coletor: $codigo"
@@ -102,20 +126,36 @@ jobs:
       - name: Gerar painel e dados_painel.json
         id: painel
         if: always() && steps.restaurar.outcome == 'success'
+        env:
+          CHAVE_PAINEL: ${{ secrets.CHAVE_PAINEL }}
         run: |
-          if python verificar_db.py dados/monitor.db; then
+          login=$(python -c "import json; print(str(json.load(open('config.json', encoding='utf-8')).get('login', False)).lower())")
+          if [ "$login" = "true" ]; then
+            # Com login ligado, o painel sem senha criado pela coleta nunca pode ser publicado.
+            rm -f "Painel do Prefeito.html"
+            if [ -z "$CHAVE_PAINEL" ]; then
+              echo "::error::O login está ligado (config.json) mas o segredo CHAVE_PAINEL está vazio. Nada foi publicado; o painel anterior continua no ar."
+              exit 1
+            fi
+            python verificar_db.py dados/monitor.db
+            python gerar_painel.py --noindex --protegido
+          elif python verificar_db.py dados/monitor.db; then
             python gerar_painel.py --noindex || echo "::warning::Falha ao regenerar o painel."
           fi
 
       - name: Salvar banco (branch dados)
         if: always() && steps.restaurar.outcome == 'success'
+        env:
+          CHAVE_PAINEL: ${{ secrets.CHAVE_PAINEL }}
+          CHAVE_PAINEL_ANTERIOR: ${{ secrets.CHAVE_PAINEL_ANTERIOR }}
         run: |
           if ! python verificar_db.py dados/monitor.db; then
             echo "::warning::Banco inválido; nada foi salvo."
             exit 0
           fi
           novo=$(sha256sum dados/monitor.db | cut -d' ' -f1)
-          if [ "$novo" = "$(cat "$RUNNER_TEMP/db.sha")" ]; then
+          # Salva mesmo sem mudança quando a chave foi trocada (CHAVE_PAINEL_ANTERIOR definido).
+          if [ "$novo" = "$(cat "$RUNNER_TEMP/db.sha")" ] && [ -z "$CHAVE_PAINEL_ANTERIOR" ]; then
             echo "Banco sem alterações; nada a salvar."
             exit 0
           fi
@@ -125,8 +165,8 @@ jobs:
           git checkout -q --orphan dados
           git rm -rq -f .
           git clean -fdxq
-          cp "$GITHUB_WORKSPACE/dados/monitor.db" .
-          [ -f "$GITHUB_WORKSPACE/dados/dados_painel.json" ] && cp "$GITHUB_WORKSPACE/dados/dados_painel.json" .
+          # Só o banco CIFRADO vai para a branch pública (nunca o texto puro nem o JSON).
+          python "$GITHUB_WORKSPACE/cripto_banco.py" cifrar "$GITHUB_WORKSPACE/dados/monitor.db" monitor.db.enc
           git add -A
           git -c user.name="github-actions[bot]" \
               -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \

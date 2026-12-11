@@ -19,8 +19,7 @@ repositório e anote o endereço em `config.json`, chave `url_publica`).
   completa diária às 05:30. Também dá para disparar à mão em *Actions > Coleta e publicação do
   painel > Run workflow*, escolhendo `rapido`, `completo` ou `teste_acesso` (só confere se o
   portal aceita acessos dos servidores do GitHub).
-- **O banco não fica no `main`.** Ele vive na branch `dados` (commit único, sem histórico) (só `monitor.db` e
-  `dados_painel.json`), com um único commit que é recriado e enviado com *force push* a cada
+- **O banco não fica no `main`.** Ele vive na branch `dados` (commit único, sem histórico) (só `monitor.db.enc`, o banco **cifrado**), com um único commit que é recriado e enviado com *force push* a cada
   execução em que o banco mudou. Assim o histórico não cresce.
 - **Primeira vez (carga inicial):** crie o repositório no GitHub, adicione o remoto
   (`git remote add origin https://github.com/<usuario>/<repo>.git`), envie o `main` e rode
@@ -35,6 +34,60 @@ repositório e anote o endereço em `config.json`, chave `url_publica`).
   agendamentos pararem, basta reativar em *Actions* ou fazer qualquer commit.
 - Os horários agendados do GitHub podem atrasar alguns minutos.
 
+## Login com usuário e senha e banco cifrado
+
+O GitHub Pages é estático; por isso a proteção é **criptografia de verdade feita no navegador**.
+Uma chave aleatória de 256 bits (a *chave do painel*) cifra o painel inteiro (AES-256-GCM). Cada
+usuário tem uma cópia dessa chave cifrada com a senha dele (PBKDF2-SHA256, 600 mil iterações),
+guardada em `usuarios.json` (público; sem nomes de usuário, só códigos aleatórios, e sem senhas). Sem usuário e senha o
+arquivo publicado é só texto cifrado.
+
+**Primeira vez**
+1. Dê dois cliques em `Gerenciar usuários.bat` e escolha **5** (cria `segredo\chave_painel.txt`).
+   A pasta `segredo` nunca vai ao GitHub: guarde uma cópia dela em lugar seguro.
+2. No GitHub: *Settings > Secrets and variables > Actions > New repository secret*, nome
+   `CHAVE_PAINEL`, valor = o texto do arquivo `segredo\chave_painel.txt`.
+3. Rode `publicar_dados_iniciais.ps1 -Forcar` neste computador para a branch `dados` passar a
+   guardar só `monitor.db.enc` (o workflow **não** aceita mais o banco sem cifra: falha e avisa).
+4. Crie os usuários (opção **1**: nome com 3 a 32 letras, números, ponto, hífen ou sublinhado; senha digitada duas vezes, **mínimo 12 caracteres**, sem sequências, repetições, palavras comuns, nome da prefeitura ou o próprio nome do usuário). O nome
+   não diferencia maiúsculas de minúsculas. Entregue a senha pessoalmente.
+5. Em `config.json` troque `"login": false` por `"login": true`, faça commit e publique. Com
+   `login` ligado e sem `CHAVE_PAINEL` o workflow **falha antes de publicar** (o painel anterior
+   continua no ar).
+
+**Dia a dia:** `Gerenciar usuários.bat` (1 adicionar, 2 trocar senha, 3 remover, 4 listar). Depois
+de qualquer mudança o programa avisa "Agora peça para publicar": só `usuarios.json` muda, e ele
+precisa ser enviado ao GitHub (commit e push) para valer. Equivale a `python usuarios.py ...`.
+
+**Aparelho da TV:** a caixa "Manter conectado neste aparelho" vem marcada; a chave fica guardada no
+navegador e a recarga automática a cada 5 minutos (e o reinício do computador) não pedem senha de
+novo. O botão **Sair** (canto superior direito) apaga essa chave do aparelho.
+
+**Aparelhos conectados:** com "Manter conectado" (marcado de propósito, por causa da TV) o aparelho
+fica liberado até alguém tocar em "Sair" ou a chave ser trocada (`trocar-chave`). Remover um
+usuário **não desconecta** aparelhos em que ele já entrou.
+
+**Quando alguém sai da equipe:** remover o usuário não tira o acesso de quem já abriu o painel
+num aparelho (a chave dele continua válida). Use `python usuarios.py trocar-chave`: gera chave
+nova e apaga todos os usuários (recrie os que ficam). Depois: atualize o segredo `CHAVE_PAINEL`
+e cadastre `CHAVE_PAINEL_ANTERIOR` com a chave antiga (guardada em
+`segredo\chave_painel_anterior.txt`) para o workflow conseguir abrir o banco antigo e recifrá-lo;
+apague `CHAVE_PAINEL_ANTERIOR` depois da primeira execução bem-sucedida.
+
+**Limites:** não há como limitar tentativas de senha no navegador; por isso as 600 mil iterações e
+a senha mínima de 12 caracteres. Use senhas longas e não repetidas.
+
+**Banco cifrado na branch `dados`:** a branch pública guarda só `monitor.db.enc` (AES-256-GCM, chave
+derivada da chave do painel por HKDF, diferente da chave da página). O workflow decifra antes da
+coleta e cifra antes de salvar; arquivo adulterado ou chave errada **interrompe** a execução (nada
+é sobrescrito). Sem `CHAVE_PAINEL`, ou sem `monitor.db.enc` na branch, o workflow falha antes de mexer na branch. Se a chave vazar (ou se suspeitar disso), considere expostos todos os
+snapshots cifrados antigos que estiveram na história pública da branch `dados`: trocar a chave
+protege só o que for publicado depois. Nota: os commits antigos com o banco em texto puro deixam de ser
+alcançáveis depois do *force push*, mas podem continuar nos caches do GitHub até a coleta de lixo
+dele; para apagar na hora só pelo suporte do GitHub. Localmente `dados\monitor.db` continua em
+texto puro (ignorado pelo git). Para cifrar/decifrar à mão:
+`python cripto_banco.py cifrar|decifrar ENTRADA SAIDA`.
+
 ## O que tem na pasta
 
 | Arquivo / pasta | Para que serve |
@@ -46,7 +99,10 @@ repositório e anote o endereço em `config.json`, chave `url_publica`).
 | `testar_acesso.py`, `modo_do_evento.py`, `verificar_db.py` | Auxiliares do workflow. |
 | `executar_coleta.bat` | Faz uma coleta agora (`--rapido` ou `--completo`). |
 | `registrar_tarefa.ps1` / `remover_tarefa.ps1` | Agendam / removem as coletas automáticas no Windows. |
-| `gerar_painel.py` | Refaz o HTML a partir do banco, sem coletar. |
+| `gerar_painel.py` | Refaz o HTML a partir do banco, sem coletar (`--protegido` cifra com login). |
+| `usuarios.py`, `Gerenciar usuários.bat` | Criam e removem usuários do painel (veja Login). |
+| `cripto_banco.py` | Cifra/decifra o banco da branch `dados`. |
+| `usuarios.json` | Usuários cifrados (público; sem nomes nem senhas). Os nomes ficam só em `segredo\usuarios_nomes.json`. |
 | `dados\monitor.db` | Banco de dados (SQLite) local (ignorado pelo git; na nuvem fica na branch `dados`). |
 | `dados\dados_painel.json` | Os mesmos dados do painel em JSON (para conferência). |
 | `logs\coletor.log` | Histórico de execuções e erros. |

@@ -1,4 +1,4 @@
-﻿# Cria UMA VEZ a branch 'dados' (commit unico, sem pai) no GitHub com o banco local.
+﻿# Cria UMA VEZ a branch 'dados' (commit unico, sem pai) no GitHub com o banco local CIFRADO (monitor.db.enc).
 # Pre-requisito: o repositorio existe no GitHub e este projeto tem o remoto 'origin':
 #   git remote add origin https://github.com/<usuario>/<repo>.git
 # Uso:    powershell -ExecutionPolicy Bypass -File publicar_dados_iniciais.ps1
@@ -8,7 +8,6 @@ param([switch]$Forcar)
 $ErrorActionPreference = 'Stop'
 $pasta = Split-Path -Parent $MyInvocation.MyCommand.Path
 $banco = Join-Path $pasta 'dados\monitor.db'
-$json = Join-Path $pasta 'dados\dados_painel.json'
 
 function Invoke-Git {
     # Funcao simples: $args repassa tudo ao git (ex.: -A) sem o PowerShell interpretar.
@@ -46,8 +45,9 @@ try {
     Set-Location $tmp
     Invoke-Git rm -rq -f . | Out-Null
     Invoke-Git clean -fdxq | Out-Null
-    Copy-Item $banco .
-    if (Test-Path $json) { Copy-Item $json . }
+    # Na branch publica vai SO o banco cifrado (chave em segredo\chave_painel.txt ou CHAVE_PAINEL).
+    python (Join-Path $pasta 'cripto_banco.py') cifrar $banco (Join-Path $tmp 'monitor.db.enc')
+    if ($LASTEXITCODE -ne 0) { throw "Nao foi possivel cifrar o banco (rode 'Gerenciar usuarios.bat', opcao 5, se ainda nao ha chave)." }
     Invoke-Git add -A | Out-Null
     $arvore = (Invoke-Git write-tree | Select-Object -First 1).Trim()
     $sha = (Invoke-Git -c user.name='Monitor Prefeito' -c user.email='monitor-prefeito@users.noreply.github.com' commit-tree $arvore -m 'dados: carga inicial' | Select-Object -First 1).Trim()

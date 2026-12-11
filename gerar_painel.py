@@ -1,6 +1,6 @@
 """Regenera o 'Painel do Prefeito.html' a partir do banco (sem coletar nada).
 
-Uso: python gerar_painel.py [--exercicio 2026] [--noindex]
+Uso: python gerar_painel.py [--exercicio 2026] [--noindex] [--protegido] [--saida ARQUIVO]
 """
 import argparse
 import sys
@@ -16,11 +16,16 @@ def main(argv=None) -> int:
     analisador.add_argument("--exercicio", type=int, help="ano (padrão: ano atual)")
     analisador.add_argument("--noindex", action="store_true",
                             help="inclui <meta name=robots content=noindex> (publicação na web)")
+    analisador.add_argument("--protegido", action="store_true",
+                            help="cifra o painel com usuário e senha (exige a chave do painel e "
+                                 "ao menos um usuário em usuarios.json)")
+    analisador.add_argument("--saida", type=Path, help="arquivo de saída (padrão: Painel do Prefeito.html)")
     args = analisador.parse_args(argv)
     exercicio = args.exercicio or relogio.agora().year
     conexao = storage.abrir(RAIZ / "dados" / "monitor.db")
     try:
-        destino = painel.gerar_painel(conexao, exercicio, RAIZ, noindex=args.noindex)
+        destino = painel.gerar_painel(conexao, exercicio, RAIZ, noindex=args.noindex,
+                                    protegido=args.protegido, saida=args.saida)
     except painel.ErroPainel as erro:
         print(f"Erro: {erro}", file=sys.stderr)
         return 2
