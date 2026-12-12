@@ -14,7 +14,7 @@ Valores monetários: número em reais (float, 2 casas). Datas: ISO 8601 local
   "dados_do_portal_em": "2026-12-10T13:03:00",
   "exercicio": 2026,
   "mes_atual": 12,
-  "status": { "ok": true, "mensagem": "" },
+  "status": { "ok": true, "mensagem": "", "meses_pendentes": [], "info": "" },
 
   "totais": {
     "empenhado": 0.0, "liquidado": 0.0, "pago": 0.0,
@@ -23,7 +23,7 @@ Valores monetários: número em reais (float, 2 casas). Datas: ISO 8601 local
     "qdd_posicao": "dezembro/2026"
   },
 
-  "hoje": { "empenhado": 0.0, "liquidado": 0.0, "pago": 0.0, "n_movimentos": 0 },
+  "hoje": { "data": "2026-12-10", "empenhado": 0.0, "liquidado": 0.0, "pago": 0.0, "n_movimentos": 0 },
 
   "meses": [ { "mes": 1, "empenhado": 0.0, "liquidado": 0.0, "pago": 0.0 } ],
 
@@ -49,6 +49,7 @@ Valores monetários: número em reais (float, 2 casas). Datas: ISO 8601 local
       "secretaria": "Saúde",
       "credor": "ENERGISA MATO GROSSO",
       "tipo": "pagamento",
+      "estagio": "pagamento",
       "valor": 0.0,
       "mes": 12
     }
@@ -66,6 +67,10 @@ Regras:
   Derivadas da diferença entre coletas consecutivas do mesmo mês (delta > 0 de empenhado → empenho,
   liquidado → liquidacao, pago → pagamento; delta < 0 → anulacao com valor positivo).
   A primeira coleta de um mês é linha de base e não gera movimentação.
+- `estagio`: empenho, liquidacao ou pagamento, inclusive nas anulações.
+- `status.meses_pendentes`: meses sem conferência bem-sucedida ou cuja última tentativa falhou.
+- `status.info`: mensagem informativa independente das pendências, vazia por padrão.
+- `hoje.data`: data de referência do resumo (AAAA-MM-DD).
 - `hoje`: soma das movimentações cujo `quando` é a data de hoje.
 - `alertas`: `nivel` ∈ `info | atencao | critico`. Ex.: dotação usada ≥ 90% → atencao, ≥ 98% → critico; coleta com falha → status.
 - `nome_curto`: sem "SECRETARIA MUNICIPAL DE/DA/DO", capitalizado ("Educação, Esporte e Lazer"); fundos e órgãos sem "SECRETARIA" ficam com o nome capitalizado.

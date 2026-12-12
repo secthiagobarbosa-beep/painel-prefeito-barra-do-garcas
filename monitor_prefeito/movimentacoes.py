@@ -16,19 +16,19 @@ def _codigo(orgao: str) -> str:
 def movimentacoes_do_par(mes: int, anteriores, novas, quando: str) -> list:
     """Compara dois conjuntos de linhas do mesmo mês. delta > 0 em empenhado/liquidado/pago
     vira empenho/liquidacao/pagamento; delta < 0 vira anulacao (valor positivo).
-    Valores são somados por (órgão, credor, tipo). `quando` = ISO do snapshot mais novo."""
+    Valores são somados por (órgão, credor, tipo, estágio). `quando` = ISO do snapshot mais novo."""
     acumulado = OrderedDict()
     for mudanca in diff.comparar(mes, anteriores, novas):
         for tipo, delta in zip(TIPOS_POR_CAMPO, mudanca.deltas):
             if abs(delta) <= TOLERANCIA:
                 continue
             tipo_final = tipo if delta > 0 else "anulacao"
-            chave = (mudanca.orgao, mudanca.credor, tipo_final)
+            chave = (mudanca.orgao, mudanca.credor, tipo_final, tipo)
             acumulado[chave] = acumulado.get(chave, 0.0) + abs(delta)
     return [{"quando": quando, "secretaria_codigo": _codigo(orgao),
              "secretaria": nome_curto(limpar_nome(orgao)), "credor": credor, "tipo": tipo,
-             "valor": round(valor, 2), "mes": mes}
-            for (orgao, credor, tipo), valor in acumulado.items()]
+             "estagio": estagio, "valor": round(valor, 2), "mes": mes}
+            for (orgao, credor, tipo, estagio), valor in acumulado.items()]
 
 
 def somar_por_tipo(movimentos) -> dict:

@@ -129,6 +129,30 @@
   P.diaMes = function (d) { return dois(d.getDate()) + '/' + dois(d.getMonth() + 1); };
   P.chaveDia = function (d) { return d.getFullYear() + '-' + dois(d.getMonth() + 1) + '-' + dois(d.getDate()); };
 
+  /* dia de hoje em Brasília (AAAA-MM-DD), mesmo que o aparelho esteja em outro fuso */
+  P.diaBrasilia = function (d) {
+    try {
+      var f = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit' });
+      var t = f.format(d);
+      if (/^\d{4}-\d{2}-\d{2}$/.test(t)) return t;
+    } catch (e) { /* cai no cálculo abaixo */ }
+    var b = new Date(d.getTime() - 3 * 3600 * 1000);
+    return b.getUTCFullYear() + '-' + dois(b.getUTCMonth() + 1) + '-' + dois(b.getUTCDate());
+  };
+
+  /* "hoje.data" dos dados é de outro dia que não o de hoje em Brasília? (dados antigos sem a data: não) */
+  P.hojeDefasado = function () {
+    var dt = P.D && P.D.hoje && P.D.hoje.data;
+    return !!dt && dt !== P.diaBrasilia(new Date());
+  };
+
+  /* "Hoje" ou, se os números são de outro dia, "Em 11/12" */
+  P.rotuloHoje = function () {
+    if (!P.hojeDefasado()) return 'Hoje';
+    var dt = P.D.hoje.data;
+    return 'Em ' + dt.slice(8, 10) + '/' + dt.slice(5, 7);
+  };
+
   /* ---------- texto ---------- */
   var MINUSCULAS = { de: 1, da: 1, do: 1, das: 1, dos: 1, e: 1, em: 1, a: 1, o: 1, para: 1, com: 1, na: 1, no: 1, nas: 1, nos: 1, ao: 1, aos: 1, por: 1 };
   var SIGLAS = { SUS: 1, PSF: 1, ESF: 1, FUNDEB: 1, IPTU: 1, ISS: 1, CRAS: 1, CREAS: 1, UBS: 1, UPA: 1, MDE: 1, PAB: 1,

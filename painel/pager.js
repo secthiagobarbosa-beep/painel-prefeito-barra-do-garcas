@@ -27,8 +27,8 @@
 
   function rodape(rotulo) {
     var info = h('span', { class: 'pag-info', 'aria-live': 'polite' });
-    var ant = h('button', { type: 'button', class: 'pag-btn', onclick: function () { P.mudarPagina(-1); } }, '◀ Anterior');
-    var prox = h('button', { type: 'button', class: 'pag-btn', onclick: function () { P.mudarPagina(1); } }, 'Próxima ▶');
+    var ant = h('button', { type: 'button', class: 'pag-btn', 'data-foco': 'ant', onclick: function () { P.mudarPagina(-1); } }, '◀ Anterior');
+    var prox = h('button', { type: 'button', class: 'pag-btn', 'data-foco': 'prox', onclick: function () { P.mudarPagina(1); } }, 'Próxima ▶');
     var nav = h('div', { class: 'pag-nav' }, [ant, info, prox]);
     return { el: h('div', { class: 'pag-rodape' }, [h('span', { class: 'pag-rotulo' }, rotulo || ''), nav]), nav: nav, info: info };
   }

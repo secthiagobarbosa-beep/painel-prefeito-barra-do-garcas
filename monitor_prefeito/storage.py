@@ -144,3 +144,27 @@ def snapshots_do_exercicio(conexao, exercicio: int) -> list:
     return conexao.execute(
         "SELECT * FROM coletas WHERE exercicio=? AND status=? ORDER BY id",
         (exercicio, STATUS_OK)).fetchall()
+
+
+def compactar(conexao, agora):
+    """Descarta histórico vencido em uma transação e recupera o espaço após o commit."""
+    inicio = conexao.total_changes
+    with conexao:
+        for prefixo in ("", "qdd_"):
+            tabela = prefixo + "coletas"
+            ultimos = f"SELECT MAX(id) FROM {tabela} WHERE status='ok' GROUP BY exercicio, mes"
+            if not prefixo:
+                conexao.execute(f"UPDATE coletas SET json_bruto=NULL WHERE json_bruto IS NOT NULL "
+                                f"AND id NOT IN ({ultimos})")
+            antigos = f"""SELECT id FROM {tabela} WHERE status='ok' AND data_hora < datetime(?, '-10 days')
+                          AND id NOT IN ({ultimos}) AND id NOT IN (
+                            SELECT MAX(id) FROM {tabela} WHERE status='ok' AND data_hora < datetime(?, '-10 days')
+                            GROUP BY exercicio, mes)"""
+            conexao.execute(f"DELETE FROM {prefixo}linhas WHERE coleta_id IN ({antigos})", (agora, agora))
+            conexao.execute(f"DELETE FROM {tabela} WHERE id IN ({antigos})", (agora, agora))
+            conexao.execute(f"""DELETE FROM {tabela} WHERE status IN ('erro','confirmado')
+                AND data_hora < datetime(?, '-60 days') AND id NOT IN (
+                SELECT MAX(id) FROM {tabela} WHERE status='confirmado' GROUP BY exercicio, mes)""", (agora,))
+        conexao.execute("DELETE FROM execucoes WHERE data_hora < datetime(?, '-60 days')", (agora,))
+    if conexao.total_changes > inicio:
+        conexao.execute("VACUUM")

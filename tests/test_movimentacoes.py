@@ -26,6 +26,13 @@ class TestDerivacao(unittest.TestCase):
         self.assertEqual((m["secretaria_codigo"], m["secretaria"], m["credor"], m["mes"],
                           m["quando"]), ("07", "Saúde", "ENERGISA", 12, QUANDO))
 
+    def test_reducoes_nao_misturam_estagios(self):
+        antes = [linha("A", 90, 80, 70)]
+        depois = [linha("A", 85, 60, 80)]
+        self.assertEqual([(m["tipo"], m["estagio"], m["valor"]) for m in derivar(antes, depois)],
+                         [("anulacao", "empenho", 5), ("anulacao", "liquidacao", 20),
+                          ("pagamento", "pagamento", 10)])
+
     def test_anulacao_tem_valor_positivo(self):
         antes = [linha("A", 100, 0, 0, orgao=SAUDE)]
         depois = [linha("A", 70, 0, 0, orgao=SAUDE)]

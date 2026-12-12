@@ -65,6 +65,9 @@ button:focus-visible, #tela:focus-visible {
   font-weight: 700; border-bottom: 4px solid #8A5A00;
 }
 
+.aviso-info { background: #DCEBFA; color: #0B2A4A; border-bottom-color: #1F5FA8; }
+.ev-mes { font-weight: 400; font-style: italic; }
+
 /* ---------- área principal ---------- */
 #tela { flex: 1; min-height: 0; overflow-y: auto; padding: .7rem 1.2rem .8rem; }
 .tela { min-height: 100%; display: flex; flex-direction: column; }

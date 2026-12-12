@@ -93,7 +93,7 @@ a senha mínima de 12 caracteres. Use senhas longas e não repetidas.
 
 **Banco cifrado na branch `dados`:** a branch pública guarda só `monitor.db.enc` (AES-256-GCM, chave
 derivada da chave do painel por HKDF, diferente da chave da página). O workflow decifra antes da
-coleta e cifra antes de salvar; arquivo adulterado ou chave errada **interrompe** a execução (nada
+coleta e compacta com gzip antes de cifrar e salvar (MPDB versão 2, com leitura da versão 1); arquivo adulterado ou chave errada **interrompe** a execução (nada
 é sobrescrito). Sem `CHAVE_PAINEL`, ou sem `monitor.db.enc` na branch, o workflow falha antes de mexer na branch. Se a chave vazar (ou se suspeitar disso), considere expostos todos os
 snapshots cifrados antigos que estiveram na história pública da branch `dados`: trocar a chave
 protege só o que for publicado depois. Nota: os commits antigos com o banco em texto puro deixam de ser
@@ -150,6 +150,11 @@ e, se quiser, o agendamento abaixo). Copie a pasta para onde for usar.
   guarda uma nova "foto" do mês, e as diferenças viram as **movimentações** do painel.
 - Se o portal estiver fora do ar, o painel continua mostrando o último dado bom e exibe um aviso
   de status. A coleta tenta de novo na execução seguinte.
+- A rápida começa pelo mês atual e reserva até 7 min 30 s para consultas ao portal, incluindo o QDD.
+  Se o portal ficar inacessível, a execução suspende as consultas restantes.
+- Ao fim da coleta, o banco mantém o JSON bruto da última foto de cada mês e as fotos de dez dias,
+  mais a foto imediatamente anterior de cada mês. Erros, confirmações e registros de execução têm
+  retenção de 60 dias, preservando a última confirmação mensal. O QDD segue a mesma retenção.
 - O painel é regenerado ao final de **toda** execução.
 
 Execução manual (na pasta do projeto):

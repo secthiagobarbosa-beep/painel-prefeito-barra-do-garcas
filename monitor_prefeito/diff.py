@@ -1,5 +1,6 @@
 """Comparação entre dois snapshots no nível de credor."""
-from collections import OrderedDict
+import os
+from collections import Counter, OrderedDict
 from dataclasses import dataclass
 
 CAMPOS_VALOR = ("empenhado", "liquidado", "pago")
@@ -63,10 +64,25 @@ def _fmt(valor: float) -> str:
     return f"{valor:+,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
 
 
+def log_publico():
+    return os.environ.get("GITHUB_ACTIONS") == "true"
+
+
+def registrar_avisos(log, origem, mes, exercicio, avisos):
+    if avisos and log_publico():
+        log.warning("%s %02d/%d: %d aviso(s)", origem, mes, exercicio, len(avisos))
+    else:
+        for aviso in avisos:
+            log.warning("%s %02d/%d: %s", origem, mes, exercicio, aviso)
+
+
 def resumo_texto(mudancas) -> str:
     """Resumo legível para o terminal/log."""
     if not mudancas:
         return "Nenhuma alteração."
+    if log_publico():
+        contagens = Counter(m.mes for m in mudancas)
+        return "\n".join(f"Mês {mes:02d}: {n} mudança(s)" for mes, n in sorted(contagens.items()))
     linhas = []
     for tipo, rotulo in (("novo", "NOVOS"), ("alterado", "ALTERADOS"), ("removido", "REMOVIDOS")):
         grupo = [m for m in mudancas if m.tipo == tipo]

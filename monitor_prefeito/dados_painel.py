@@ -116,15 +116,40 @@ def _alertas(secretarias: list) -> list:
 
 
 def _status(conexao, exercicio: int, agora: datetime, portal_em) -> dict:
-    execucao = storage.ultima_execucao(conexao)
-    if portal_em is None:
-        return {"ok": False, "mensagem": "Nenhuma coleta de dados realizada ainda."}
-    if execucao is not None and not execucao["ok"]:
-        return {"ok": False, "mensagem": execucao["mensagem"] or "A última coleta falhou."}
-    idade_h = (agora - datetime.strptime(portal_em, "%Y-%m-%d %H:%M:%S")).total_seconds() / 3600
-    if idade_h > IDADE_MAXIMA_H:
-        return {"ok": False, "mensagem": f"Dados desatualizados há {idade_h:.0f} horas."}
-    return {"ok": True, "mensagem": ""}
+    ultimo = agora.month if exercicio == agora.year else 12
+    registros = conexao.execute("""
+        SELECT mes, status, conferido FROM (
+            SELECT mes, status, ROW_NUMBER() OVER (PARTITION BY mes ORDER BY id DESC) AS ordem,
+                   MAX(status IN ('ok','confirmado')) OVER (PARTITION BY mes) AS conferido
+            FROM coletas WHERE exercicio=?
+        ) WHERE ordem=1
+    """, (exercicio,))
+    historico = {r["mes"]: r for r in registros}
+    faltantes, falhas = [], []
+    for mes in range(1, ultimo + 1):
+        if mes not in historico or not historico[mes]["conferido"]:
+            faltantes.append(mes)
+        elif historico[mes]["status"] == "erro":
+            falhas.append(mes)
+
+    def nomes(meses):
+        if len(meses) > 3:  # aviso curto: cabe em uma linha na TV
+            return f"{len(meses)} meses"
+        lista = [MESES_PT[m - 1] for m in meses]
+        return ", ".join(lista[:-1]) + " e " + lista[-1] if len(lista) > 1 else lista[0]
+
+    mensagens = []
+    if falhas:
+        mensagens.append(f"Não foi possível conferir {nomes(falhas)} na última tentativa. "
+                         "Valores da última conferência.")
+    if faltantes:
+        mensagens.append(f"Ainda faltam os dados de {nomes(faltantes)}. O total está incompleto.")
+    if portal_em:
+        idade_h = (agora - datetime.fromisoformat(portal_em)).total_seconds() / 3600
+        if idade_h > IDADE_MAXIMA_H:
+            mensagens.append(f"Dados desatualizados há {idade_h:.0f} horas.")
+    return {"ok": not mensagens, "mensagem": " ".join(mensagens), "info": "",
+            "meses_pendentes": sorted(faltantes + falhas)}
 
 
 def _linhas_por_mes(conexao, exercicio: int) -> dict:
@@ -153,10 +178,10 @@ def _tem_dados(conexao, exercicio: int) -> bool:
 def build_dados(conexao, exercicio: int, agora: datetime = None) -> dict:
     """Objeto JSON do contrato (ver CONTRATO_DADOS.md). `agora` injetável para testes.
     Se o exercício ainda não tem dados (virada de ano) mas o anterior tem, mostra o anterior
-    e avisa em status.mensagem."""
+    e avisa em status.info."""
     if not _tem_dados(conexao, exercicio) and _tem_dados(conexao, exercicio - 1):
         dados = _montar(conexao, exercicio - 1, agora or relogio.agora())
-        dados["status"] = {**dados["status"], "mensagem": (
+        dados["status"] = {**dados["status"], "info": (
             f"Mostrando {exercicio - 1} — os dados de {exercicio} ainda não foram "
             "publicados no portal")}
         return dados
@@ -170,12 +195,14 @@ def _montar(conexao, exercicio: int, agora: datetime) -> dict:
     snapshots = storage.snapshots_do_exercicio(conexao, exercicio)
     movimentos = mov.coletar_movimentacoes(conexao, exercicio, hoje_iso, LIMITE_MOVIMENTACOES,
                                            storage.linhas_da_coleta, snapshots)
-    de_hoje = [m for m in movimentos if m["quando"][:10] == hoje_iso[:10]]
+    portal_em = storage.ultima_coleta_bem_sucedida(conexao, exercicio)
+    # O resumo do dia vale para a última conferência: sem coleta hoje, não afirma "nada novo".
+    dia = min(hoje_iso[:10], portal_em[:10]) if portal_em else hoje_iso[:10]
+    de_hoje = [m for m in movimentos if m["quando"][:10] == dia]
     secretarias = [_secretaria(c, despesas.get(c), qdd_orgaos.get(c),
                                [m for m in de_hoje if m["secretaria_codigo"] == c])
                    for c in sorted(set(despesas) | set(qdd_orgaos))]
     secretarias.sort(key=lambda s: (-s["empenhado"], s["codigo"]))
-    portal_em = storage.ultima_coleta_bem_sucedida(conexao, exercicio)
     por_mes = [[0.0] * 3 for _ in range(12)]
     for d in despesas.values():
         for mes, v in d["meses"].items():
@@ -188,7 +215,7 @@ def _montar(conexao, exercicio: int, agora: datetime) -> dict:
         "mes_atual": agora.month if exercicio == agora.year else 12,
         "status": _status(conexao, exercicio, agora, portal_em),
         "totais": _totais(secretarias, qdd_posicao),
-        "hoje": {**mov.somar_por_tipo(de_hoje), "n_movimentos": len(de_hoje)},
+        "hoje": {"data": dia, **mov.somar_por_tipo(de_hoje), "n_movimentos": len(de_hoje)},
         "meses": [{"mes": i + 1, **_trio(v)} for i, v in enumerate(por_mes)],
         "secretarias": secretarias,
         "movimentacoes": movimentos[:LIMITE_MOVIMENTACOES],

@@ -6,6 +6,7 @@ AES-256-GCM. Cada usuário recebe uma cópia de K cifrada com uma chave derivada
 O mesmo formato é lido pelo JavaScript de painel/login.js (WebCrypto).
 """
 import base64
+import gzip
 import hashlib
 import json
 import os
@@ -293,7 +294,7 @@ def carregar_usuarios(raiz: Path, exigir_algum: bool = False) -> dict:
 
 # ---------- banco de dados cifrado (branch "dados") ----------
 
-CABECALHO_BANCO = b"MPDB\x01"          # marca + versão do formato (autenticado como AAD)
+CABECALHO_BANCO = b"MPDB\x02"          # marca + versão do formato (autenticado como AAD)
 INFO_BANCO = b"monitor-prefeito:banco"
 
 
@@ -305,16 +306,18 @@ def chave_do_banco(chave: bytes) -> bytes:
 def cifrar_banco(dados: bytes, chave: bytes) -> bytes:
     """cabeçalho (marca+versão) + nonce de 96 bits + AES-256-GCM."""
     nonce = secrets.token_bytes(TAM_IV)
-    return CABECALHO_BANCO + nonce + AESGCM(chave_do_banco(chave)).encrypt(nonce, dados, CABECALHO_BANCO)
+    cifra = AESGCM(chave_do_banco(chave))
+    return CABECALHO_BANCO + nonce + cifra.encrypt(nonce, gzip.compress(dados), CABECALHO_BANCO)
 
 
 def decifrar_banco(bruto: bytes, chave: bytes) -> bytes:
     """Falha de forma definitiva (ErroCripto) se o arquivo foi alterado ou a chave não confere."""
     n = len(CABECALHO_BANCO)
-    if bruto[:n] != CABECALHO_BANCO or len(bruto) < n + TAM_IV + 16:
+    if bruto[:n] not in (b"MPDB\x01", CABECALHO_BANCO) or len(bruto) < n + TAM_IV + 16:
         raise ErroCripto("Arquivo do banco cifrado em formato desconhecido ou corrompido.")
     try:
-        return AESGCM(chave_do_banco(chave)).decrypt(bruto[n:n + TAM_IV], bruto[n + TAM_IV:],
-                                                      CABECALHO_BANCO)
+        dados = AESGCM(chave_do_banco(chave)).decrypt(bruto[n:n + TAM_IV], bruto[n + TAM_IV:],
+                                                      bruto[:n])
+        return gzip.decompress(dados) if bruto[:n] == CABECALHO_BANCO else dados
     except InvalidTag:
         raise ErroCripto("Banco cifrado alterado ou chave do painel incorreta.") from None

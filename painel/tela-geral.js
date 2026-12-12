@@ -19,7 +19,7 @@
 
   function cartao(s) {
     var tv = P.perfil === 'tv';
-    return h(tv ? 'div' : 'button', tv ? { class: 'card fixo' } : { type: 'button', class: 'card', onclick: abrir(s, 'geral') }, [
+    return h(tv ? 'div' : 'button', tv ? { class: 'card fixo' } : { type: 'button', class: 'card', 'data-cod': s.codigo, onclick: abrir(s, 'geral') }, [
       h('span', { class: 'card-nome' + (s.nome_curto.length > LIMITE_LONGO ? ' longo' : '') }, s.nome_curto),
       h('span', { class: 'card-pago' }, [h('span', null, [P.icone('pago'), ' Pago']), P.selo(s.codigo)]),
       P.dinheiro(s.pago, 'medio'),
@@ -48,7 +48,7 @@
 
   function linha(s) {
     var pct = P.pctUsado(s);
-    return h('button', { type: 'button', class: 'linha', onclick: abrir(s, 'secretarias') }, [
+    return h('button', { type: 'button', class: 'linha', 'data-cod': s.codigo, onclick: abrir(s, 'secretarias') }, [
       h('span', { class: 'linha-curto' + (s.nome_curto.length > 34 ? ' longo' : '') }, s.nome_curto),
       h('span', { class: 'linha-info' }, [
         P.icone('pago'), ' Pago ', h('strong', null, P.extenso(s.pago)), ' · ',

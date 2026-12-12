@@ -9,7 +9,11 @@
   var AAD_PAINEL = 'monitor-prefeito:painel:v1:';
   var TAM_IV = 12;
   var enc = new TextEncoder();
+  var TEMPO_MAX_MS = 45000;
+  var FALHAS_PARA_AVISAR = 3;
   var ocupado = false;
+  var falhasSeguidas = 0;
+  var semConexaoDesde = null;
   var recargaPendente = false;
 
   function $(id) { return document.getElementById(id); }
@@ -66,17 +70,84 @@
     return { dados: d.textContent, versao: m ? m.getAttribute('content') : '', protegido: protegidoAgora };
   }
 
-  /* troca os dados e redesenha a tela atual mantendo tela, página, rolagem e o resto do estado */
-  P.aplicarDados = function (texto) {
+  /* baixa a página com limite de tempo (inclusive o download do corpo); devolve o texto */
+  function baixar(url) {
+    var ctl = typeof AbortController === 'function' ? new AbortController() : null;
+    var timer, estourou = new Promise(function (_, rej) {
+      timer = setTimeout(function () {
+        if (ctl) ctl.abort();
+        rej(new Error('tempo esgotado'));
+      }, TEMPO_MAX_MS);
+    });
+    var pedido = fetch(url, ctl ? { cache: 'no-store', signal: ctl.signal } : { cache: 'no-store' })
+      .then(function (r) {
+        if (!r.ok) throw new Error('http ' + r.status);
+        return r.text();
+      });
+    pedido.catch(function () { /* o erro é tratado por quem espera a corrida */ });
+    estourou.catch(function () { /* idem */ });
+    /* a corrida garante o limite mesmo sem AbortController */
+    return Promise.race([pedido, estourou]).then(
+      function (t) { clearTimeout(timer); return t; },
+      function (e) { clearTimeout(timer); throw e; }
+    );
+  }
+
+  /* como achar o mesmo controle depois de redesenhar: por id ou por atributo de dados */
+  var ATRIBUTOS_FOCO = ['data-cod', 'data-tela', 'data-foco'];
+  function chaveFoco(el) {
+    if (!el || el === document.body || el === document.documentElement) return null;
+    if (el.id) return { id: el.id };
+    for (var i = 0; i < ATRIBUTOS_FOCO.length; i++) {
+      var v = el.getAttribute && el.getAttribute(ATRIBUTOS_FOCO[i]);
+      if (v != null) return { attr: ATRIBUTOS_FOCO[i], valor: v };
+    }
+    return null;
+  }
+  function acharFoco(c) {
+    if (c.id) return document.getElementById(c.id);
+    var lista = document.querySelectorAll('[' + c.attr + ']');
+    for (var i = 0; i < lista.length; i++) if (lista[i].getAttribute(c.attr) === c.valor) return lista[i];
+    return null;
+  }
+
+  /* redesenha a tela atual mantendo tela, página, rolagem e o foco do controle (nunca cria foco novo) */
+  P.redesenhar = function () {
     var el = $('tela'), topo = el.scrollTop, pagina = P.pag.i;
-    P.carregar(texto);
+    var chave = chaveFoco(document.activeElement);
     P.render({ semFoco: true });
     if (pagina > 0) P.irPagina(Math.min(pagina, Math.max(0, P.pag.total - 1)));
     el.scrollTop = topo;
-    $('topo-ano').textContent = P.D ? 'Orçamento ' + P.D.exercicio : '';
+    if (chave) {
+      var novo = acharFoco(chave);
+      if (novo && novo !== document.activeElement && novo.focus) novo.focus({ preventScroll: true });
+    }
     P.atualizarTopo();
     P.rolagem.atualizar();
   };
+
+  /* troca os dados e redesenha */
+  P.aplicarDados = function (texto) {
+    P.carregar(texto);
+    $('topo-ano').textContent = P.D ? 'Orçamento ' + P.D.exercicio : '';
+    P.redesenhar();
+  };
+
+  /* depois de 3 falhas seguidas mostra, discretamente, desde quando está sem conexão */
+  function registrarResultado(ok) {
+    var el = $('topo-offline');
+    if (ok) {
+      falhasSeguidas = 0; semConexaoDesde = null;
+      if (el) { el.hidden = true; el.textContent = ''; }
+      return;
+    }
+    falhasSeguidas++;
+    if (!semConexaoDesde) semConexaoDesde = new Date();
+    if (el && falhasSeguidas >= FALHAS_PARA_AVISAR) {
+      el.textContent = 'Sem conexão desde ' + P.hhmm(semConexaoDesde) + '; tentando de novo';
+      el.hidden = false;
+    }
+  }
 
   function aviso(ligado) { var a = $('topo-recarga'); if (a) a.hidden = !ligado; }
 
@@ -88,13 +159,13 @@
     try {
       var html;
       try {
-        var r = await fetch(location.pathname + '?t=' + Date.now(), { cache: 'no-store' });
-        if (!r.ok) throw new Error('http ' + r.status);
-        html = await r.text();
+        html = await baixar(location.pathname + '?t=' + Date.now());
       } catch (e) {
         if (location.protocol === 'file:' && !telaCheia()) { recarregar(); return 'recarregando'; }
+        registrarResultado(false);
         return 'erro-rede';
       }
+      registrarResultado(true);
       var novo;
       try { novo = await extrair(html); } catch (e) {
         if (e.chaveInvalida) { esquecerChave(); recarregar(); return 'recarregando'; }

@@ -144,6 +144,7 @@ jobs:
           fi
 
       - name: Salvar banco (branch dados)
+        id: salvar
         if: always() && steps.restaurar.outcome == 'success'
         env:
           CHAVE_PAINEL: ${{ secrets.CHAVE_PAINEL }}
@@ -167,6 +168,15 @@ jobs:
           git clean -fdxq
           # Só o banco CIFRADO vai para a branch pública (nunca o texto puro nem o JSON).
           python "$GITHUB_WORKSPACE/cripto_banco.py" cifrar "$GITHUB_WORKSPACE/dados/monitor.db" monitor.db.enc
+          # O arquivo cifrado vai para o GitHub: avisa quando está grande e recusa antes do limite do GitHub (100 MB).
+          tamanho=$(stat -c%s monitor.db.enc)
+          mb=$((tamanho / 1048576))
+          if [ "$tamanho" -gt $((95 * 1048576)) ]; then
+            echo "::error::O banco cifrado (monitor.db.enc) está com ${mb} MB e passou de 95 MB, perto do limite de 100 MB do GitHub. Nada foi salvo. Avise o administrador para reduzir o banco."
+            exit 1
+          elif [ "$tamanho" -gt $((60 * 1048576)) ]; then
+            echo "::warning::O banco cifrado (monitor.db.enc) está com ${mb} MB (aviso a partir de 60 MB; o limite do GitHub é 100 MB). Avise o administrador."
+          fi
           git add -A
           git -c user.name="github-actions[bot]" \
               -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
@@ -175,10 +185,16 @@ jobs:
 
       - name: Montar site
         id: site
+        # Só publica se o banco foi salvo (ou não havia o que salvar); senão a versão anterior continua no ar.
         if: always() && steps.restaurar.outcome == 'success'
+        env:
+          SALVOU: ${{ steps.salvar.outcome }}
         run: |
           mkdir -p _site
-          if [ -f "Painel do Prefeito.html" ]; then
+          if [ "$SALVOU" != "success" ]; then
+            echo "::warning::O banco não foi salvo; o site não será publicado e a versão anterior continua no ar."
+            echo "pronto=false" >> "$GITHUB_OUTPUT"
+          elif [ -f "Painel do Prefeito.html" ]; then
             cp "Painel do Prefeito.html" _site/index.html
             cp painel/manifest.webmanifest _site/manifest.webmanifest
             cp painel/diagnostico.html _site/diagnostico.html
@@ -219,7 +235,8 @@ jobs:
   encadear:
     # Liga o relógio que dispara a próxima coleta (reserva do agendamento do GitHub).
     needs: [coletar, publicar]
-    if: always() && (github.event_name != 'workflow_dispatch' || inputs.modo != 'teste_acesso')
+    # Roda sempre (inclusive teste_acesso): assim nenhuma execução quebra a corrente do relógio.
+    if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:

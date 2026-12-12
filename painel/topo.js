@@ -19,7 +19,9 @@
     } else if (agora - portal > VELHO_MS) {
       partes.push('⚠ Os dados não são atualizados desde ' + P.diaExtenso(portal) + ', às ' + P.hhmm(portal) + '.');
     }
-    return partes.length ? partes.join(' ') : null;
+    var info = D.status && typeof D.status.info === 'string' ? D.status.info.trim() : '';
+    if (!partes.length && !info) return null;
+    return { texto: partes.length ? partes.join(' ') + (info ? ' ℹ ' + info : '') : 'ℹ ' + info, info: !partes.length };
   }
 
   P.atualizarTopo = function () {
@@ -33,12 +35,19 @@
         ? 'Atualizado às ' + P.hhmm(portal)
         : 'Atualizado em ' + P.diaMes(portal) + ' às ' + P.hhmm(portal))
       : '';
-    var aviso = $('aviso'), msg = textoAviso(agora);
+    var aviso = $('aviso'), r = textoAviso(agora), msg = r ? r.texto : null;
     if (msg !== (aviso.hidden ? null : aviso.textContent)) {
       aviso.textContent = msg || '';
       aviso.hidden = !msg;
+      aviso.className = r && r.info ? 'aviso aviso-info' : 'aviso';
+      aviso.setAttribute('role', r && r.info ? 'status' : 'alert');
       P.rolagem.atualizar();
     }
+    /* virou o dia em Brasília (TV aberta a noite toda): refaz a tela para trocar "Hoje" por "Em dd/mm" etc. */
+    var dia = P.diaBrasilia(agora);
+    var mudou = !!P.diaRef && dia !== P.diaRef;
+    P.diaRef = dia; /* antes de redesenhar, que chama esta função de novo */
+    if (mudou && P.redesenhar) P.redesenhar();
   };
 
   P.montarTopo = function () {

@@ -13,7 +13,12 @@ log = logging.getLogger("monitor")
 MODO_RAPIDO, MODO_COMPLETO = "rapido", "completo"
 
 
-class ErroColeta(Exception):
+class FalhasMensais(list):
+    """Períodos com falha e indicação para suspender as consultas ao portal."""
+    portal_indisponivel = False
+
+
+class ErroColeta(ValueError):
     """Resposta recebida mas rejeitada (não deve virar snapshot)."""
 
 
@@ -32,6 +37,9 @@ def resolver_meses(modo: str, texto, exercicio: int, hoje: datetime) -> list:
         invalidos = [m for m in meses if not 1 <= m <= 12]
         if invalidos:
             raise ValueError(f"meses inválidos: {invalidos} (use valores de 1 a 12)")
+        if modo == MODO_RAPIDO and exercicio == hoje.year and hoje.month in meses:
+            meses.remove(hoje.month)
+            meses.insert(0, hoje.month)
         return [(exercicio, m) for m in meses]
     if exercicio > hoje.year:
         raise ValueError(f"exercício {exercicio} é futuro")
@@ -46,22 +54,19 @@ def resolver_meses(modo: str, texto, exercicio: int, hoje: datetime) -> list:
             pares = [(exercicio - 1, 11), (exercicio - 1, 12)] + pares
         elif hoje.day <= DIA_LIMITE_VIRADA:
             pares = [(exercicio - 1, 12)] + pares
-    return pares
+    return pares if modo == MODO_COMPLETO else pares[::-1]
 
 
-def _ler_resposta(sem_rede, config, exercicio, mes):
+def _ler_resposta(sem_rede, config, exercicio, mes, validar):
     if sem_rede:
         bruto = Path(sem_rede).read_text(encoding="utf-8")
-        return bruto, json.loads(bruto)
-    return api.buscar_despesas(config, exercicio, mes)
+        return bruto, validar(json.loads(bruto))
+    return api.consultar_no_prazo(config.get("prazo"), api.buscar_despesas, config,
+                                 exercicio, mes, validar=validar)
 
 
 def _validar_resposta(resultado, linhas, antigas) -> None:
-    """Rejeita resposta vazia ou com avisos quando o snapshot anterior tinha dados. Se o
-    anterior era uma observação vazia, qualquer resposta é aceita."""
-    if not antigas:
-        return
-    if not linhas or resultado.avisos:
+    if resultado.avisos or (antigas and not linhas):
         motivo = ("resposta sem linhas" if not linhas
                   else f"{len(resultado.avisos)} aviso(s) de interpretação")
         raise ErroColeta(f"resposta suspeita ({motivo}); snapshot anterior mantido como base")
@@ -71,21 +76,23 @@ def coletar_mes(conexao, config, exercicio, mes, agora, sem_rede=None):
     """Devolve ('alterado'|'inalterado'|'primeira'|'vazio', lista de mudanças).
     Um mês observado vazio vira snapshot ok com 0 linhas: quando chegam dados, o diff é contra
     o conjunto vazio (viram movimentações). Só o mês nunca observado é linha de base silenciosa."""
-    bruto, dados = _ler_resposta(sem_rede, config, exercicio, mes)
-    resultado = parser.interpretar(dados)
-    for aviso in resultado.avisos:
-        log.warning("Mês %02d/%d: %s", mes, exercicio, aviso)
-    linhas = parser.consolidar_linhas(resultado.linhas)
     anterior = storage.ultimo_snapshot(conexao, exercicio, mes)
     antigas = storage.linhas_da_coleta(conexao, anterior["id"]) if anterior else []
-    _validar_resposta(resultado, linhas, antigas)
-    _validar_cobertura(linhas, antigas)
+
+    def validar(dados):
+        resultado = parser.interpretar(dados)
+        diff.registrar_avisos(log, "Mês", mes, exercicio, resultado.avisos)
+        linhas = parser.consolidar_linhas(resultado.linhas)
+        _validar_resposta(resultado, linhas, antigas)
+        _validar_cobertura(linhas, antigas)
+        return linhas
+
+    bruto, linhas = _ler_resposta(sem_rede, config, exercicio, mes, validar)
     if anterior is not None and anterior["hash_conteudo"] == storage.calcular_hash(linhas):
         log.info("Mês %02d/%d: sem alteração", mes, exercicio)
         storage.registrar_confirmacao(conexao, agora, exercicio, mes, anterior["hash_conteudo"])
         return "inalterado", []
-    mensagem = (f"{len(resultado.avisos)} aviso(s) de interpretação" if resultado.avisos
-                else ("vazio" if not linhas else ""))
+    mensagem = "" if linhas else "vazio"
     storage.registrar_snapshot(conexao, agora, exercicio, mes, linhas, bruto, mensagem)
     if not linhas:
         log.info("Mês %02d/%d: sem movimento (observação vazia registrada)", mes, exercicio)
@@ -108,21 +115,26 @@ def _validar_cobertura(linhas, antigas) -> None:
 
 def coletar_meses(conexao, config, periodos, agora, sem_rede=None):
     """Coleta cada (exercício, mês) isoladamente. Devolve (mudanças, meses_ok, meses_com_falha)."""
-    mudancas, falhas, ok = [], [], 0
+    mudancas, falhas, ok = [], FalhasMensais(), 0
     for posicao, (exercicio, mes) in enumerate(periodos):
-        if posicao and not sem_rede:
-            time.sleep(float(config.get("pausa_entre_chamadas_s", 3)))
         try:
+            if posicao and not sem_rede:
+                time.sleep(api.tempo_disponivel(float(config.get("pausa_entre_chamadas_s", 3)),
+                                                config.get("prazo")))
             _, novas = coletar_mes(conexao, config, exercicio, mes, agora, sem_rede)
             mudancas += novas
             ok += 1
         except ERROS_MES as erro:
-            log.error("Mês %02d/%d: falha na coleta: %s", mes, exercicio, erro)
+            log.error("Mês %02d/%d: falha na coleta: %s", mes, exercicio, "falha" if diff.log_publico() else erro)
             falhas.append(f"{mes:02d}/{exercicio}")
             try:
                 storage.registrar_erro(conexao, agora, exercicio, mes, str(erro))
             except sqlite3.Error as erro_db:
-                log.error("Não foi possível registrar a falha no banco: %s", erro_db)
+                log.error("Não foi possível registrar a falha no banco: %s", "falha" if diff.log_publico() else erro_db)
+            if isinstance(erro, (api.PortalIndisponivel, TimeoutError, ConnectionError)):
+                falhas.portal_indisponivel = True
+                falhas.extend(f"{m:02d}/{e} (não tentado)" for e, m in periodos[posicao + 1:])
+                break
     return mudancas, ok, falhas
 
 

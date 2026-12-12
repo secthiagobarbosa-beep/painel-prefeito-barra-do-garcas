@@ -11,6 +11,7 @@ import json
 import logging
 import sqlite3
 import sys
+import time
 from logging.handlers import RotatingFileHandler
 from pathlib import Path
 
@@ -25,6 +26,9 @@ def configurar_log(raiz: Path) -> None:
     formato = logging.Formatter("%(asctime)s %(levelname)-7s %(message)s", "%Y-%m-%d %H:%M:%S")
     arquivo = RotatingFileHandler(raiz / "logs" / "coletor.log", maxBytes=1_000_000,
                                   backupCount=5, encoding="utf-8")
+    if diff.log_publico():
+        # O leitor de PDF pode incluir trechos do arquivo inválido nos próprios avisos.
+        logging.getLogger("pypdf").setLevel(logging.CRITICAL + 1)
     console = logging.StreamHandler(sys.stdout)
     for manipulador in (arquivo, console):
         manipulador.setFormatter(formato)
@@ -46,7 +50,7 @@ def gerar_painel_seguro(conexao, exercicio: int, raiz: Path, noindex: bool = Fal
     try:
         log.info("Painel gerado em %s", painel.gerar_painel(conexao, exercicio, raiz, noindex=noindex))
     except Exception as erro:  # noqa: BLE001 - o painel nunca pode derrubar a coleta
-        log.error("Falha ao gerar o painel: %s", erro)
+        log.error("Falha ao gerar o painel: %s", "falha" if diff.log_publico() else erro)
 
 
 def _modo(args) -> str:
@@ -58,6 +62,8 @@ def executar(args, raiz: Path = RAIZ, hoje=None, baixar_qdd=qdd_rede.baixar_anex
     hoje = hoje or relogio.agora()
     exercicio = args.exercicio or config.get("exercicio") or hoje.year
     modo = _modo(args)
+    if modo == coleta.MODO_RAPIDO:
+        config["prazo"] = time.monotonic() + 450
     periodos = coleta.resolver_meses(modo, args.meses, exercicio, hoje)
     agora = hoje.strftime("%Y-%m-%d %H:%M:%S")
     log.info("Início da coleta (%s): exercício %d, períodos %s", modo, exercicio,
@@ -75,11 +81,15 @@ def executar(args, raiz: Path = RAIZ, hoje=None, baixar_qdd=qdd_rede.baixar_anex
             if not sem_qdd and qdd_coleta.precisa_coletar(conexao, hoje, 24, anterior):
                 qdd_coleta.coletar_qdd_seguro(conexao, config, anterior, hoje, baixar_qdd)
         if mudancas:
-            print(diff.resumo_texto(mudancas[:60]))
+            print(diff.resumo_texto(mudancas if diff.log_publico() else mudancas[:60]))
         resumo = f"{ok} mês(es) ok" + (f"; falha nos meses {falhas}" if falhas else "")
         storage.registrar_execucao(conexao, agora, modo, ok > 0 and not falhas,
                                    "" if ok and not falhas else
                                    f"Falha na coleta de despesas (meses {falhas}). Tentando novamente na próxima execução.")
+        try:
+            storage.compactar(conexao, agora)
+        except Exception:
+            log.warning("Não foi possível compactar o banco nesta execução.")
         if not args.sem_painel:
             gerar_painel_seguro(conexao, exercicio, raiz, getattr(args, "noindex", False))
     finally:
@@ -108,7 +118,7 @@ def main(argv=None) -> int:
     try:
         return executar(args)
     except (ValueError, OSError, sqlite3.Error) as erro:
-        log.error("Erro: %s", erro)
+        log.error("Erro: %s", "falha" if diff.log_publico() else erro)
         return 2
 
 

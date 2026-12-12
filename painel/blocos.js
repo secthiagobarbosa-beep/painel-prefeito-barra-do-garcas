@@ -13,7 +13,7 @@
       P.dinheiro(valor, 'grande'),
       h('div', { class: 'exato' }, P.brl(valor)),
       h('div', { class: 'm-hoje' },
-        P.n(hojeVal) > 0 ? ['Hoje: + ', h('strong', null, P.extenso(hojeVal))] : 'Hoje: nada novo')
+        P.n(hojeVal) > 0 ? [P.rotuloHoje() + ': + ', h('strong', null, P.extenso(hojeVal))] : P.rotuloHoje() + ': nada novo')
     ]);
   };
 

@@ -23,13 +23,13 @@ SECRETARIA = {
     "maiores_credores": [{"nome": str, **TRIO}], "acoes": [ACAO]}
 CONTRATO = {
     "versao": int, "gerado_em": str, "dados_do_portal_em": (str, type(None)), "exercicio": int,
-    "mes_atual": int, "status": {"ok": bool, "mensagem": str},
+    "mes_atual": int, "status": {"ok": bool, "mensagem": str, "info": str, "meses_pendentes": [int]},
     "totais": {"empenhado": NUMERO, "liquidado": NUMERO, "pago": NUMERO, "autorizado": OPC,
                "saldo_dotacao": OPC, "pct_pago_sobre_empenhado": NUMERO,
                "qdd_posicao": (str, type(None))},
-    "hoje": {**TRIO, "n_movimentos": int}, "meses": [MES], "secretarias": [SECRETARIA],
+    "hoje": {**TRIO, "data": str, "n_movimentos": int}, "meses": [MES], "secretarias": [SECRETARIA],
     "movimentacoes": [{"quando": str, "secretaria_codigo": str, "secretaria": str,
-                       "credor": str, "tipo": str, "valor": NUMERO, "mes": int}],
+                       "credor": str, "tipo": str, "estagio": str, "valor": NUMERO, "mes": int}],
     "alertas": [{"secretaria_codigo": str, "secretaria": str, "nivel": str, "texto": str}],
 }
 
@@ -140,10 +140,18 @@ class TestAgregacao(BaseBanco):
         self.assertEqual(dados["alertas"], [])
 
     def test_status_ok_e_falha(self):
-        self.assertEqual(self.dados()["status"], {"ok": True, "mensagem": ""})
-        storage.registrar_execucao(self.conexao, "2026-12-10 13:05:00", "rapido", False,
-                                   "Falha na coleta")
-        self.assertEqual(self.dados()["status"], {"ok": False, "mensagem": "Falha na coleta"})
+        self.assertEqual(self.dados()["status"]["meses_pendentes"], list(range(1, 11)))
+        for mes in range(1, 11):
+            self.snapshot("2026-12-10 13:00:00", mes, [])
+        self.assertTrue(self.dados()["status"]["ok"])
+        for mes in (11, 12):
+            storage.registrar_erro(self.conexao, "2026-12-10 13:05:00", 2026, mes, "TimeoutError")
+        status = self.dados()["status"]
+        self.assertFalse(status["ok"])
+        self.assertEqual(status["meses_pendentes"], [11, 12])
+        self.assertIn("novembro e dezembro", status["mensagem"])
+        self.assertNotIn("TimeoutError", status["mensagem"])
+        self.assertEqual(self.dados()["hoje"]["data"], "2026-12-10")
 
     def test_dados_antigos_marcam_status(self):
         dados = dados_painel.build_dados(self.conexao, 2026, datetime(2026, 12, 20, 9, 0, 0))
@@ -166,7 +174,8 @@ class TestViradaDeAno(BaseBanco):
         dados = dados_painel.build_dados(self.conexao, 2027, datetime(2027, 1, 2, 9, 0))
         conferir(self, dados, CONTRATO)
         self.assertEqual(dados["exercicio"], 2026)
-        self.assertEqual(dados["status"]["mensagem"],
+        self.assertIn("incompleto", dados["status"]["mensagem"])
+        self.assertEqual(dados["status"]["info"],
                          "Mostrando 2026 — os dados de 2027 ainda não foram publicados no portal")
 
     def test_com_dados_do_ano_novo_nao_ha_aviso(self):
@@ -238,9 +247,16 @@ class TestMovimentacoes(BaseBanco):
         self.assertEqual(tipos, [("2026-12-10T12:00:00", "anulacao", 30.0),
                                  ("2026-12-10T08:00:00", "empenho", 30.0),
                                  ("2026-12-09T12:00:00", "pagamento", 20.0)])
-        self.assertEqual(dados["hoje"], {"empenhado": 30.0, "liquidado": 0.0, "pago": 0.0,
+        self.assertEqual(dados["hoje"], {"data": "2026-12-10", "empenhado": 30.0, "liquidado": 0.0, "pago": 0.0,
                                          "n_movimentos": 2})
         self.assertEqual(dados["secretarias"][0]["hoje"]["empenhado"], 30.0)
+
+    def test_resumo_do_dia_usa_a_data_da_ultima_conferencia(self):
+        self.snapshot("2026-12-11 08:00:00", 12, [linha("A", 10, 0, 0)])
+        self.snapshot("2026-12-11 19:00:00", 12, [linha("A", 40, 0, 0)])
+        dados = dados_painel.build_dados(self.conexao, 2026, datetime(2026, 12, 12, 9, 0))
+        self.assertEqual(dados["hoje"]["data"], "2026-12-11")
+        self.assertEqual(dados["hoje"]["empenhado"], 30.0)
 
     def test_pares_nao_cruzam_meses(self):
         self.snapshot("2026-12-10 08:00:00", 11, [linha("A", 100, 0, 0, orgao=SAUDE)])

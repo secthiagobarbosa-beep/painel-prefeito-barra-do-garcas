@@ -22,7 +22,7 @@ class TestMeses(unittest.TestCase):
     def test_rapido_mes_atual_e_anterior(self):
         hoje = datetime(2026, 12, 10)
         self.assertEqual(coleta.resolver_meses("rapido", None, 2026, hoje),
-                         [(2026, 11), (2026, 12)])
+                         [(2026, 12), (2026, 11)])
 
     def test_completo_todos_os_meses_ate_o_atual(self):
         self.assertEqual([m for _, m in coleta.resolver_meses(
@@ -34,7 +34,7 @@ class TestMeses(unittest.TestCase):
     def test_meses_explicitos_e_invalidos(self):
         hoje = datetime(2026, 12, 10)
         self.assertEqual(coleta.resolver_meses("rapido", "12, 10", 2026, hoje),
-                         [(2026, 10), (2026, 12)])
+                         [(2026, 12), (2026, 10)])
         with self.assertRaises(ValueError):
             coleta.resolver_meses("rapido", "13", 2026, hoje)
         with self.assertRaises(ValueError):
@@ -42,8 +42,8 @@ class TestMeses(unittest.TestCase):
 
     def test_virada_de_ano_rapido_ate_15_de_janeiro(self):
         self.assertEqual(coleta.resolver_meses("rapido", None, 2027, datetime(2027, 1, 5)),
-                         [(2026, 12), (2027, 1)])
-        self.assertEqual(coleta.resolver_meses("rapido", None, 2027, datetime(2027, 1, 15))[0],
+                         [(2027, 1), (2026, 12)])
+        self.assertEqual(coleta.resolver_meses("rapido", None, 2027, datetime(2027, 1, 15))[1],
                          (2026, 12))
         self.assertEqual(coleta.resolver_meses("rapido", None, 2027, datetime(2027, 1, 16)),
                          [(2027, 1)])
@@ -72,6 +72,13 @@ class TestColetarMes(unittest.TestCase):
 
     def coletar(self, arquivo=FIXTURE, agora="2026-12-10 10:00:00"):
         return coleta.coletar_mes(self.conexao, self.config, 2026, 12, agora, str(arquivo))
+
+    def test_primeira_resposta_truncada(self):
+        dados = carregar_fixture("todos_orgaos_2026_12.json")[:495]
+        self.assertTrue(any("DESPESAS" in aviso for aviso in parser.interpretar(dados).avisos))
+        with self.assertRaises(coleta.ErroColeta):
+            self.coletar(self._arquivo(dados, "parcial.json"))
+        self.assertIsNone(storage.ultimo_snapshot(self.conexao, 2026, 12))
 
     def test_primeira_e_inalterada(self):
         self.assertEqual(self.coletar()[0], "primeira")
@@ -190,6 +197,12 @@ class TestExecutar(unittest.TestCase):
         finally:
             conexao.close()
         self.assertFalse((self.raiz / "Painel do Prefeito.html").exists())
+
+    def test_falha_na_compactacao_nao_derruba_coleta(self):
+        with mock.patch.object(storage, "compactar", side_effect=RuntimeError), self.assertLogs("monitor") as logs:
+            codigo = coletar.executar(self.args(), self.raiz, datetime(2026, 12, 10))
+        self.assertEqual(codigo, 0)
+        self.assertIn("compactar", str(logs.output))
 
     def test_qdd_no_rapido_so_se_mais_velho_que_3h(self):
         conexao = storage.abrir(self.raiz / "dados" / "monitor.db")

@@ -13,6 +13,8 @@ import urllib.error
 import urllib.request
 from urllib.parse import urljoin
 
+from .api import tempo_disponivel
+
 URL_FORMULARIO = ("https://gp.srv.br/contabil/barradogarcas//"
                   "rbalancete_mensal_tce_portal_transparencia?1")
 RELATORIO_ANEXO_11 = 6
@@ -188,20 +190,22 @@ def extrair_destino_pdf(resposta: str) -> str:
     raise ErroQdd(f"o portal não devolveu o endereço do relatório{detalhe}")
 
 
-def _requisitar(abridor, pedido, timeout: float, tentativas: int, pausa: float) -> bytes:
+def _requisitar(abridor, pedido, timeout: float, tentativas: int, pausa: float, prazo=None) -> bytes:
     ultimo = None
     for tentativa in range(1, tentativas + 1):
         try:
-            with abridor.open(pedido, timeout=timeout) as resposta:
+            with abridor.open(pedido, timeout=tempo_disponivel(timeout, prazo)) as resposta:
                 return resposta.read()
         except urllib.error.HTTPError as erro:
             ultimo = erro
-            if erro.code < 500:
+            if erro.code != 404 and (erro.code < 500 or tentativa >= 2):
                 break
         except (urllib.error.URLError, http.client.HTTPException, OSError) as erro:
             ultimo = erro
+            if tentativa >= 2:
+                break
         if tentativa < tentativas:
-            time.sleep(pausa * tentativa * 2)
+            time.sleep(tempo_disponivel(pausa * tentativa * 2, prazo))
     raise ErroQdd(f"falha de rede em {pedido.full_url.split('?')[0]}: {ultimo}")
 
 
@@ -209,7 +213,7 @@ def baixar_anexo11(exercicio: int, mes: int, orgao_ini: str = "01", orgao_fim: s
                    abridor=None,
                    pausa: float = PAUSA_PADRAO_S, timeout: float = TIMEOUT_PADRAO_S,
                    tentativas: int = TENTATIVAS_PADRAO, url_formulario: str = URL_FORMULARIO,
-                   agora_ms=None) -> bytes:
+                   agora_ms=None, prazo=None) -> bytes:
     """Reproduz o clique em "Imprimir" e devolve os bytes do PDF (3 requisições)."""
     if not 1 <= mes <= 12:
         raise ErroQdd(f"mês inválido: {mes}")
@@ -219,7 +223,7 @@ def baixar_anexo11(exercicio: int, mes: int, orgao_ini: str = "01", orgao_fim: s
     cabecalho = {"User-Agent": AGENTE}
 
     pagina = _requisitar(abridor, urllib.request.Request(url_formulario, headers=cabecalho),
-                         timeout, tentativas, pausa).decode("utf-8", "replace")
+                         timeout, tentativas, pausa, prazo).decode("utf-8", "replace")
     estado = extrair_estado_gx(pagina)
     corpo = montar_corpo_evento(estado, exercicio, mes, str(orgao_ini), str(orgao_fim))
     ms = int(time.time() * 1000) if agora_ms is None else agora_ms
@@ -230,12 +234,12 @@ def baixar_anexo11(exercicio: int, mes: int, orgao_ini: str = "01", orgao_fim: s
         headers={**cabecalho, "Content-Type": "application/json", "GxAjaxRequest": "1",
                  "X-GXAUTH-TOKEN": estado.get("GX_AUTH_RBALANCETE_MENSAL_TCE_PORTAL_TRANSPARENCIA", ""),
                  "Referer": url_formulario})
-    time.sleep(pausa)
+    time.sleep(tempo_disponivel(pausa, prazo))
     destino = extrair_destino_pdf(
-        _requisitar(abridor, pedido, timeout, tentativas, pausa).decode("utf-8", "replace"))
-    time.sleep(pausa)
+        _requisitar(abridor, pedido, timeout, tentativas, pausa, prazo).decode("utf-8", "replace"))
+    time.sleep(tempo_disponivel(pausa, prazo))
     pdf = _requisitar(abridor, urllib.request.Request(
-        urljoin(url_formulario, destino), headers=cabecalho), timeout, tentativas, pausa)
+        urljoin(url_formulario, destino), headers=cabecalho), timeout, tentativas, pausa, prazo)
     if not pdf.startswith(b"%PDF"):
         raise ErroQdd("o endereço do relatório não devolveu um PDF")
     return pdf

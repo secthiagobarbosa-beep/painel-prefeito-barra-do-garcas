@@ -10,6 +10,7 @@ restrições de tipo de código, tabela das funções de governo (código + nome
 o prefixo do credor (igual ao código do órgão) e a "soma fechada" (um nó está
 completo quando a soma dos filhos é igual aos seus valores).
 """
+import math
 import re
 import unicodedata
 from collections import OrderedDict
@@ -179,6 +180,8 @@ class _Parser:
                 texto = str(item["orgao_descricao"]).strip()
                 valores = tuple(float(item.get(c) or 0.0) for c in
                                 ("vlr_empenhado", "vlr_liquidado", "vlr_pago"))
+                if not all(math.isfinite(v) for v in valores):
+                    raise ValueError("valor monetário inválido")
             except (KeyError, TypeError, ValueError, AttributeError) as erro:
                 self.avisos.append(f"Linha {indice}: item inválido ({erro!r}); ignorado")
                 continue
@@ -230,6 +233,10 @@ class _Parser:
             empenhado=no.valores[0], liquidado=no.valores[1], pago=no.valores[2]))
 
     def _validar(self):
+        for campo, total in zip(("empenhado", "liquidado", "pago"), self.pilha[0].valores):
+            soma = sum(round(getattr(linha, campo) * 100) for linha in self.linhas)
+            if abs(soma - round(total * 100)) > 1:
+                self.avisos.append(f"DESPESAS: total {campo} difere da soma dos credores")
         for no in self.nos_validar:
             rotulo = f"{NOMES_NIVEL[no.nivel]} {no.texto}"
             if no.n_filhos == 0:
